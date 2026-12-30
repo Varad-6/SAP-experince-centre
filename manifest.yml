@@ -1,9 +1,10 @@
 ---
 applications:
   - name: aamya
-    memory: 256M
+    memory: 64M
     disk_quota: 1024M
     buildpacks:
       - staticfile_buildpack
     path: ./out
-    random-route: true
+    routes:
+      - route: aamya-resplendent-cheetah-am.cfapps.eu30.hana.ondemand.com

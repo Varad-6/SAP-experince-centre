@@ -1,7 +1,113 @@
-# CHANGELOG — AIS Experience Centre
+# CHANGELOG: AIS Experience Centre
 
 All notable changes to the `SAP-experince-centre` platform are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+---
+
+## [6.69.1] - 2026-12-26 - Right-Size BTP Instance Memory Allocation
+
+### Changed
+- **Cloud Foundry Manifest (`manifest.yml`)**: Reduced `aamya` memory allocation from `256M` to `64M` for the nginx `staticfile_buildpack` deployment.
+
+---
+
+## [6.69.0] - 2026-12-14 - Add BWMorph Migration Accelerator Under Migration Pillar
+
+### Added
+- **BWMorph Solution Card (`content/solutions.json`, `content/pillars.json`)**: Added `bwmorph` (**BWMorph Migration Accelerator**) under Pillar `p2` (*Accelerators & Migration Modernization*) and updated `p2` `solutionCount` to `2`.
+- **Interactive Demo & 3D Architecture Content (`content/apps/bwmorph.json`, `public/assets/apps/bwmorph/1.png`..`5.png`)**: Built the briefing, 5 ordered live-UI / impact cards (`1.png` -> `5.png`) with verified SAP BW-to-Datasphere workflows from `Data/BWMORPH 2.pdf`, and 9-node 3D Clean Core architecture topology.
+
+---
+
+## [6.68.1] - 2026-12-07 - 3D Architecture Modal Viewport Fit & Node Separation
+
+### Changed
+- **Responsive Viewport Height & Single-Row Toolbar (`components/ArchitectureDialog.tsx`)**: Replaced fixed `lg:min-h-[430px]` grid height with `lg:flex-1` / `lg:min-h-0`, enabled scrollable body overflow on compact viewports, and compacted toolbar labels so camera presets and toggle controls stay on a single row and keep the bottom **End-to-End Transaction Flow** cards unclipped on `1280x660` laptop screens.
+- **3D Node Screen Projection Separation (`components/Architecture3DScene.tsx`)**: Expanded tier `x`/`z` node staggering and pulled the default `Overview` camera back (`[7.4, spread * 0.65 + 3.5, 9.3]`) so neighboring node pins stay legible without overlapping.
+
+---
+
+## [6.68.0] - 2026-12-05 - Interactive 3D Clean Core Architecture Viewer
+
+### Added
+- **Interactive 3D Clean Core Topology (`components/Architecture3DScene.tsx`)**: Built a Three.js (`OrbitControls`, `RoundedBoxGeometry`, `TubeGeometry` with animated signal pulses) 3-tier architecture canvas rendered inside the Architecture button modal with accessible DOM-projected node pins, tier camera presets (`Overview`, `Tier 1: Core`, `Tier 2: BTP / BDC`, `Tier 3: Channels`), Explode/Compact tiers, Pause/Resume pulses, keyboard shortcuts (`0/1/2/3/Escape`), `prefers-reduced-motion` support, and automatic WebGL fallback.
+- **Product-Specific 3D Topology Schemas & Content (`lib/schema.ts`, `scripts/validate-content.ts`, `content/apps/*.json`)**: Added `ArchitectureTopologySchema` and authored unique 9-node topologies, interface protocols, SAP object/table inventories, and 4-step transaction traces across all 13 solution JSON files.
+
+### Changed
+- **Architecture Modal (`components/ArchitectureDialog.tsx`)**: Upgraded the Architecture modal to open directly into the lazy-loaded `3D Topology` workspace with a live HTML node inspector, connected interface trace, bottom 4-step transaction flow stepper, and `3D Topology | Structured View` toggle.
+
+---
+
+## [6.67.0] - 2026-12-04 - Update Sales Contact Name, Role & Email
+
+### Summary
+Updated all active application contact details to `Abhiyanta Sales Team` (`Sales Team`, `sales@abhiyantatech.com`):
+- Updated `defaultContact` (`name`, `role`, and `email`) in `content/site.json`.
+- Updated `contact.name`, `contact.role`, `contact.email`, and `contact.teamsUrl` across all 13 solution JSON files in `content/apps/`.
+- Updated button label to `Contact Sales Team` in `components/demo/SlideDeck.tsx`.
+- Updated recipient email in `components/demo/BookDemoModal.tsx` to `sales@abhiyantatech.com`.
+- Updated contact assertions in `tests/content.test.ts` and `tests/e2e/test_all_user_requests.spec.ts`.
+
+---
+
+## [6.66.0] - 2026-12-04 - Pre-Demo Business Problem & Abhiyanta Solution Briefing
+
+### Summary
+Updated the Interactive Demo launch flow across all 13 solutions so clicking "Interactive demo" opens an executive Problem & Solution Briefing first before advancing into Slide 1:
+- **Schema & Content Validation (`lib/schema.ts`, `scripts/validate-content.ts`)**:
+  - Added `DemoBriefingSchema` (`problemHeadline`, `problemSummary`, `problemPoints`, `solutionHeadline`, `solutionSummary`, `solutionPoints`, `botDialogue`) to `AppContentSchema`.
+  - Populated solution-specific business problems and Abhiyanta Clean Core resolutions across all 13 JSON records in `content/apps/`.
+- **Pre-Demo Briefing UI (`components/demo/DemoBriefing.tsx`, `components/demo/SlideDeck.tsx`, `app/solution/[slug]/demo/page.tsx`)**:
+  - Created `DemoBriefing` with an asymmetric 5:7 problem-vs-resolution composition using Enterprise Horizon tokens, semantic headings, documented impact metrics, and SAP Clean Core stack metadata.
+  - Updated `SlideDeck` to initialize at step `-1` (`Problem & Solution Brief`) with a `Brief` track item, single focal `Start Walkthrough` CTA, keyboard `ArrowRight`/`ArrowLeft`/`Space` support, and `>= 44px` tap targets across desktop and mobile (`375px`).
+  - Added dynamic `generateMetadata` page titles in `app/solution/[slug]/demo/page.tsx`.
+- **Verification**:
+  - Validated all 13 app schemas (`npm run content:check`), TypeScript (`npx tsc --noEmit`), and Next.js static export (`npm run build`, 50/50 pages).
+  - Executed Playwright verification in headless Microsoft Edge across desktop (`1280x800`) and mobile (`375x812`) with zero console errors and zero horizontal overflow.
+
+---
+
+## [6.65.0] - 2026-11-23 - Content Alignment across Solution Apps (Option B Enhanced 6-Card Executive Curation)
+
+### Summary
+Executed Option B content alignment across all solution apps in `content/apps/`, harmonizing the 6-card decks with the latest incoming technical architecture, presentation, and functional documents:
+- **PODZO Logistics Execution (`podzo.json`)**:
+  - Injected 5 role personas (Company Admin, Transporter Admin, Supervisor, Driver, Customer).
+  - Added S/4HANA Sales Order quota distribution, Quad-Gate weighbridge scale logging with strict ±0.5% tolerance gates.
+  - Added Vision AI POD OCR with physical receiver stamp verification and custom SAP Joule capability.
+  - Aligned ROI metrics with exact documentation: 14-day to 4-hour settlement velocity, 98% touchless MIRO, zero transit leakage.
+- **Product Cost Simulator (`product-cost-simulator.json`)**:
+  - Normalized deck to exactly 6 cards from previous 7 cards.
+  - Injected 4 role profiles (Presales, Delivery, Finance, Admin) and RFP intelligence brief with exact-match quote badges.
+  - Added S/4HANA S21 master data grounding, 5 modeled production products, and deterministic 6-bucket COGM rollup (Material M1, Labor M2, Machine M3, Energy, Quality, Packaging).
+  - Added Net ATP inventory feasibility check, 5-stage approval pipeline, and 1-click dual Word proposal export.
+- **RECONLY 3-Way Reconciliation (`reconly.json`)**:
+  - Injected multimodal intake (SAP GL, Excel statements, Vision OCR) and duplicate check cryptographic hashing.
+  - Embedded deterministic 3-way matching across PO, GR, and statement lines with ±2.0% price tolerance gate.
+  - Integrated India MSME 45-day statutory payment watchdog and 1-click autonomous MIRO BAPI posting.
+- **MDR Master Data Realm (`mdr.json`)**:
+  - Injected 3 functional domains: Customer Master, Materials Master, and Services Master.
+  - Added structured creation forms, workflow reference generation, dual-control approval inboxes, and bulk template uploads.
+  - Formatted audit trail activity tracking with exact governance metrics (75% cycle time cut, 98% precision).
+- **AIS ABAP & CDS AI Debug Studio (`ais-debug-studio.json`)**:
+  - Injected 4 user groups: ABAP Developer, CDS Developer, Basis Consultant, Functional Support.
+  - Added 3-part plain-English dump breakdown (What Happened, Root Cause, How to Fix) and 1-Click AI Auto-Fix defensive patches.
+  - Enforced mandatory transport request confirmation gate and plain-English CDS generation.
+- **Invoice Decision Intelligence (`invoice-decision-intelligence.json`)**:
+  - Injected 3 intake channels (plant scans, emails, IRN e-invoices) and canonical ledger consolidation.
+  - Added deterministic 3-way LIV matching with SAP tolerance keys (DQ, PP, BD) and QM inspection lots (QALS).
+  - Embedded 4-part XAI explainer (Checked, Found, Rationale, Recommended Action) and statutory GSTR-2B tax reconciliation under Section 16(2)(aa).
+- **SAP BTP Vibe Coding Workshop (`sap-btp-vibe-coding.json`)**:
+  - Refined cards to encompass the full workshop lifecycle: VS Code, Cline extension, AI provider models, SAP MCP servers, CAP scaffolding, Fiori UI generation, and Cloud Foundry deployment.
+- **Manufacturing Yield & Scrap Cockpit (`manufacturing-yield-scrap.json`)**:
+  - Grounded cards in exact client documentation KPIs: 48.7 lakh kg production, 45.4 lakh kg usable yield (93.2%), 2.24 lakh kg scrap (4.59%), rework (2.25%), and ₹2.14 lakh financial loss.
+  - Aligned cards with 3 distinct SAC story pages: Executive Overview, Root Cause & Traceability (shifts/vendors), and Production Order Traceability.
+- **Verification**:
+  - Content schemas validated (`npm run content:check`).
+  - TypeScript compiled with 0 errors (`npx tsc --noEmit`).
+  - Next.js static build exported with 50/50 pages (`npm run build`).
+  - Zero em dashes across all updated content and changelog copy.
 
 ---
 

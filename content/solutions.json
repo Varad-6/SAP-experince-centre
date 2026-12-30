@@ -27,7 +27,9 @@
     ],
     "roiMetric": "98% Touchless",
     "featured": true,
-    "hasFullDemo": true
+    "hasFullDemo": true,
+    "videoUrl": "/assets/video/demos/podzo.mp4",
+    "videoTitle": "PODZO Logistics Execution & Weighbridge OCR Live Demo"
   },
   {
     "slug": "reconly",
@@ -42,7 +44,9 @@
     ],
     "roiMetric": "80.9% Auto-Match",
     "featured": true,
-    "hasFullDemo": true
+    "hasFullDemo": true,
+    "videoUrl": "/assets/video/demos/reconly.mp4",
+    "videoTitle": "RECONLY Automated 3-Way Vendor Reconciliation Live Demo"
   },
   {
     "slug": "product-cost-simulator",
@@ -57,7 +61,9 @@
     ],
     "roiMetric": "100% Target Precision",
     "featured": false,
-    "hasFullDemo": true
+    "hasFullDemo": true,
+    "videoUrl": "/assets/video/demos/product-cost-simulator.mp4",
+    "videoTitle": "Product Cost Simulator & Multi-Tier BOM Explosion Live Demo"
   },
   {
     "slug": "mdr",
@@ -87,7 +93,9 @@
     ],
     "roiMetric": "92% Touchless AP",
     "featured": false,
-    "hasFullDemo": true
+    "hasFullDemo": true,
+    "videoUrl": "/assets/video/demos/invoice-decision-intelligence.mp4",
+    "videoTitle": "Invoice Decision Intelligence & Autonomous Approval Live Demo"
   },
   {
     "slug": "ais-debug-studio",
@@ -107,15 +115,32 @@
   {
     "slug": "hanamorph",
     "pillarId": "p2",
-    "title": "HanaMorph Modernization & Migration Suite",
-    "oneLiner": "Automated calculation view conversion, 1:1 CSN 2.0 schema translation, and Datasphere lineage verification.",
+    "title": "HanaMorph Migration Suite",
+    "oneLiner": "Automated S/4HANA CDS and calculation view migration to SAP Datasphere with source rationalization and replication feeds.",
     "tags": [
-      "HANA Cloud",
       "Datasphere",
+      "S/4HANA",
       "Migration",
-      "Clean Core"
+      "Clean Core",
+      "Replication Flows"
     ],
     "roiMetric": "85% Migration Cut",
+    "featured": true,
+    "hasFullDemo": true
+  },
+  {
+    "slug": "bwmorph",
+    "pillarId": "p2",
+    "title": "BWMorph Migration Accelerator",
+    "oneLiner": "Automated SAP BW to SAP Datasphere modernization with end-to-end lineage, BEx query conversion, and pre-import CSN v2.0 quality gates.",
+    "tags": [
+      "SAP BW",
+      "Datasphere",
+      "BEx Query",
+      "ADSO",
+      "CSN v2.0"
+    ],
+    "roiMetric": "Zero Core Risk",
     "featured": true,
     "hasFullDemo": true
   },

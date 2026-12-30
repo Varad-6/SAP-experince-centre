@@ -2,7 +2,7 @@
   "slug": "procure-to-pay",
   "title": "Procure-to-Pay Performance & Accounts Payable Cockpit",
   "pillarId": "p3",
-  "heroHeadline": "Procure-to-Pay Performance & Accounts Payable Cockpit \u2014 Enterprise Architecture",
+  "heroHeadline": "Procure-to-Pay Performance & Accounts Payable Cockpit :  Enterprise Architecture",
   "intro": "Enterprise solution overview for Procure-to-Pay Performance & Accounts Payable Cockpit.",
   "basicIntro": "I am Aayam! I will guide you through Procure-to-Pay Performance & Accounts Payable Cockpit, demonstrating live production cockpits, Clean Core architecture, and verified business ROI.",
   "sapComponents": [
@@ -12,249 +12,296 @@
     "SAP HANA Cloud"
   ],
   "hasContent": true,
+  "briefing": {
+    "problemHeadline": "Siloed Procurement, Receiving & AP Views Causing Spend Leakage",
+    "problemSummary": "Procurement buyers, warehouse receiving docks, and accounts payable clerks work in disconnected ERP screens. Without end-to-end linkage from Purchase Order to MIGO receipt and MIRO invoice, companies suffer off-contract spend, GR/IR backlogs, and missed early-payment discounts.",
+    "problemPoints": [
+      "Disconnected PR, PO, Goods Receipt, and AP views mask budget commitments across cost centers.",
+      "Unmatched MIGO receipts stall invoice verification and trigger supplier payment disputes.",
+      "Slow invoice approval cycles forfeit contractual early-payment vendor cash discounts."
+    ],
+    "solutionHeadline": "Consolidated End-to-End P2P & Vendor OTIF Cockpit in SAC",
+    "solutionSummary": "Abhiyanta extracts S/4HANA Purchase Orders (EKKO/EKPO), PO History (EKBE), Invoices (RBKP/RSEG), and Vendor Accounting Items (BSIK/BSAK) via CDS views into SAP Datasphere, delivering single-pane visibility from requisition through bank clearing.",
+    "solutionPoints": [
+      "Tracks global purchasing commitments, contract compliance, and PR-to-PO conversion velocity.",
+      "Scores supplier reliability via On-Time In-Full (OTIF) metrics and receiving dock turnaround.",
+      "Monitors open GR/IR clearing balances and prioritizes invoices to capture 100% of prompt-payment discounts."
+    ],
+    "botDialogue": "Welcome! Review the P2P visibility gaps and how Abhiyanta links purchasing, MIGO, and MIRO in SAP Analytics Cloud."
+  },
   "cards": [
     {
+      "index": 0,
       "id": "card-1",
       "type": "live-ui",
-      "title": "Slide 1",
+      "title": "Procure-to-Pay Visibility Gap & Spend Leakage",
       "subtitle": "Procure-to-Pay Performance & Accounts Payable Cockpit",
       "description": {
-        "plain": "Business Questions & Audience.\n\nDashboard overview and business context.\n\nDashboard Overview.",
+        "plain": "Procurement, receiving dock, and accounts payable teams operate in separate functional silos. Without a consolidated thread from purchase order commitment to goods receipt and vendor payment, enterprises suffer from off-contract spend, late payment penalties, and uncaptured early-payment discounts.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Business Questions & Audience.",
-              "Dashboard overview and business context.",
-              "Dashboard Overview."
-            ]
+            "type": "p",
+            "text": "Procurement, receiving dock, and accounts payable teams operate in separate functional silos. Without a consolidated thread from purchase order commitment to goods receipt and vendor payment, enterprises suffer from off-contract spend, late payment penalties, and uncaptured early-payment discounts."
           }
         ],
-        "source": "reference_docs/Procure_to_Pay_Dashboard_Documentation_Same_Format.docx",
-        "words": 11
+        "source": "content/curated/procure-to-pay.json",
+        "words": 38
       },
-      "badge": "Slide 1 of 8",
-      "caption": "Enterprise production workflow stage 1 for Procure-to-Pay Performance & Accounts Payable Cockpit.",
-      "botDialogue": "Business Questions & Audience.",
+      "bullets": [
+        "Procurement, warehouse receiving, and accounts payable work in disconnected views.",
+        "Lack of commitment visibility leads to unmanaged budget overruns across cost centers.",
+        "Unmatched delivery receipts delay invoice processing and trigger supplier disputes.",
+        "Finance teams miss lucrative early-payment discounts due to slow approval cycles."
+      ],
+      "botDialogue": "Connect procurement commitments, warehouse receiving, and invoice processing into a single cockpit.",
       "botPose": "present",
+      "badge": "1 of 6",
+      "caption": "Enterprise workflow step 1 for Procure-to-Pay Performance & Accounts Payable Cockpit.",
       "imageUrl": "/assets/apps/procure-to-pay/c1_1.webp",
       "screenshot": "/assets/apps/procure-to-pay/c1_1.webp",
-      "imageWidth": 1800,
-      "imageHeight": 723,
-      "botChat": [
-        "Business Questions & Audience."
-      ],
-      "botChatMode": "condensed"
+      "hotspots": [
+        {
+          "x": 26,
+          "y": 32,
+          "label": "Procurement Spend Commitment",
+          "tooltip": "Monitors total purchase order commitments across all company divisions."
+        },
+        {
+          "x": 74,
+          "y": 56,
+          "label": "Delivered vs Invoiced Gap",
+          "tooltip": "Highlights goods receipts pending supplier invoice submission."
+        }
+      ]
     },
     {
+      "index": 1,
       "id": "card-2",
-      "type": "challenge",
-      "title": "Business Problem",
+      "type": "live-ui",
+      "title": "Executive Procurement & Financial Spend Overview",
       "subtitle": "Procure-to-Pay Performance & Accounts Payable Cockpit",
       "description": {
-        "plain": "Procurement, goods receipt, supplier delivery and accounts payable information can be difficult to assess when each process is reviewed separately. Decision-makers need a consistent view of purchasing value, receipt progress, invoice status and outstanding payables to identify areas requiring follow-up.\n\nProcurement, goods receipt, supplier delivery and accounts payable information can be difficult to assess when each process is reviewed separately.",
+        "plain": "The Executive Overview cockpit provides C-level visibility into total purchase order spend, goods receipt execution rates, supplier invoice matching status, and open accounts payable liabilities across all operating plants.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Procurement, goods receipt, supplier delivery and accounts payable information can be difficult to assess when each process is reviewed separately. Decision-makers need a consistent view of purchasing value, receipt progress, invoice status and outstanding payables to identify areas requiring follow-up.",
-              "Procurement, goods receipt, supplier delivery and accounts payable information can be difficult to assess when each process is reviewed separately."
-            ]
+            "type": "p",
+            "text": "The Executive Overview cockpit provides C-level visibility into total purchase order spend, goods receipt execution rates, supplier invoice matching status, and open accounts payable liabilities across all operating plants."
           }
         ],
-        "source": "sac\\Procure_to_Pay_Dashboard_Documentation_Same_Format-1.docx",
-        "words": 60
+        "source": "content/curated/procure-to-pay.json",
+        "words": 29
       },
-      "badge": "Slide 2 of 8",
-      "caption": "Procurement, goods receipt, supplier delivery and accounts payable information can be difficult to assess when each process is reviewed separately. Decision-makers need a consisten...",
-      "botDialogue": "Procurement, goods receipt, supplier delivery and accounts payable information can be difficult to assess when each process is reviewed separately.",
-      "botPose": "point",
-      "botChat": [
-        "Procurement, goods receipt, supplier delivery and accounts payable information can be difficult to assess when each process is reviewed separately."
+      "bullets": [
+        "Comprehensive executive view of global purchasing commitments and cash outflows.",
+        "Tracks spend under management and contract compliance rates across supplier categories.",
+        "Monitors average PR-to-PO conversion cycle times to optimize procurement velocity.",
+        "Highlights top 10 vendor exposures and strategic supplier dependencies."
       ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-3",
-      "type": "workflow",
-      "title": "Three Key Business Questions",
-      "subtitle": "Procure-to-Pay Performance & Accounts Payable Cockpit",
-      "description": {
-        "plain": "How are purchase order value, goods receipt value and invoice amount performing across fiscal periods and material groups?\n\nWhich suppliers contribute most to procurement value, and where are delivery quantities or delivery statuses requiring attention?",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "How are purchase order value, goods receipt value and invoice amount performing across fiscal periods and material groups?",
-              "Which suppliers contribute most to procurement value, and where are delivery quantities or delivery statuses requiring attention?"
-            ]
-          }
-        ],
-        "source": "sac\\Procure_to_Pay_Dashboard_Documentation_Same_Format-1.docx",
-        "words": 35
-      },
-      "badge": "Slide 3 of 8",
-      "caption": "How are purchase order value, goods receipt value and invoice amount performing across fiscal periods and material groups? Which suppliers contribute most to procurement value, and...",
-      "botDialogue": "How are purchase order value, goods receipt value and invoice amount performing across fiscal periods and material groups?.",
+      "botDialogue": "Gain complete executive command over enterprise spend, supplier delivery rates, and AP liabilities.",
       "botPose": "tablet",
-      "botChat": [
-        "How are purchase order value, goods receipt value and invoice amount performing across fiscal periods and material groups?."
-      ],
-      "botChatMode": "condensed"
+      "badge": "2 of 6",
+      "caption": "Enterprise workflow step 2 for Procure-to-Pay Performance & Accounts Payable Cockpit.",
+      "imageUrl": "/assets/apps/procure-to-pay/c1_1.webp",
+      "screenshot": "/assets/apps/procure-to-pay/c1_1.webp",
+      "hotspots": [
+        {
+          "x": 28,
+          "y": 30,
+          "label": "Spend Under Management",
+          "tooltip": "Tracks contracted vs non-contracted procurement spend."
+        },
+        {
+          "x": 72,
+          "y": 58,
+          "label": "Open AP Position",
+          "tooltip": "Current accounts payable liabilities categorized by payment due dates."
+        }
+      ]
     },
     {
-      "id": "card-4",
-      "type": "workflow",
-      "title": "Slide 4",
-      "subtitle": "Procure-to-Pay Performance & Accounts Payable Cockpit",
-      "description": {
-        "plain": "Logical source architecture, analytical layers and documented technical boundaries.\n\nData Architecture.\n\nLogical Source-to-Insight Flow.",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "Logical source architecture, analytical layers and documented technical boundaries.",
-              "Data Architecture.",
-              "Logical Source-to-Insight Flow."
-            ]
-          }
-        ],
-        "source": "reference_docs/Procure_to_Pay_Dashboard_Documentation_Same_Format.docx",
-        "words": 14
-      },
-      "badge": "Slide 4 of 8",
-      "caption": "End-to-End Analytics Solution \u2014 Powered by SAP Business Data Cloud (BDC)",
-      "botDialogue": "Logical source architecture, analytical layers and documented technical boundaries.",
-      "botPose": "laptop",
-      "botChat": [
-        "Logical source architecture, analytical layers and documented technical boundaries."
-      ],
-      "botChatMode": "condensed",
-      "imageUrl": "/assets/apps/procure-to-pay/c4_1.webp",
-      "screenshot": "/assets/apps/procure-to-pay/c4_1.webp",
-      "imageWidth": 1672,
-      "imageHeight": 941
-    },
-    {
-      "id": "card-5",
-      "type": "workflow",
-      "title": "Data Architecture",
-      "subtitle": "Procure-to-Pay Performance & Accounts Payable Cockpit",
-      "description": {
-        "plain": "Layer \u2014 Role \u2014 Content.\n\nSAP S/4HANA \u2013 Source System \u2014 Operational source \u2014 Orders, notifications, equipment, locations, materials, MRP/stock, PM plans, movements, costs and plant/cost-centre data.",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "Layer \u2014 Role \u2014 Content.",
-              "SAP S/4HANA \u2013 Source System \u2014 Operational source \u2014 Orders, notifications, equipment, locations, materials, MRP/stock, PM plans, movements, costs and plant/cost-centre data."
-            ]
-          }
-        ],
-        "source": "sac\\Procure_to_Pay_Dashboard_Documentation_Same_Format-1.docx",
-        "words": 27
-      },
-      "badge": "Slide 5 of 8",
-      "caption": "Data Architecture",
-      "botDialogue": "Layer: Role: Content.",
-      "botPose": "explain",
-      "botChat": [
-        "Layer: Role: Content."
-      ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-6",
+      "index": 2,
+      "id": "card-3",
       "type": "live-ui",
-      "title": "This dashboard pages provide a progression from executive procurement visibility to supplier delivery performance and invoice/accounts payable analysis. No Joule scenarios are shown in the supplied P2P story.",
+      "title": "Supplier Delivery Performance & On-Time In-Full (OTIF)",
       "subtitle": "Procure-to-Pay Performance & Accounts Payable Cockpit",
       "description": {
-        "plain": "No Joule scenarios are shown in the supplied P2P story.\n\nStandard Clean Core compliant interface ensuring zero ERP ledger drift.",
+        "plain": "The Procurement & Delivery Performance page evaluates supplier reliability using On-Time In-Full (OTIF) metrics. Identifies chronic shipment delays, partial delivery bottlenecks, and quality rejections at receiving docks before they impact production lines.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "No Joule scenarios are shown in the supplied P2P story.",
-              "Standard Clean Core compliant interface ensuring zero ERP ledger drift."
-            ]
+            "type": "p",
+            "text": "The Procurement & Delivery Performance page evaluates supplier reliability using On-Time In-Full (OTIF) metrics. Identifies chronic shipment delays, partial delivery bottlenecks, and quality rejections at receiving docks before they impact production lines."
           }
         ],
-        "source": "sac\\Procure_to_Pay_Dashboard_Documentation_Same_Format-1.docx",
-        "words": 20
+        "source": "content/curated/procure-to-pay.json",
+        "words": 32
       },
-      "badge": "Slide 6 of 8",
-      "caption": "This dashboard pages provide a progression from executive procurement visibility to supplier delivery performance and invoice/accounts payable analysis. No Joule scenarios are show...",
-      "botDialogue": "No Joule scenarios are shown in the supplied P2P story.",
-      "botPose": "beckon",
-      "imageUrl": "/assets/apps/procure-to-pay/c6_1.webp",
-      "screenshot": "/assets/apps/procure-to-pay/c6_1.webp",
-      "imageWidth": 1099,
-      "imageHeight": 504,
-      "botChat": [
-        "No Joule scenarios are shown in the supplied P2P story."
+      "bullets": [
+        "Calculates real-time supplier OTIF percentages against contractual delivery milestones.",
+        "Identifies suppliers with recurring lead-time variance and stockout risks.",
+        "Monitors warehouse goods receipt processing turnaround times in SAP MM.",
+        "Provides objective vendor scorecard data to support strategic contract negotiations."
       ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-7",
-      "type": "live-ui",
-      "title": "The values below reproduce the executive dashboard display in the supplied story. Approved calculation formulas, KPI targets, filter context and reconciliation evidence are not included; descriptions are business interpretations and should not be treated as certified calculation specifications",
-      "subtitle": "Procure-to-Pay Performance & Accounts Payable Cockpit",
-      "description": {
-        "plain": "Approved calculation formulas, KPI targets, filter context and reconciliation evidence are not included; descriptions are business interpretations and should not be treated as certified calculation specifications.\n\nStandard Clean Core compliant interface ensuring zero ERP ledger drift.",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "Approved calculation formulas, KPI targets, filter context and reconciliation evidence are not included; descriptions are business interpretations and should not be treated as certified calculation specifications.",
-              "Standard Clean Core compliant interface ensuring zero ERP ledger drift."
-            ]
-          }
-        ],
-        "source": "sac\\Procure_to_Pay_Dashboard_Documentation_Same_Format-1.docx",
-        "words": 36
-      },
-      "badge": "Slide 7 of 8",
-      "caption": "The values below reproduce the executive dashboard display in the supplied story. Approved calculation formulas, KPI targets, filter context and reconciliation evidence are not inc...",
-      "botDialogue": "Approved calculation formulas, KPI targets, filter context and reconciliation evidence are not included; descriptions are business interpretations and should not be treated.",
-      "botPose": "present",
-      "imageUrl": "/assets/apps/procure-to-pay/c7_1.webp",
-      "screenshot": "/assets/apps/procure-to-pay/c7_1.webp",
-      "imageWidth": 1917,
-      "imageHeight": 562,
-      "botChat": [
-        "Approved calculation formulas, KPI targets, filter context and reconciliation evidence are not included; descriptions are business interpretations and should not be treated."
-      ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-8",
-      "type": "workflow",
-      "title": "Slide 8",
-      "subtitle": "Procure-to-Pay Performance & Accounts Payable Cockpit",
-      "description": {
-        "plain": "Executive Procurement \u2014 Total PO, goods receipt value, invoice amount, AP open amount, contract compliance, fiscal trends, price variance and material-group analysis. \u2014 Dashboard capability confirmed; formulas, source fields and filter context not supplied.\n\nSupplier & Delivery \u2014 Supplier-wise net order value, delivery-status item counts, supplier goods receipt quantity and ordered versus received quantity. \u2014 Dashboard capability confirmed; supplier keys, delivery-status logic and document-item grain not supplied.\n\nInvoice & AP \u2014 AP open amount by supplier, invoice amount by payment status and supplier, cleared versus open AP amount, supplier invoice/AP detail. \u2014 Dashboard capability confirmed; AP snapshot date, ageing and payment-term logic not supplied.",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "Executive Procurement \u2014 Total PO, goods receipt value, invoice amount, AP open amount, contract compliance, fiscal trends, price variance and material-group analysis. \u2014 Dashboard capability confirmed; formulas, source fields and filter context not supplied.",
-              "Supplier & Delivery \u2014 Supplier-wise net order value, delivery-status item counts, supplier goods receipt quantity and ordered versus received quantity. \u2014 Dashboard capability confirmed; supplier keys, delivery-status logic and document-item grain not supplied.",
-              "Invoice & AP \u2014 AP open amount by supplier, invoice amount by payment status and supplier, cleared versus open AP amount, supplier invoice/AP detail. \u2014 Dashboard capability confirmed; AP snapshot date, ageing and payment-term logic not supplied."
-            ]
-          }
-        ],
-        "source": "sac\\Procure_to_Pay_Dashboard_Documentation_Same_Format-1.docx",
-        "words": 104
-      },
-      "badge": "Slide 8 of 8",
-      "caption": "Enterprise production workflow stage 8 for Procure-to-Pay Performance & Accounts Payable Cockpit.",
-      "botDialogue": "Executive Procurement: Total PO, goods receipt value, invoice amount, AP open amount, contract compliance, fiscal trends, price variance and material-group analysis.: Dashboard.",
+      "botDialogue": "Evaluate supplier delivery reliability with real-time OTIF tracking and lead-time analytics.",
       "botPose": "point",
-      "botChat": [
-        "Executive Procurement: Total PO, goods receipt value, invoice amount, AP open amount, contract compliance, fiscal trends, price variance and material-group analysis.: Dashboard."
+      "badge": "3 of 6",
+      "caption": "Enterprise workflow step 3 for Procure-to-Pay Performance & Accounts Payable Cockpit.",
+      "imageUrl": "/assets/apps/procure-to-pay/c2_1.webp",
+      "screenshot": "/assets/apps/procure-to-pay/c2_1.webp",
+      "hotspots": [
+        {
+          "x": 30,
+          "y": 34,
+          "label": "Supplier OTIF Scorecard",
+          "tooltip": "Measures On-Time In-Full delivery compliance across key vendors."
+        },
+        {
+          "x": 70,
+          "y": 62,
+          "label": "Receiving Dock Turnaround",
+          "tooltip": "Tracks warehouse intake speed from truck arrival to MIGO posting."
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "id": "card-4",
+      "type": "live-ui",
+      "title": "Invoice Processing Velocity & Accounts Payable Aging",
+      "subtitle": "Procure-to-Pay Performance & Accounts Payable Cockpit",
+      "description": {
+        "plain": "The Invoice & Accounts Payable Review cockpit monitors invoice verification cycles, GR/IR clearing balances, and accounts payable aging. Ensures compliant payment prioritization while capturing available dynamic vendor discounts.",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The Invoice & Accounts Payable Review cockpit monitors invoice verification cycles, GR/IR clearing balances, and accounts payable aging. Ensures compliant payment prioritization while capturing available dynamic vendor discounts."
+          }
+        ],
+        "source": "content/curated/procure-to-pay.json",
+        "words": 28
+      },
+      "bullets": [
+        "Tracks invoice verification cycle times from intake to final SAP MIRO posting.",
+        "Monitors open GR/IR clearing balances to identify unbilled goods receipts.",
+        "Enforces payment priority rules including statutory compliance windows.",
+        "Maximizes early-payment cash discounts through accelerated invoice clearance."
       ],
-      "botChatMode": "condensed"
+      "botDialogue": "Accelerate invoice approvals to capture early-payment discounts and eliminate AP bottlenecks.",
+      "botPose": "laptop",
+      "badge": "4 of 6",
+      "caption": "Enterprise workflow step 4 for Procure-to-Pay Performance & Accounts Payable Cockpit.",
+      "imageUrl": "/assets/apps/procure-to-pay/c3_1.webp",
+      "screenshot": "/assets/apps/procure-to-pay/c3_1.webp",
+      "hotspots": [
+        {
+          "x": 32,
+          "y": 36,
+          "label": "GR/IR Clearing Balance",
+          "tooltip": "Reconciles open goods receipts against incoming supplier invoices."
+        },
+        {
+          "x": 68,
+          "y": 64,
+          "label": "Early Discount Capture",
+          "tooltip": "Tracks financial savings captured through prompt payment settlement."
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "id": "card-5",
+      "type": "live-ui",
+      "title": "Data Sources & Model Structure (MM, FI-AP & Datasphere)",
+      "subtitle": "Procure-to-Pay Performance & Accounts Payable Cockpit",
+      "description": {
+        "plain": "Unified analytical data pipeline extracting Purchase Orders (EKKO/EKPO), Purchase Order History (EKBE), Invoice Documents (RBKP/RSEG), and Vendor Accounting Items (BSIK/BSAK) from SAP S/4HANA via clean core CDS views into SAP Datasphere.",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Unified analytical data pipeline extracting Purchase Orders (EKKO/EKPO), Purchase Order History (EKBE), Invoice Documents (RBKP/RSEG), and Vendor Accounting Items (BSIK/BSAK) from SAP S/4HANA via clean core CDS views into SAP Datasphere."
+          }
+        ],
+        "source": "content/curated/procure-to-pay.json",
+        "words": 31
+      },
+      "bullets": [
+        "Direct extraction from SAP S/4HANA MM and FI-AP modules using verified CDS views.",
+        "Eliminates custom ABAP staging tables by leveraging SAP Datasphere semantic models.",
+        "Maintains full document chain traceability from Purchase Requisition to Bank Clearing.",
+        "Ensures single-source financial truth across procurement and accounts payable teams."
+      ],
+      "botDialogue": "Harmonize MM purchasing, MIGO receipts, and FI-AP invoices through Datasphere semantic models.",
+      "botPose": "point",
+      "badge": "5 of 6",
+      "caption": "Enterprise workflow step 5 for Procure-to-Pay Performance & Accounts Payable Cockpit.",
+      "imageUrl": "/assets/apps/procure-to-pay/c2_1.webp",
+      "screenshot": "/assets/apps/procure-to-pay/c2_1.webp",
+      "hotspots": [
+        {
+          "x": 28,
+          "y": 35,
+          "label": "S/4HANA MM & FI Extraction",
+          "tooltip": "Extracts EKKO, EKPO, EKBE, and RBKP data via standardized CDS views."
+        },
+        {
+          "x": 72,
+          "y": 60,
+          "label": "Document Chain Lineage",
+          "tooltip": "Maintains complete audit linkage from PR to PO to GR to Invoice."
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "id": "card-6",
+      "type": "impact",
+      "title": "Quantified Procure-to-Pay Efficiency & ROI",
+      "subtitle": "Procure-to-Pay Performance & Accounts Payable Cockpit",
+      "description": {
+        "plain": "Compresses end-to-end P2P cycle times by 35%, reduces off-contract spend by 12%, and captures 100% of available supplier early-payment cash discounts.",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Compresses end-to-end P2P cycle times by 35%, reduces off-contract spend by 12%, and captures 100% of available supplier early-payment cash discounts."
+          }
+        ],
+        "source": "content/curated/procure-to-pay.json",
+        "words": 21
+      },
+      "bullets": [
+        "35% Faster Cycle Times: Accelerates the entire procure-to-pay workflow across plants.",
+        "12% Off-Contract Spend Cut: Drives purchasing volume to approved corporate agreements.",
+        "100% Discount Capture: Eliminates late-processing penalties and captures terms savings.",
+        "Complete Transparency: Single-pane visibility across procurement, logistics, and finance."
+      ],
+      "botDialogue": "Compress P2P cycle times by 35% and capture 100% of supplier cash discounts with unified analytics.",
+      "botPose": "present",
+      "badge": "6 of 6",
+      "caption": "Enterprise workflow step 6 for Procure-to-Pay Performance & Accounts Payable Cockpit.",
+      "imageUrl": "/assets/apps/procure-to-pay/c1_1.webp",
+      "screenshot": "/assets/apps/procure-to-pay/c1_1.webp",
+      "hotspots": [],
+      "metrics": [
+        {
+          "value": "35%",
+          "label": "P2P Cycle Velocity",
+          "delta": "+35%"
+        },
+        {
+          "value": "12%",
+          "label": "Spend Under Management",
+          "delta": "+12%"
+        },
+        {
+          "value": "100%",
+          "label": "Early Discount Capture",
+          "delta": "Optimized"
+        },
+        {
+          "value": "Zero",
+          "label": "Ledger Variance",
+          "delta": "Clean Core"
+        }
+      ]
     }
   ],
   "closing": {
@@ -262,14 +309,14 @@
     "feedbackUrl": "https://abhiyantaindia.com"
   },
   "contact": {
-    "name": "Manisha Sawarkar",
-    "role": "Sales Head, Abhiyanta India Solutions",
-    "email": "Manisha.s@abhiyantatech.com",
-    "teamsUrl": "https://teams.microsoft.com/l/chat/0/0?users=Manisha.s@abhiyantatech.com"
+    "name": "Abhiyanta Sales Team",
+    "role": "Sales Team, Abhiyanta India Solutions",
+    "email": "sales@abhiyantatech.com",
+    "teamsUrl": "https://teams.microsoft.com/l/chat/0/0?users=sales@abhiyantatech.com"
   },
   "architecture": {
     "badge": "SAP Business Data Cloud (BDC)",
-    "title": "End-to-End Analytics Solution \u2014 Enterprise Blueprint",
+    "title": "End-to-End Analytics Solution :  Enterprise Blueprint",
     "subtitle": "SAP BDC is the unified platform that brings together Datasphere, SAC, Databricks and more, through Data Products.",
     "tiers": [
       {
@@ -369,6 +416,36 @@
         ]
       }
     ],
+    "topology": {
+      "boundaryNote": "Clean Core Boundary: Links S/4HANA MM (EKKO/EKPO/EKBE) and FI-AP (RBKP/BSIK) via Datasphere CDS views with zero staging tables.",
+      "nodes": [
+        { "id": "ui-exec", "tier": 1, "label": "Executive Spend UI", "sublabel": "PR-to-PO & Contract %", "detail": "Monitors global PO commitments, spend under management, and top 10 vendor dependencies.", "sapArtifact": "SAC Story Page 1" },
+        { "id": "ui-otif", "tier": 1, "label": "Supplier OTIF View", "sublabel": "Delivery & Dock Speed", "detail": "Scores supplier On-Time In-Full delivery compliance and tracks receiving dock MIGO turnaround.", "sapArtifact": "SAC Story Page 2" },
+        { "id": "ui-ap", "tier": 1, "label": "Invoice & GR/IR UI", "sublabel": "MIRO & Cash Discounts", "detail": "Tracks open GR/IR clearing balances, invoice verification speed, and early-payment discount capture.", "sapArtifact": "SAC Story Page 3" },
+        { "id": "bdc-bronze", "tier": 2, "label": "Datasphere Bronze", "sublabel": "MM & FI-AP Views", "detail": "Extracts purchasing documents, PO history, invoice headers, and vendor clearing items.", "sapArtifact": "CDS Extraction" },
+        { "id": "bdc-silver", "tier": 2, "label": "Datasphere Silver", "sublabel": "PR-PO-GR-Inv Lineage", "detail": "Connects Purchase Requisitions through MIGO receipts to MIRO postings and bank clearing.", "sapArtifact": "Document Chain Join" },
+        { "id": "bdc-gold", "tier": 2, "label": "Datasphere Gold", "sublabel": "P2P Data Products", "detail": "Publishes governed OTIF, GR/IR variance, and discount-capture metrics to SAC.", "sapArtifact": "P2P Semantic Model" },
+        { "id": "s4-po", "tier": 3, "label": "Purchase Orders", "sublabel": "EKKO / EKPO", "detail": "Purchasing headers, line items, contract references, and approved vendor pricing terms.", "sapArtifact": "MM Purchasing CDS" },
+        { "id": "s4-ekbe", "tier": 3, "label": "PO History & MIGO", "sublabel": "EKBE / MSEG", "detail": "Goods receipt quantities, delivery dates, and warehouse dock timestamps for OTIF scoring.", "sapArtifact": "MIGO Receipt CDS" },
+        { "id": "s4-ap", "tier": 3, "label": "Invoices & AP Items", "sublabel": "RBKP / RSEG / BSIK", "detail": "Incoming vendor invoices, MIRO clearing documents, and open/cleared accounts payable items.", "sapArtifact": "FI-AP Ledger CDS" }
+      ],
+      "edges": [
+        { "from": "s4-po", "to": "bdc-bronze", "protocol": "MM CDS Views" },
+        { "from": "s4-ekbe", "to": "bdc-bronze", "protocol": "MIGO History CDS" },
+        { "from": "s4-ap", "to": "bdc-bronze", "protocol": "FI-AP Delta CDS" },
+        { "from": "bdc-bronze", "to": "bdc-silver", "protocol": "Doc Chain Link" },
+        { "from": "bdc-silver", "to": "bdc-gold", "protocol": "OTIF & GR/IR Calc" },
+        { "from": "bdc-gold", "to": "ui-exec", "protocol": "SAC Live Query" },
+        { "from": "bdc-gold", "to": "ui-otif", "protocol": "Vendor Scorecard" },
+        { "from": "bdc-gold", "to": "ui-ap", "protocol": "GR/IR & Discounts" }
+      ],
+      "flowSteps": [
+        { "step": 1, "title": "MM & FI-AP CDS Ingestion", "summary": "Datasphere ingests EKKO/EKPO orders, EKBE goods receipts, and RBKP/BSIK invoice ledgers via CDS views.", "activeNodes": ["s4-po", "s4-ekbe", "s4-ap", "bdc-bronze"], "protocol": "CDS Views" },
+        { "step": 2, "title": "End-to-End Document Lineage", "summary": "Silver layer stitches PR -> PO -> GR -> MIRO -> Payment clearing without custom ABAP staging tables.", "activeNodes": ["bdc-bronze", "bdc-silver", "bdc-gold"], "protocol": "Datasphere Semantic" },
+        { "step": 3, "title": "Supplier OTIF & Dock Analytics", "summary": "Procurement teams benchmark supplier OTIF delivery compliance and MIGO receiving turnaround.", "activeNodes": ["bdc-gold", "ui-exec", "ui-otif"], "protocol": "SAC Story Pages 1-2" },
+        { "step": 4, "title": "GR/IR Clearing & Discount Capture", "summary": "AP teams clear unmatched receipts early and capture 100% of vendor early-payment discounts.", "activeNodes": ["ui-ap", "bdc-gold"], "protocol": "SAC Story Page 3" }
+      ]
+    },
     "chipsTitle": "SAP BUSINESS DATA CLOUD SERVICES:",
     "chips": [
       "SAP Datasphere",

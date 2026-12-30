@@ -59,6 +59,12 @@ function validate() {
     if (!parsed.basicIntro || parsed.basicIntro.trim().length === 0) {
       throw new Error(`App ${sol.slug} missing non-empty basicIntro`);
     }
+    if (!parsed.briefing) {
+      throw new Error(`App ${sol.slug} missing briefing object (problem & solution summary)`);
+    }
+    if (!parsed.architecture?.topology) {
+      throw new Error(`App ${sol.slug} missing architecture.topology for 3D blueprint view`);
+    }
     if (!parsed.contact || !parsed.contact.email) {
       throw new Error(`App ${sol.slug} missing valid contact object`);
     }

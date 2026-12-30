@@ -3,7 +3,7 @@
     "id": "p1",
     "accent": "#0070F2",
     "title": "SAP BTP Applications & Vibe Coding",
-    "tagline": "Clean Core Cloud Foundry solutions, autonomous agents, and rapid enterprise AI vibe coding.",
+    "tagline": "Enterprise Cloud Foundry solutions, autonomous agents, and rapid enterprise AI vibe coding.",
     "icon": "Box",
     "order": 1,
     "solutionCount": 7
@@ -12,10 +12,10 @@
     "id": "p2",
     "accent": "#8B5CF6",
     "title": "Accelerators & Migration Modernization",
-    "tagline": "Automated SAP HANA Cloud and Datasphere calculation view transformation suite.",
+    "tagline": "Automated SAP HANA Cloud, BW, and Datasphere calculation view transformation suite.",
     "icon": "Zap",
     "order": 2,
-    "solutionCount": 1
+    "solutionCount": 2
   },
   {
     "id": "p3",

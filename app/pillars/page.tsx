@@ -1,7 +1,10 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { SiteHeader } from '@/components/SiteHeader';
 import pillarsData from '@/content/pillars.json';
 import solutionsData from '@/content/solutions.json';
 import { BotSprite } from '@/components/BotSprite';
@@ -17,21 +20,30 @@ const iconMap: Record<string, React.ReactNode> = {
 };
 
 export default function PillarsHubPage() {
+  const router = useRouter();
   const [showBubble, setShowBubble] = useState<boolean>(true);
+  const [mounted, setMounted] = useState<boolean>(false);
+
+  useEffect(() => {
+    setMounted(true);
+    router.replace('/#pillars');
+  }, [router]);
 
   return (
-    <div className="min-h-[calc(100vh-56px)] bg-transparent text-[var(--text)] px-6 sm:px-8 py-8 sm:py-10 max-w-[1200px] mx-auto relative pb-32">
-      {/* Back to Home Button */}
-      <div className="mb-6">
-        <Link
-          href="/"
-          prefetch={true}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-2)] text-xs font-semibold text-[var(--navy)] transition-colors shadow-xs"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to Home</span>
-        </Link>
-      </div>
+    <div className="min-h-screen pb-32 text-[var(--text)]">
+      <SiteHeader />
+      <div className="px-6 sm:px-8 py-8 sm:py-10 max-w-[1200px] mx-auto relative">
+        {/* Back to Home Button */}
+        <div className="mb-6">
+          <Link
+            href="/#pillars"
+            prefetch={true}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-2)] text-xs font-semibold text-[var(--navy)] transition-colors shadow-xs"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Back to 4 Strategic Pillars</span>
+          </Link>
+        </div>
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-6 mb-10 sm:mb-12">
         <div className="max-w-2xl">
@@ -107,30 +119,37 @@ export default function PillarsHubPage() {
         })}
       </div>
 
-      {/* Docked Bot in bottom right with speech bubble */}
-      <aside
-        className="fixed bottom-6 right-6 z-30 flex items-end gap-3 pointer-events-auto"
-        onMouseEnter={() => setShowBubble(true)}
-      >
-        {/* Thinking Speech Bubble */}
-        {showBubble && (
-          <BotBubble
-            text="Pick a pillar to explore."
-            durationMs={5000}
-            placement="left"
-            onDismiss={() => setShowBubble(false)}
-          />
-        )}
+      {/* Docked Bot in bottom right of web browser with speech bubble */}
+      {mounted &&
+        createPortal(
+          <aside
+            className="fixed bottom-6 right-6 z-50 flex items-end gap-3 pointer-events-auto select-none"
+            onMouseEnter={() => setShowBubble(true)}
+          >
+            {/* Thinking Speech Bubble */}
+            {showBubble && (
+              <BotBubble
+                text="Pick a pillar to explore."
+                durationMs={25000}
+                placement="left"
+                onDismiss={() => setShowBubble(false)}
+              />
+            )}
 
-        {/* Bot Avatar */}
-        <div
-          className="relative cursor-pointer group shrink-0"
-          onClick={() => setShowBubble((prev) => !prev)}
-        >
-          <BotSprite pose="idle" heightPx={130} alt="Docked Aayam Guide" />
-          <div className="w-16 h-2 bg-black/10 rounded-full blur-[2px] mx-auto mt-[-4px]" />
-        </div>
-      </aside>
+            {/* Bot Avatar */}
+            <button
+              type="button"
+              aria-label="Toggle Aayam guide speech bubble"
+              className="relative cursor-pointer group shrink-0 bg-transparent border-0 p-0"
+              onClick={() => setShowBubble((prev) => !prev)}
+            >
+              <BotSprite pose="idle" heightPx={130} alt="Docked Aayam Guide" />
+              <div className="w-16 h-2 bg-black/10 rounded-full blur-[2px] mx-auto mt-[-4px]" />
+            </button>
+          </aside>,
+          document.body
+        )}
+      </div>
     </div>
   );
 }

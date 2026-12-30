@@ -1,0 +1,1512 @@
+
+--- PAGE 1 ---
+HanaMorph – Technical Architecture & 
+Operations Document
+SAP S/4HANA (HDD) to SAP Datasphere Migration Pipeline
+Table of Contents
+1. Executive Overview & Architecture
+2. The Four Functional Studios (UI5 Cockpit)
+3. Core Engine Deep-Dive (srv/lib)
+4. Database & API Reference
+5. Deployment & Operations
+6. Appendix A – Implementation Notes and Open Items
+Field Detail
+Document Title HanaMorph Technical Architecture & Operations
+Document
+Product HanaMorph Migration Suite (CDS & Calculation
+View to SAP Datasphere)
+Version 1.0 (aligned to application version 1.0.0)
+Date 20 November 2026
+Classification Internal – Technical Documentation
+Basis Source code review of the HANAMORPH
+repository (CAP backend, SAPUI5 cockpit, scripts,
+export samples)
+HanaMorph – Technical Architecture & Operations Document
+Page 1 of 38
+
+--- PAGE 2 ---
+1. Executive Overview & Architecture
+1.1 Purpose and Scope
+HanaMorph is a migration engine and SAPUI5 cockpit that extracts the definitions of SAP
+S/4HANA ABAP CDS views and SAP HANA calculation views from a source system (the
+HDD system), transforms them into SAP Datasphere-native artifacts, and deploys the
+resulting objects to a Datasphere tenant. It is intended for data and analytics engineers
+who need to move large, heterogeneous view landscapes into Datasphere in a repeatable,
+reviewable manner rather than rebuilding each object by hand.
+The tool produces and deploys the following Datasphere artifacts:
+Local Tables – physical ingestion targets.
+Fact Views – Data Builder views, including pure SELECT  canvas SQL.
+Analytic Models – Business Builder reporting models with dimensions, measures and
+default aggregation.
+Replication Flows – native ingestion flows for initial load and delta (change data
+capture).
+1.2 Technology Stack
+Layer Technology Notes
+Backend framework SAP Cloud Application
+Programming Model (CAP),
+Node.js
+@sap/cds  ^9.9.4, served
+through cds-serve  with an
+Express bootstrap
+Source connectivity @sap/hana-client  ^2.30.27 Direct SQL connection to the
+S/4HANA database
+Calculation view
+parsing
+fast-xml-parser  ^4.5.0 XML to object tree with @_
+attribute prefix
+Datasphere
+deployment
+@sap/datasphere-cli
+^2026.22.0
+Invoked through npx ,
+authenticated by OAuth 2.0
+bearer token
+Persistence (jobs, logs,
+catalog cache)
+SQLite via @cap-js/sqlite File db.sqlite ; schema
+auto-deployed at startup
+HanaMorph – Technical Architecture & Operations Document
+Page 2 of 38
+
+--- PAGE 3 ---
+1.3 Dual-Mode Operating Architecture
+HanaMorph operates in one of two modes, selected by the USE_MOCK  setting.
+Configuration precedence. The configuration manager ( srv/lib/config.js ) resolves
+each value in this order: (1) environment variable, (2) config.json , (3) built-in default. If
+neither an environment variable nor config.json  defines USE_MOCK , the default is mock
+mode (true). This is a deliberate safe default: an unconfigured instance never attempts a
+live connection.
+1.4 Logical Architecture
+The pipeline is organised as four cooperating engine layers behind a single OData V4
+service:
+Layer Technology Notes
+Frontend SAPUI5 (XML views, JS
+controllers)
+Served statically from app/
+Packaging MTA ( mta.yaml ) Targets SAP BTP Cloud
+Foundry
+Aspect Live Mode ( USE_MOCK = false ) Mock / Offline Mode ( USE_MOCK =
+true )
+Catalog source Direct SQL against the S/4HANA
+database
+In-memory fixture catalog
+( srv/fixtures/extended-
+catalog.js )
+CDS discovery ABAP dictionary table DDDDLSRC
+(active source, AS4LOCAL = 'A' )
+Fixture entries with embedded
+DDL
+Calculation
+view discovery
+_SYS_REPO.ACTIVE_OBJECT  (suffix
+calculationview ); fallback
+_SYS_BI.BIMC_ALL_CUBES
+Fixture entries with embedded
+XML
+Status reported
+to UI
+LIVE S/4HANA (HDD)  or
+DISCONNECTED
+MOCK DATA
+Typical use Real migrations Demonstration, UI development,
+automated service tests
+HanaMorph – Technical Architecture & Operations Document
+Page 3 of 38
+
+--- PAGE 4 ---
+1. Search and discovery – parameterised, limit-bounded catalog search across CDS and
+calculation views.
+2. Extract – converts a CDS DDL statement or a calculation scenario XML into a common
+internal model (name, sources, columns, dependencies, node hierarchy).
+3. Transform – compiles the internal model into CSN 2.0 definitions, tier SQL, replication
+flow definitions and bulk packages.
+4. Deploy – authenticates to Datasphere and executes deployments through the
+Datasphere CLI.
+flowchart TB
+    subgraph SRC["Source Landscape"]
+        S4[("SAP S/4HANA DB (HDD)<br/>DDDDLSRC, _SYS_REPO.ACTIVE_OBJECT")]
+        MOCK[["Mock Fixture Catalog<br/>extended-catalog.js"]]
+    end
+    subgraph APP["HanaMorph on CAP Node.js"]
+        UI["SAPUI5 Cockpit<br/>Landing + 4 Studios"]
+        API["MigrationService<br/>OData V4"]
+        HC["hana-connector.js"]
+        EX["extract-service.js"]
+        TR["transform-service.js"]
+        DP["deploy-service.js"]
+        CFG["config.js<br/>env > config.json > default"]
+        DB[("SQLite<br/>Jobs, Logs, Catalog")]
+    end
+    subgraph DSP["SAP Datasphere Tenant"]
+        LT["Local Tables"]
+        RF["Replication Flows"]
+        FV["Fact Views"]
+        AM["Analytic Models"]
+    end
+    UI --> API
+    API --> HC
+    API --> EX
+    API --> TR
+    API --> DP
+    API --> DB
+    CFG -.-> HC
+    CFG -.-> DP
+HanaMorph – Technical Architecture & Operations Document
+Page 4 of 38
+
+--- PAGE 5 ---
+    HC -->|"Live: SQL"| S4
+    HC -->|"Mock"| MOCK
+    EX --> HC
+    DP -->|"OAuth 2.0 token + CLI"| DSP
+    S4 -.->|"Initial + Delta CDC"| RF
+    RF --> LT
+    LT --> FV
+    FV --> AM
+1.5 End-to-End Migration Flow
+For a single view the lifecycle is: Discover (search the catalog) → Inspect (artifacts and
+columns) → Configure (column semantics and object naming) → Generate (CSN, SQL,
+replication flow definitions) → Deploy (Datasphere CLI) → Ingest (replication flow run).
+The asynchronous startJob  pipeline records each stage in the MigrationJobs  and
+JobLogs  entities with the statuses EXTRACTING  (20%), TRANSFORMING  (45%),
+DEPLOYING  (70%), LOADING  (90%) and COMPLETED  (100%), or FAILED  with an error
+message.
+1.6 Target Environment
+Credentials are deliberately excluded from this document; see Section 5.5 and Appendix
+A for credential-handling guidance.
+2. The Four Functional Studios (UI5 Cockpit)
+The cockpit is a single-page SAPUI5 application with a landing page and four studios, each
+reachable by its own route ( cds , calcview , bulk , replication ). The landing page
+displays a connection badge (Connected, Mock Data, Live S/4HANA or Disconnected)
+driven by the getSystemInfo  function. The CDS and Calculation View studios share a
+Item Value
+Datasphere tenant ais-bdc-dsp-tdd.eu10.hcs.cloud.sap
+Harmonization space (default) AIS_HARMONIZATION_
+Inbound (ingestion) space AIS_INBOUND
+Source schema SAPHANADB
+HanaMorph – Technical Architecture & Operations Document
+Page 5 of 38
+
+--- PAGE 6 ---
+common base controller ( BasePipelineController.js ) that implements search,
+selection, wizard navigation and artifact generation; their dedicated controllers are thin
+specialisations that set the pipeline type. The Bulk and Replication studios have their own
+controllers.
+2.1 Studio 1 – CDS View Migration Studio
+Objective. Migrate one ABAP CDS view at a time into a Datasphere Fact View and
+Analytic Model with full user control over columns and names.
+Live discovery and search.
+The search field is debounced on the client: input is held for 350 ms after the last
+keystroke before a request is sent, which avoids a server round trip per character.
+The searchViews  function runs a parameterised LIKE  query (wildcards *  are
+translated to % ) against DDDDLSRC , ordered by name, with a result limit of 80 by
+default and a hard cap of 200 per request.
+A module filter narrows results by naming heuristics: MM (purchasing, material,
+supplier, stock), SD (sales, billing, customer, order), FI/FICO (journal, ledger, account),
+CO (cost, profit, controlling), PP (production, work centre) and CUSTOM (names
+beginning with Z  or Y ).
+The project targets a catalog of more than 120,000 views with sub-30 ms server-side
+query latency; the bounded TOP  clause and parameterised pattern are the
+mechanisms that support this target. The latency figure is a design objective and is
+not asserted by an automated benchmark in the repository (see Appendix A).
+Five-step guided wizard.
+Step Name Function
+1 Select CDS View Live filtered table; one-click selection
+2 Artifacts Dynamic inspection of what the view actually
+contains
+3 Columns Rename fields, set business labels, toggle key and
+measure semantics
+4 Object Naming Set technical and business names for the table,
+Fact View and Analytic Model; set the verified
+fromTableName  source reference
+HanaMorph – Technical Architecture & Operations Document
+Page 6 of 38
+
+--- PAGE 7 ---
+Dynamic join detection. After the DDL is read, the extractor determines whether the
+view uses joins ( join  keyword), associations ( association  keyword) or more than one
+source. If any applies, the view is marked isGraphicalEligible  and a GRAPHICAL
+artifact (relational join diagram) is offered in addition to the always-present TABLE
+(underlying physical tables) and SQL (catalog definition) artifacts. Single-source views
+therefore show only TABLE and SQL; no artificial or placeholder artifacts are generated.
+Column semantic mapping. Initial semantics are inferred from column names and can be
+overridden by the user in Step 3:
+Deliverables. A self-contained CSN JSON package (zero missing object references), a
+standalone #CUBE  fact entity, a base ingestion table definition, an Analytic Model CSN,
+and a pure SELECT  SQL statement suitable for pasting into a Datasphere SQL view.
+Step Name Function
+5 Code & Downloads Download CSN packages, standalone fact entity, or
+pure SQL canvas query
+Semantic Heuristic (case-insensitive)
+Key Name ends with ID , KEY  or NUM , or contains
+EBELN , VBELN , MATNR
+Measure (extract stage) Contains AMOUNT , PRICE , QTY , QUANTITY , NETWR ,
+NETPR
+Measure (transform stage) Contains QUANTITY , QTY , AMOUNT , COUNT , SCRAP ,
+YIELD , REWORK , VALUE , LIMIT
+Date / Timestamp Names containing DATE , TIME , or ending _AT ,
+AEDAT , ERDAT , TIMESTAMP
+Decimal(15,2) Names containing AMOUNT , PRICE , NETWR , NETPR ,
+MENGE
+Default cds.String(100)  (or String(40)  for identifier-
+like names)
+HanaMorph – Technical Architecture & Operations Document
+Page 7 of 38
+
+--- PAGE 8 ---
+2.2 Studio 2 – Calculation View Migration Studio
+Objective. Migrate HANA calculation views, preserving their internal multi-node logic as a
+tiered Datasphere design.
+Extraction. The active scenario XML is read from the CDATA column of
+_SYS_REPO.ACTIVE_OBJECT  for the selected object (suffix calculationview ) and parsed
+into an object tree. The extractor reads:
+Data sources – physical tables and underlying views referenced by the scenario.
+Calculation nodes – projection, join, aggregation and union nodes, each with its input
+node references and column mappings.
+Join semantics – join type (inner or left outer) and join attribute conditions resolved
+to left and right source columns.
+Calculated attributes – identifier, data type, length, precision, scale and the formula
+text (for example IF(ISNULL(...))  patterns, which are converted to null-safe
+expressions).
+Data category – cube or dimension, used to choose the semantic type of the target.
+Node hierarchy and multi-tier DAG. The extractor builds a nodeHierarchy  array in which
+each entry records the node identifier, type, input nodes, root flag (the last node in the
+scenario is the root), join details, calculated attributes and mappings. The transform
+engine uses this hierarchy to emit a multi-tier directed acyclic graph (DAG): one
+Datasphere view per significant calculation node, chained to mirror the original scenario,
+plus the tier-by-tier SQL. Trivial single-table wrapper nodes are collapsed to avoid
+unnecessary tiers. An added RECORD_COUNT  measure (value 1) is appended at the top
+node by default so that aggregation models always have a countable measure.
+Measure handling. Aggregation measures in the source scenario are mapped to
+Datasphere Analytic Model measures with the #SUM  default aggregation.
+Recursive sub-view resolution. Resolving a calculation view that itself consumes other
+calculation views, down to physical base tables, is a target capability of the design
+(documented in the project plan with a depth of five). The code reviewed for this
+document resolves the nodes within a single scenario and records its data sources; see
+Appendix A for the status of cross-view recursion.
+2.3 Studio 3 – Bulk Multi-View Migration Studio ("Shopping Cart")
+Objective. Migrate many views in one operation while avoiding duplicated ingestion of
+shared source tables.
+HanaMorph – Technical Architecture & Operations Document
+Page 8 of 38
+
+--- PAGE 9 ---
+Shopping-cart workflow.
+1. The user searches (CDS and calculation views) and ticks views across multiple
+searches; selections accumulate in a review cart.
+2. The user reviews the cart and removes unwanted views before any extraction occurs.
+3. The rationalizeSources  action extracts every view in the cart and builds a source-
+overlap report.
+4. The user confirms deduplication decisions per shared table.
+5. The generateBulkArtifacts  action produces one master CSN bundle, aggregated
+SQL and a bulk replication flow.
+Duplicate physical table deduplication. For every physical table referenced by more than
+one view, the rationalizer records the referencing views and the superset of columns
+across all of them, so that a single shared table can serve every consumer. A suggested
+layer is attached to each table:
+Per table, the user's decision is either BLOCK (default: merge into one shared table built
+from the superset columns) or KEEP (retain a separate table per view).
+Star schema generation. The design objective is to compose the deduplicated tables into
+a star-schema data mart in which fact views reference shared dimensions through CDS
+associations. The bulk generator in the reviewed code produces the deduplicated master
+CSN, the per-view definitions and the replication flow; see Appendix A regarding the
+dedicated star-schema action and association generation.
+2.4 Studio 4 – Dedicated Replication Flow Studio
+Objective. Separate data ingestion from view modelling so that data engineers can
+manage replication independently.
+Load-mode policy.
+Condition Suggested layer
+Master-data table (for example MARA , MAKT ,
+KNA1 , LFA1 , T001 , T001W , or names containing
+MASTER , TEXT , DIMENSION )
+SHARED_DIMENSION
+Non-master table referenced by two or more views SHARED_LOCAL_TABLE
+Table used by a single view DEDICATED_FACT
+HanaMorph – Technical Architecture & Operations Document
+Page 9 of 38
+
+--- PAGE 10 ---
+Master-data classification is automatic (known master tables and naming tokens) and can
+be overridden per task. The generated flow definition targets a local table in the
+configured space, with autoCreateTargetTables  enabled.
+Deployment actions (all executed through @sap/datasphere-cli ):
+1. Deploy Local Table – creates the target table from CSN.
+2. Deploy Replication Flow – uploads the flow definition from a temporary file, which is
+removed afterwards.
+3. Run Replication Flow – starts the flow ( tasks replication-flows run ).
+4. Get Status – queries the flow status ( tasks replication-flows status ).
+5. Deploy Table and Replication Flow – the combined end-to-end sequence (Phase 1
+connection validation, Phase 2 source object configuration, Phase 3 flow creation,
+Phase 4 data ingestion, Phase 5 CDC active).
+When the CLI reports an error (for example a permission failure), the service returns a
+NOTICE status with the CLI message rather than aborting, and the UI offers the
+generated flow JSON for manual deployment.
+3. Core Engine Deep-Dive (srv/lib)
+All engine logic is implemented as singleton service classes under srv/lib , orchestrated
+by the CAP service handler srv/migration-service.js . The handler layer is intentionally
+thin: it validates input, selects the extractor (calculation view versus CDS), calls the
+transform or deploy service, and shapes the OData response.
+Data category Load mode Behaviour
+Master data InitialOnly  (also written as
+Initial )
+One-time snapshot; target is
+truncated before load
+Transactional
+data
+InitialAndDelta Initial load followed by continuous
+change data capture (CDC)
+HanaMorph – Technical Architecture & Operations Document
+Page 10 of 38
+
+--- PAGE 11 ---
+3.1 Module Map
+In migration-service.js , an object is treated as a calculation view when its name starts
+with CA_  or CV_ ; all other names are treated as CDS views, unless the caller passes an
+explicit viewType .
+3.2 extract-service.js – Extraction and Parsing
+Public interface.
+Both methods obtain the raw definition from the connector (live) or from the fixture
+catalog (mock). If no definition can be resolved, a descriptive error is raised, for example
+"CDS View 'X' definition could not be resolved from catalog".
+Module Responsibility Depends on
+config.js Resolves configuration from
+environment, config.json  and
+defaults
+Node fs
+hana-
+connector.js
+Source-system access: status,
+search, DDL and XML retrieval,
+dependency lookup
+@sap/hana-client , config.js ,
+mock fixtures
+extract-
+service.js
+Parses DDL or scenario XML into
+the common internal model
+hana-connector.js , fast-xml-
+parser
+transform-
+service.js
+Generates CSN 2.0, SQL,
+replication flows and bulk
+packages
+None (pure functions over the
+model)
+deploy-
+service.js
+OAuth token management and
+Datasphere CLI execution
+config.js , Node
+child_process
+Method Input Output
+extractCDS(viewName) CDS view or SQL view
+name
+Internal model (type CDS )
+extractCalc(viewName) Calculation view
+name
+Internal model (type CALC_VIEW ) with
+nodes  and nodeHierarchy
+HanaMorph – Technical Architecture & Operations Document
+Page 11 of 38
+
+--- PAGE 12 ---
+CDS DDL parsing. The parser first removes the ABAP internal metadata block ( /*+
+[internal] ... */ ). It then attempts two grammars in order:
+1. ABAP CDS syntax – define [root] view [entity] <name> ... as select from
+<source> { <columns> } . When the FROM  clause contains joins, every joined source
+is extracted and join keywords ( ON , LEFT , RIGHT , INNER , OUTER , AS , CROSS ) are
+filtered out of the source list.
+2. SQL DDL syntax – SELECT <columns> FROM <sources> , used for catalog SQL views.
+If neither grammar matches, extraction fails with "Unable to parse DDL syntax for view X".
+Column lists are split into name, alias and expression, and data types, key flags and
+measure flags are inferred as described in Section 2.1.
+Calculation scenario traversal. The XML is parsed with attribute names prefixed @_ .
+Single-element and multi-element nodes are normalised to arrays so the traversal is
+uniform. The extractor collects:
+dataSources/DataSource  – identifier and type of each base object.
+calculationViews/calculationView  – each node with xsi:type , input  references
+(with the leading #  removed), mapping  source/target pairs, joinAttribute  names,
+joinType  and calculatedViewAttributes .
+Scenario dataCategory  – defaults to CUBE  when absent.
+HANA data types ( VARCHAR , NVARCHAR , INTEGER , DECIMAL , DATE , TIMESTAMP ) are
+mapped to CDS types by _mapHanaTypeToCds ; any unrecognised type falls back to
+cds.String .
+Pipeline SQL construction. _buildCalcViewPipeline  walks the nodes in order and emits
+one common table expression (CTE) per node, with the last node treated as the top node:
+Node type Generated SQL pattern
+Projection SELECT  with source AS target  mappings from
+the input node
+Join INNER JOIN  or LEFT OUTER JOIN  of two inputs
+(aliases A , B ) with ON  conditions derived from
+joinAttribute  and mapping lookups; 1 = 1  if
+none
+Aggregation Grouped SELECT  with aggregated measures
+HanaMorph – Technical Architecture & Operations Document
+Page 12 of 38
+
+--- PAGE 13 ---
+Formulas of the form IF(ISNULL(col), default, col)  in calculated attributes are
+rewritten into null-safe SQL. When enabled, a constant 1 AS RECORD_COUNT  column is
+added at the top node.
+Internal model contract. Every extractor returns the same shape, so downstream
+services are independent of the source type:
+3.3 transform-service.js – CSN Compiler and SQL Generator
+The transform service is the largest module. It is a set of deterministic functions that
+convert the internal model and a naming configuration into deployable text artifacts.
+Technical-name sanitisation. Source names can contain namespaces (for example
+/1BS/CDS_EXP_SALESORDER ) that are invalid as Datasphere technical names. Every
+generated name is sanitised: leading /  or \  removed, remaining separators replaced by
+_ , all other non-alphanumeric characters replaced by _ , and a leading _  added if the
+name starts with a digit. Defaults are <base>_TBL  (base table), <base>_V  (Fact View)
+and <base>_AM  (Analytic Model), each overridable from Wizard Step 4.
+Node type Generated SQL pattern
+Union UNION ALL  over input nodes
+Field Description
+name , target , type View name, technical SQL name, CDS  or
+CALC_VIEW
+sources[] { tableName, alias or type, isBase }
+columns[] { name, originalName, dataType, isKey,
+isMeasure }
+dependencies[] { BASE_OBJECT_NAME, BASE_OBJECT_TYPE
+}
+hasJoins , hasAssociations ,
+isGraphicalEligible
+Structural flags that drive the GRAPHICAL
+artifact
+rawDdl Cleaned DDL (CDS)
+nodes[] , nodeHierarchy[] Calculation views only: node list and DAG
+description
+HanaMorph – Technical Architecture & Operations Document
+Page 13 of 38
+
+--- PAGE 14 ---
+Column normalisation. generateModularArtifacts(model, selectedColumns,
+namingConfig)  accepts three input forms: no selection (all model columns), an array of
+column names, or an array of mapping objects with sourceName , targetName ,
+targetLabel , dataType , isKey  and isMeasure . All three are normalised into one
+structure before generation. Type conversion to CSN is performed by _toCsnType :
+Generated artifacts. One call returns a complete result set:
+Input type CSN output
+String(n) cds.String  with length  n
+Decimal(p, s) cds.Decimal  with precision  p and scale  s
+Integer, Date, Timestamp, Boolean Corresponding cds.*  type
+Anything else cds.String , length 40
+Output Purpose
+tableJsonString Base ingestion table CSN (target of the
+replication flow)
+viewJsonString Fact View CSN with the underlying
+table bundled for self-containment
+analyticModelJsonString Analytic Model with dimension
+attributes, measures and default #SUM
+aggregation
+packageJsonString Complete package: table, Fact View and
+Analytic Model in one CSN file
+multiTierPackageJsonString ,
+tierSqlsJsonString ,
+nodeHierarchyJsonString
+Multi-tier DAG package, per-tier SQL
+and node hierarchy (calculation views)
+standaloneFactJsonString Single #CUBE  entity without a query
+block; imports with no external
+dependencies
+HanaMorph – Technical Architecture & Operations Document
+Page 14 of 38
+
+--- PAGE 15 ---
+Annotations and semantics. Elements carry @EndUserText.label  (business label); keys
+carry key: true ; measures carry @Analytics.measure ; analytic entities carry
+@Analytics.dataCategory: '#CUBE' . The semanticUsage  setting (default FACT )
+selects the semantic category of the target.
+Key enforcement. ensureKey  guarantees that every entity has at least one key element.
+If none is defined, the first non-measure column (or, failing that, the first column) is
+promoted to key, because Datasphere requires keyed entities for analytical objects.
+Dependency completeness. Package CSNs bundle the base table definition together
+with the view definition, so every query.SELECT.from.ref  and projected column
+resolves within the same file. This is the mechanism that prevents missing object errors
+during Import Objects from CSN/JSON File in the Data Builder.
+Multi-tier DAG generation. _generateMultiTierDagArtifacts  reads nodeHierarchy ,
+identifies the root node, collapses trivial single-table wrapper nodes (for example a
+parameter projection over one base table) and emits one view definition per remaining
+tier, linked in dependency order, together with matching tier SQL.
+Bulk and rationalisation functions.
+Output Purpose
+optimizedSql Pure SELECT  statement for the
+Datasphere SQL view canvas (no
+CREATE VIEW  wrapper); measures
+wrapped in COALESCE
+completeDdlSql Full DDL variant
+replicationFlowMaster/DeltaJsonString ,
+replicationFlowCliCommand
+Ready-to-deploy flow definitions and
+CLI command
+Function Role
+rationalizeSources(models) Builds the source-overlap map: referencing
+views, superset columns, master-data flag,
+suggested layer; counts unique and
+duplicated sources
+HanaMorph – Technical Architecture & Operations Document
+Page 15 of 38
+
+--- PAGE 16 ---
+3.4 deploy-service.js – Datasphere Authentication and Deployment
+OAuth 2.0 bearer token management. getAccessToken  performs the OAuth client
+credentials grant against the configured token URL, authenticating with HTTP Basic
+(client ID and secret, Base64-encoded). The token is cached in memory and reused until
+60 seconds before expiry ( expires_in  defaults to 3600 s if absent), so concurrent
+operations share one token and a token is never used at the edge of expiry. If credentials
+are incomplete or the request fails, the method returns null , and callers convert this into
+a clear "could not acquire token" error.
+Datasphere CLI execution. All object operations are executed through npx
+@sap/datasphere-cli . Before each operation the CLI is logged in non-interactively with
+the cached token ( login --host <host> --access-token <token> -F ). Flow definitions
+are written to a uniquely named temporary file, passed with --file-path , and deleted
+after the command returns.
+Function Role
+generateBulkArtifacts(models,
+options)
+Applies BLOCK/KEEP decisions, builds
+deduplicated master definitions, per-view
+definitions, aggregated SQL and replication
+tasks
+generateReplicationFlow(options) Builds a flow definition: default name
+RF_AIS_HARMONIZATION , source connection
+S4HANA_SOURCE , local-table target,
+allowMissingDependencies  and
+autoCreateTargetTables  enabled; per-task
+load type and truncation
+transformToCSN(model, space,
+viewName)
+Single-view CSN plus SQL used by the
+asynchronous startJob  pipeline
+Method CLI operation Result semantics
+deployCSN Builds a view/Analytic
+Model payload from the
+CSN and creates the
+objects
+Throws on authentication
+failure
+HanaMorph – Technical Architecture & Operations Document
+Page 16 of 38
+
+--- PAGE 17 ---
+Default spaces: transformation deployments use defaultSpace ; replication operations
+use inboundSpace , falling back to AIS_INBOUND .
+3.5 hana-connector.js – Source System Connectivity
+Connection lifecycle. The connector is a singleton holding one client connection.
+ensureConnected  is lazy and idempotent: it returns immediately if already connected,
+returns false  if host, user or password is missing, and otherwise opens a connection to
+host:port  with the configured encrypt  and sslValidateCertificate  options. Failures
+are logged and reported as false , not thrown, so the UI can display DISCONNECTED
+instead of crashing the service.
+Query interface.
+Method CLI operation Result semantics
+deployLocalTable Local table creation in the
+target space
+SUCCESS  or NOTICE
+deployReplicationFlow objects replication-
+flows create
+SUCCESS  or NOTICE  (CLI
+message returned)
+runReplicationFlow tasks replication-
+flows run
+SUCCESS  or NOTICE
+getReplicationFlowStatus tasks replication-
+flows status
+Status text or NOTICE
+deployTableAndReplicationFlow Five-phase sequence
+(validate, configure,
+create flow, ingest, CDC
+active)
+Halts after Phase 3 with
+NOTICE  and the CLI
+message if flow creation
+fails
+Method Source objects Notes
+getStatus() – Returns useMock ,
+hanaConnected , mode ,
+datasphereConnected
+searchViews(query, module,
+viewType, topLimit)
+DDDDLSRC ;
+_SYS_REPO.ACTIVE_OBJECT ; fallback
+_SYS_BI.BIMC_ALL_CUBES
+Parameterised LIKE , limit
+capped at 200, sorted by
+name
+HanaMorph – Technical Architecture & Operations Document
+Page 17 of 38
+
+--- PAGE 18 ---
+Search text and object names are always passed as bound parameters. The module filter
+and the schema name are interpolated into the SQL text from fixed internal values and the
+configured schema, respectively, not from end-user input. Calculation view discovery
+degrades gracefully: if the repository query fails, the connector logs a warning and
+queries BIMC_ALL_CUBES  instead.
+3.6 config.js – Configuration and Environment Precedence
+Method Source objects Notes
+listCDSViews()  /
+listCalcViews()
+As above Top 100 CDS or top 200
+calculation views
+getCdsViewDefinition(name) DDDDLSRC.SOURCE ; fallback
+SYS.VIEWS.DEFINITION
+Active source only
+getCalcViewXml(name) _SYS_REPO.ACTIVE_OBJECT.CDATA Suffix calculationview
+getDependencies(name) SYS.OBJECT_DEPENDENCIES Returns an empty list on
+error
+Setting Environment variable config.json  key Default
+Mode USE_MOCK  ( true  or 1 ) USE_MOCK true
+HANA host HANA_HOST hana.host empty
+HANA port HANA_PORT hana.port 443
+HANA user HANA_USER hana.user empty
+HANA
+password
+HANA_PASSWORD hana.password empty
+Destination
+name
+HANA_DESTINATION hana.destinationName HANA_ONPREM_DEST
+Encryption – hana.encrypt true
+Certificate
+validation
+– hana.sslValidateCertificate false
+Datasphere
+host
+DATASPHERE_HOST datasphere.host empty
+Token URL DATASPHERE_TOKEN_URL datasphere.tokenUrl empty
+Client ID DATASPHERE_CLIENT_ID datasphere.clientId empty
+HanaMorph – Technical Architecture & Operations Document
+Page 18 of 38
+
+--- PAGE 19 ---
+A malformed config.json  is logged and ignored (defaults apply) rather than preventing
+startup.
+4. Database & API Reference
+4.1 Persistence Model
+The data model is defined in db/schema.cds  under the namespace hanamorph . It stores
+the cached catalog, artifact descriptors, migration jobs and their logs. In development the
+model is deployed automatically to SQLite ( db.sqlite ) when the server starts.
+Enumerations.
+Entity SourceCatalog  – cache of discovered views, refreshed by listCDSViews  and
+listCalcViews .
+Setting Environment variable config.json  key Default
+Client secret DATASPHERE_CLIENT_SECRET datasphere.clientSecret empty
+Default space DATASPHERE_SPACE datasphere.defaultSpace AIS_HARMONIZATION_
+Inbound space DATASPHERE_INBOUND_SPACE datasphere.inboundSpace AIS_INBOUND
+Type Values
+ViewType CDS , CALC_VIEW
+JobStatus PENDING , EXTRACTING , TRANSFORMING ,
+DEPLOYING , LOADING , COMPLETED , FAILED
+LogLevel INFO , WARN , ERROR
+Field Type Description
+name  (key) String(120) View name
+type ViewType CDS  or CALC_VIEW
+sqlViewName String(120) SQL (catalog) name; for calculation views
+_SYS_BIC."<package>/<name>"
+HanaMorph – Technical Architecture & Operations Document
+Page 19 of 38
+
+--- PAGE 20 ---
+Entity ViewArtifacts  – descriptor of an inspectable artifact.
+Entity MigrationJobs  (aspects cuid  and managed : ID , createdAt , createdBy ,
+modifiedAt , modifiedBy ).
+Field Type Description
+description String(255) Display text
+packageOrSchema String(120) Repository package or database schema
+columnCount Integer Default 0
+hasAggregations Boolean Default false (true for calculation views)
+supportedStatus String(30) Default SUPPORTED
+unsupportedReasons LargeString Populated when a view cannot be migrated
+Field Type Description
+id  (key) UUID Generated per request
+viewName String(120) Owning view
+artifactType String(50) GRAPHICAL , TABLE  or SQL
+name String(120) Display name
+columnCount Integer Number of columns
+details LargeString DDL, source list or node description
+Field Type Description
+sourceViewName ,
+sourceViewType
+String(120), ViewType Source object
+targetSpace , targetViewName String(60), String(120) Datasphere
+destination
+status JobStatus Default PENDING
+progress Integer 0 to 100
+csnPayload , generatedSql LargeString Generated artifacts
+HanaMorph – Technical Architecture & Operations Document
+Page 20 of 38
+
+--- PAGE 21 ---
+Entity JobLogs  (aspect cuid ): job  (association to MigrationJobs ), timestamp ,
+level , message .
+4.2 Service Overview
+The OData V4 service MigrationService  is defined in srv/migration-service.cds .
+With CAP defaults it is served under the path /odata/v4/migration . Functions are
+invoked with GET ; actions with POST  and a JSON body.
+Entity sets.
+Functions.
+Field Type Description
+errorMessage LargeString Populated on failure
+sourceRowCount ,
+targetRowCount
+Integer Row reconciliation
+logs Composition of many
+JobLogs
+Ordered log entries
+Entity set Access Projection of
+SourceCatalog read-only hanamorph.SourceCatalog
+ViewArtifacts read-only hanamorph.ViewArtifacts
+MigrationJobs read/write hanamorph.MigrationJobs
+JobLogs read-only hanamorph.JobLogs
+Function Parameters Returns Purpose
+getSystemInfo – SystemInfo Mode and connection
+status
+searchViews query , module ,
+viewType , topLimit
+SourceCatalog[] Live search
+listCDSViews – SourceCatalog[] First 100 CDS views;
+refreshes the cache
+listCalcViews – SourceCatalog[] First 200 calculation
+views; refreshes the
+cache
+HanaMorph – Technical Architecture & Operations Document
+Page 21 of 38
+
+--- PAGE 22 ---
+Actions.
+Function Parameters Returns Purpose
+getArtifacts viewName ViewArtifacts[] TABLE, SQL and (if
+eligible) GRAPHICAL
+artifacts
+getColumns viewName { name, dataType, isKey, isMeasure,
+originalName }[]
+Column list with inferred
+semantics
+getReplicationFlowStatus space ,
+flowTechnicalName
+ReplicationFlowDeploymentResult Flow status via CLI
+getJobStatus jobId JobDetail Job with ordered logs;
+HTTP 404 if unknown
+exportCsn jobId LargeString CSN stored for a job;
+HTTP 404 if none
+Action Parameters Returns Purpose
+generateModularArtifacts viewName , selectedColumns ,
+columnsJson , space ,
+fromTableName , tableName ,
+tableBusinessName ,
+viewNameCustom ,
+viewBusinessName , amName ,
+amBusinessName , viewType ,
+semanticUsage
+ModularArtifactsResult Single-view artifact
+generation
+rationalizeSources viewNames[] RationalizationReport Source-overlap
+analysis; with an
+empty list, analyses
+all discovered views
+generateBulkArtifacts viewNames[] , space ,
+namingPattern ,
+deduplicationDecisions
+BulkArtifactsResult Bulk master CSN,
+SQL and flow
+deployLocalTable space , targetTableName ,
+tableCsnString
+ReplicationFlowDeploymentResult Create target table
+deployReplicationFlow space , flowTechnicalName ,
+flowJsonString
+ReplicationFlowDeploymentResult Create flow
+runReplicationFlow space , flowTechnicalName ReplicationFlowDeploymentResult Start flow
+deployTableAndReplicationFlow space , targetTableName ,
+tableCsnString ,
+flowTechnicalName ,
+flowJsonString
+ReplicationFlowDeploymentResult Combined sequence
+startJob viewName , viewType ,
+artifacts[] , targetSpace
+MigrationJobs Start asynchronous
+pipeline
+HanaMorph – Technical Architecture & Operations Document
+Page 22 of 38
+
+--- PAGE 23 ---
+4.3 Complex Types
+4.4 Request and Response Examples
+The examples use illustrative values. Response bodies are abbreviated.
+System status.
+Type Fields
+SystemInfo useMock , hanaConnected , mode ,
+datasphereConnected
+ReplicationFlowDeploymentResult status  ( SUCCESS  or NOTICE ),
+flowTechnicalName , space , message ,
+cliCommand
+RationalizationReport totalViewsAnalyzed , uniqueSourcesFound ,
+duplicateSourceCount , overlaps[]  ( tableName ,
+referencedByViews[] , referenceCount ,
+suggestedLayer , sharedColumns[] ),
+recommendations[]
+BulkArtifactsResult masterCsnJsonString , aggregatedSql ,
+replicationFlowJsonString ,
+replicationFlowCliCommand ,
+processedViewCount , tableCount , viewCount ,
+views[]  ( viewName , viewType , columns )
+ModularArtifactsResult tableJsonString , viewJsonString ,
+analyticModelJsonString , packageJsonString ,
+multiTierPackageJsonString ,
+tierSqlsJsonString , nodeHierarchyJsonString ,
+standaloneFactJsonString , optimizedSql ,
+completeDdlSql ,
+replicationFlowMasterJsonString ,
+replicationFlowDeltaJsonString ,
+replicationFlowCliCommand , tableName ,
+viewName , amName
+JobDetail Job fields plus logs[]  ( ID , timestamp , level ,
+message )
+HanaMorph – Technical Architecture & Operations Document
+Page 23 of 38
+
+--- PAGE 24 ---
+GET /odata/v4/migration/getSystemInfo()
+{ "useMock": false, "hanaConnected": true, "mode": "LIVE S/4HANA (HDD)", 
+"datasphereConnected": true }
+Live search (CDS views, FI module, 20 results).
+GET 
+/odata/v4/migration/searchViews(query='JOURNAL*',module='FI',viewType='CDS',t
+opLimit=20)
+{ "value": [ { "name": "I_JournalEntry", "type": "CDS", "sqlViewName": 
+"I_JournalEntry",
+  "description": "S/4HANA CDS: I_JournalEntry", "packageOrSchema": 
+"SAPHANADB",
+  "columnCount": 0, "hasAggregations": false, "supportedStatus": "SUPPORTED" 
+} ] }
+Artifact inspection.
+GET /odata/v4/migration/getArtifacts(viewName='C_PurchaseOrderFs')
+{ "value": [
+  { "artifactType": "TABLE", "name": "Underlying Physical Tables (EKKO, EKPO, 
+MARA, T001W)" },
+  { "artifactType": "SQL", "name": "Catalog SQL View Definition 
+(CPURCHASEORDFS)" },
+  { "artifactType": "GRAPHICAL", "name": "Relational Join Diagram (4 
+Sources)" } ] }
+Single-view artifact generation with renamed columns.
+POST /odata/v4/migration/generateModularArtifacts
+Content-Type: application/json
+HanaMorph – Technical Architecture & Operations Document
+Page 24 of 38
+
+--- PAGE 25 ---
+{
+  "viewName": "C_PurchaseOrderFs",
+  "viewType": "CDS",
+  "space": "AIS_HARMONIZATION_",
+  "tableName": "PO_FS_TBL",
+  "viewNameCustom": "PO_FS_V",
+  "amName": "PO_FS_AM",
+  "semanticUsage": "FACT",
+  "columnsJson": "
+[{\"sourceName\":\"NETWR\",\"targetName\":\"NetAmount\",\"targetLabel\":\"Net 
+Amount\",\"dataType\":\"cds.Decimal(15, 2)\",\"isMeasure\":true}]"
+}
+The response contains the keys listed for ModularArtifactsResult ; each *JsonString
+value is a serialised CSN document ready for download or import.
+Source rationalisation.
+POST /odata/v4/migration/rationalizeSources
+{ "viewNames": ["C_PurchaseOrderFs", "CA_SALES_ANALYTICS"] }
+{ "totalViewsAnalyzed": 2, "uniqueSourcesFound": 5, "duplicateSourceCount": 
+1,
+  "overlaps": [ { "tableName": "MARA", "referencedByViews": 
+["C_PurchaseOrderFs", "CA_SALES_ANALYTICS"],
+    "referenceCount": 2, "suggestedLayer": "SHARED_DIMENSION", 
+"sharedColumns": ["MATNR", "MTART"] } ] }
+Bulk generation with deduplication decisions. deduplicationDecisions  is a JSON
+string mapping table names to BLOCK  (merge, default) or KEEP  (retain per view).
+{
+  "viewNames": ["C_PurchaseOrderFs", "CA_SALES_ANALYTICS"],
+  "space": "AIS_HARMONIZATION_",
+  "namingPattern": "DEFAULT",
+  "deduplicationDecisions": "{\"MARA\":\"BLOCK\",\"T001W\":\"KEEP\"}"
+}
+Replication flow deployment and run.
+HanaMorph – Technical Architecture & Operations Document
+Page 25 of 38
+
+--- PAGE 26 ---
+{ "space": "AIS_INBOUND", "flowTechnicalName": "RF_CV_AC_TYPE_PILOT_DELTA",
+  "flowJsonString": "{ ... replication flow definition ... }" }
+{ "status": "SUCCESS", "flowTechnicalName": "RF_CV_AC_TYPE_PILOT_DELTA", 
+"space": "AIS_INBOUND",
+  "message": "Replication Flow 'RF_CV_AC_TYPE_PILOT_DELTA' deployed 
+successfully to space 'AIS_INBOUND'",
+  "cliCommand": "npx @sap/datasphere-cli objects replication-flows create --
+space \"AIS_INBOUND\" ..." }
+A status  of NOTICE  indicates that the CLI reported an error (for example a permission
+problem); the CLI message is returned in message  and the request itself does not fail.
+Asynchronous migration job.
+POST /odata/v4/migration/startJob
+{ "viewName": "C_PurchaseOrderFs", "viewType": "CDS", "artifacts": [], 
+"targetSpace": "AIS_HARMONIZATION_" }
+GET /odata/v4/migration/getJobStatus(jobId=3f2b7c1e-0000-4000-8000-
+000000000001)
+{ "ID": "3f2b7c1e-0000-4000-8000-000000000001", "status": "DEPLOYING", 
+"progress": 70,
+  "logs": [ { "level": "INFO", "message": "[Stage 1: Extracting] Fetching 
+definition and metadata ..." } ] }
+The job runs in the background; clients poll getJobStatus  until status  is COMPLETED  or
+FAILED .
+5. Deployment & Operations
+5.1 Prerequisites
+Requirement Detail
+Runtime Node.js with npm; CAP development kit
+( @sap/cds-dk , installed as a dev dependency)
+HanaMorph – Technical Architecture & Operations Document
+Page 26 of 38
+
+--- PAGE 27 ---
+5.2 Local Setup (cds watch)
+# 1. Install dependencies
+npm install
+# 2. (Optional) run fully offline with the fixture catalog
+export USE_MOCK=true        # PowerShell: $env:USE_MOCK = "true"
+# 3. Start the CAP backend and static UI5 frontend with auto-reload
+cds watch
+Open http://localhost:4004 . The root route serves the cockpit; the OData service is
+available under /odata/v4/migration . The landing page connection badge confirms the
+active mode. For live mode, provide connection values through environment variables or
+config.json  (Section 3.6) and start without USE_MOCK=true .
+To authenticate the Datasphere CLI manually for ad-hoc command-line work, the
+repository includes cli-login.js , which obtains an OAuth token and logs the CLI in
+non-interactively. The application itself performs this login automatically before each
+deployment operation.
+Requirement Detail
+Source access (live mode) Network route to the S/4HANA database SQL port
+(31015 in the reference configuration) and a
+database user with read access to DDDDLSRC ,
+SYS.VIEWS , SYS.OBJECT_DEPENDENCIES ,
+_SYS_REPO.ACTIVE_OBJECT  and, for the fallback,
+_SYS_BI.BIMC_ALL_CUBES
+Datasphere access OAuth client (client credentials) with permission
+to create objects in the target and inbound spaces
+Datasphere CLI Installed with the project ( @sap/datasphere-cli );
+executed through npx
+Cloud Foundry deployment cf  CLI, MultiApps ( cf deploy ) plugin and the
+Cloud MTA Build Tool ( mbt )
+HanaMorph – Technical Architecture & Operations Document
+Page 27 of 38
+
+--- PAGE 28 ---
+5.3 MTA Build and SAP BTP Cloud Foundry Deployment
+The Multi-Target Application descriptor mta.yaml  (ID hanamorph , version 1.0.0) defines
+one Node.js module, hanamorph-srv , built from gen/srv  with the nodejs_buildpack ,
+one instance, parallel deployments enabled, and a provided property srv-url . The build
+runs npm ci , npx cds build --production  and a custom step node scripts/copy-
+app.js  that is expected to place the UI5 content into the server bundle.
+# 1. Log in to SAP BTP Cloud Foundry
+cf login -a https://api.cf.eu30.hana.ondemand.com -u <USER> --origin sap.ids
+# 2. Build the Multi-Target Application archive
+mbt build -t gen --mtar hanamorph.mtar
+# 3. Deploy to the target space
+cf deploy gen/hanamorph.mtar
+Production configuration. Do not ship config.json  with credentials. Set the values from
+the table in Section 3.6 as application environment variables, or bind them from a user-
+provided service, and set USE_MOCK=false . Because the application connects to an on-
+premise database, the Cloud Foundry application must have a network path to it (for
+example through SAP Cloud Connector and a Connectivity service binding); see
+Appendix A for the current state of destination support.
+HanaMorph – Technical Architecture & Operations Document
+Page 28 of 38
+
+--- PAGE 29 ---
+5.4 Automated Test Suites and Verification Scripts
+node test/run-test.js
+node scripts/test-e2e-csn.js                 # requires live HANA
+node scripts/test-production-verification.js # requires live HANA
+node scripts/execute-realtime-plan1.js
+Real-time implementation plan (reference outputs). execute-realtime-plan1.js
+generates a phased rollout under exports/realtime_plan1/ :
+Asset Mode What it verifies
+test/run-test.js Mock (sets
+USE_MOCK=true )
+Service-level integration tests
+that deploy the schema to
+SQLite, serve MigrationService
+and exercise getSystemInfo ,
+listCDSViews  (at least 10 views,
+including C_PurchaseOrderFs ),
+listCalcViews  (at least 5,
+including CA_SALES_ANALYTICS ),
+getArtifacts  (three artifact
+types for a multi-source view),
+and the full startJob  and
+getJobStatus  lifecycle with an
+80-second completion timeout
+test/migration.test.js Mock Jest-style end-to-end scenarios
+(see Appendix A for status)
+scripts/test-e2e-csn.js Live Extracts real CDS views,
+generates artifacts and validates
+the CSN for Data Builder import
+scripts/test-production-
+verification.js
+Live Five-stage production check: live
+connection, single-table CDS
+view, multi-source view, service
+layer and artifact generation
+scripts/execute-realtime-
+plan1.js
+Generator Produces the five-phase real-
+time implementation package
+under exports/realtime_plan1
+HanaMorph – Technical Architecture & Operations Document
+Page 29 of 38
+
+--- PAGE 30 ---
+The exports/  folder also holds sample outputs for the calculation views CV_AC_TYPE  and
+CV_BANK_V  (multi-tier CSN packages, tier SQL and consolidated SQL) that can be used as
+acceptance references.
+5.5 Security and Credential Handling
+1. Externalise secrets. Keep HANA and OAuth credentials out of version control. Use
+environment variables, BTP user-provided services or a secret store. Environment
+variables override config.json , so a sanitised file can remain in the repository.
+2. Rotate exposed credentials. The repository copy of config.json  and the file
+datasphere-secrets.json  contain live-format credentials and are not excluded by
+.gitignore , and the repository includes Git history. Treat these credentials as
+exposed: rotate the database password and the Datasphere OAuth client secret, add
+both files to .gitignore , and remove them from history before the repository is
+shared.
+3. Enable transport security. The reference configuration sets encrypt: false  and
+sslValidateCertificate: false . For any network other than an isolated lab, enable
+encryption and certificate validation.
+Phase Folder Content
+1 phase1_pilot 1:1 local table LT_CV_AC_TYPE  and an
+InitialOnly -style pilot replication flow; exit gate:
+row count verified against source
+2 phase2_delta The same flow with InitialAndDelta  and real-
+time CDC ( cdcMode: REALTIME ); exit gate: insert,
+update and delete capture verified
+3 phase3_projection Projection summary for a clean schema over the
+delta-enabled table
+4 phase4_bulk Three local tables and one bulk delta replication
+flow ( RF_ENTERPRISE_3VIEWS_DELTA )
+5 phase5_combine Harmonised finance Analytic Model
+( AM_FINANCE_HARMONIZED ) and Fact View
+( FV_FINANCE_HARMONIZED )
+HanaMorph – Technical Architecture & Operations Document
+Page 30 of 38
+
+--- PAGE 31 ---
+4. Protect the service. No authorisation annotations or authentication configuration
+were found in the service definition, so the OData service and its deploy actions are
+open to any caller that can reach it. Add authentication (for example XSUAA) and
+@requires  restrictions before exposing it beyond a trusted network.
+5. Constrain CLI inputs. Space names and flow names from requests are interpolated
+into shell commands executed with exec . Validate them against a strict pattern
+(letters, digits, _ ) or switch to argument-array execution before opening the service
+to untrusted users.
+5.6 Operational Monitoring
+Job tracking: MigrationJobs  and JobLogs  provide a persisted audit trail per job
+(stage, progress, timestamped messages, error text).
+Server log: the engine writes tagged console messages ( [HanaConnector] ,
+[DeployService] , [Config] , [getArtifacts error] , [Job Failed] ) suitable for
+collection by cf logs .
+Datasphere side: replication flow health and delta lag are monitored in the
+Datasphere Data Integration Monitor; HanaMorph returns the CLI status text through
+getReplicationFlowStatus .
+5.7 Troubleshooting Guide
+Symptom or message Likely cause Resolution
+Badge shows S/4HANA:
+Disconnected
+Host, user or password missing,
+or connection error
+Check environment
+variables and
+config.json ; confirm
+network route and port;
+review [HanaConnector]
+log lines; check encrypt
+and certificate settings
+Live HANA DB is not
+reachable.
+searchViews  called in live mode
+without a connection
+Resolve connectivity first;
+use USE_MOCK=true  for
+offline work
+HanaMorph – Technical Architecture & Operations Document
+Page 31 of 38
+
+--- PAGE 32 ---
+Symptom or message Likely cause Resolution
+Search returns no results
+in live mode
+The CDS search catches query
+errors and returns an empty list
+Look for searchViews
+query error  in the log;
+verify authorisation on
+DDDDLSRC  and the
+configured schema
+CDS View 'X'
+definition could not
+be resolved from
+catalog
+View not active in DDDDLSRC
+( AS4LOCAL = 'A' ) and no entry
+in SYS.VIEWS
+Confirm the name,
+activation status and read
+authorisation
+Unable to parse DDL
+syntax for view X
+DDL does not match the
+supported ABAP CDS or SQL
+patterns
+Review the raw DDL; see
+Appendix A on parser
+limits; migrate manually or
+extend the parser
+Calculation views list is
+incomplete or from
+BIMC_ALL_CUBES
+No access to
+_SYS_REPO.ACTIVE_OBJECT
+Grant repository read
+access to the database
+user
+Datasphere
+authentication failed:
+could not acquire
+token
+Wrong client ID, secret or token
+URL, or OAuth client without
+scope
+Verify the OAuth client;
+check the
+[DeployService]  log
+message
+Replication flow result
+NOTICE  (for example 403
+Forbidden)
+CLI user lacks permission in the
+space, or the flow already exists
+Check space permissions;
+use Download Flow JSON
+and deploy manually;
+review the CLI message in
+the result
+npx  cannot start the
+Datasphere CLI
+Dependencies not installed or no
+registry access
+Run npm install ;
+confirm outbound access
+Missing object errors
+during CSN import
+A non-self-contained artifact was
+imported
+Import the complete
+package or the standalone
+fact entity
+Technical name differs
+from source name
+Namespaces such as /1BS/  are
+sanitised to _1BS_  style names
+Expected behaviour;
+override names in Wizard
+Step 4
+HanaMorph – Technical Architecture & Operations Document
+Page 32 of 38
+
+--- PAGE 33 ---
+5.8 Frequently Asked Questions
+Can HanaMorph be used without a connection to S/4HANA? Yes. With USE_MOCK=true
+the fixture catalog replaces the source system for discovery, extraction, artifact
+generation and the test suite.
+Does HanaMorph move the data itself? No. Data movement is performed by SAP
+Datasphere Replication Flows. HanaMorph generates the table and flow definitions,
+deploys them through the CLI and can start and monitor them. See Appendix A regarding
+the simulated load step in startJob .
+Which load mode is used for which data? Master data uses InitialOnly ; transactional
+data uses InitialAndDelta . Classification is automatic and can be overridden per task.
+Which CSN file should be imported into Datasphere? Use the complete package for Data
+Builder and Business Builder together; the self-contained Fact View for Data Builder only;
+the standalone fact entity when zero dependencies are required; the table CSN as a
+replication target; and the Analytic Model CSN in the Business Builder.
+Where are job histories stored? In the CAP database (SQLite by default), in
+MigrationJobs  and JobLogs .
+How is the target space chosen? The request value is used if provided; otherwise
+DATASPHERE_SPACE  (default AIS_HARMONIZATION_ ) for modelling, and
+DATASPHERE_INBOUND_SPACE  (default AIS_INBOUND ) for replication.
+Can multiple views sharing source tables be migrated without duplicate ingestion? Yes.
+Use the Bulk Studio: the rationaliser detects shared tables, and the BLOCK decision
+merges them into one table with the superset of columns.
+Symptom or message Likely cause Resolution
+Job ends FAILED Failure in extract, transform or
+deploy stage
+Read JobLogs  through
+getJobStatus ; the failing
+stage is the last logged
+message
+Port 4004 already in use Another CAP instance running Stop it, or start with cds
+watch --port <n>
+HanaMorph – Technical Architecture & Operations Document
+Page 33 of 38
+
+--- PAGE 34 ---
+Appendix A – Implementation Notes and Open Items
+This appendix records where the reviewed code differs from the capabilities described in
+the project plan, and operational risks identified during the review. It is included so that
+the document stays an accurate description of the system, and so that each item can be
+assigned and closed.
+A.1 Capability Alignment
+# Planned or documented
+capability
+Observation in the reviewed
+code
+Recommended
+action
+1 Connection pool and a 20-
+second circuit breaker in hana-
+connector.js
+One lazily created
+connection is held by a
+singleton; no pool, query
+timeout or breaker logic was
+located. A dropped
+connection is not re-
+established because the
+connected flag is only reset
+on a failed connect
+Add a pool (or
+reconnect-on-
+error), a 20-
+second statement
+timeout and a
+breaker that fails
+fast after
+repeated errors
+2 Balanced-bracket CDS parser The CDS parser is pattern-
+based. The column block is
+captured up to the first
+closing brace and split on
+commas, so nested braces
+(for example annotations or
+case  expressions) and
+commas inside function calls
+can truncate or split
+columns incorrectly
+Replace with a
+brace- and
+parenthesis-
+aware scanner;
+add tests for
+nested constructs
+3 Recursive sub-view extraction
+to physical base tables (depth
+5)
+No recursion or depth limit is
+present; a calculation view
+that reads another
+calculation view records it as
+a data source
+Implement a
+depth-limited
+recursive resolver
+with cycle
+detection
+HanaMorph – Technical Architecture & Operations Document
+Page 34 of 38
+
+--- PAGE 35 ---
+# Planned or documented
+capability
+Observation in the reviewed
+code
+Recommended
+action
+4 Zero-missing-reference
+validator
+No separate validator
+function was found;
+completeness is achieved by
+bundling the base table with
+the view in package CSNs
+Add an explicit
+post-generation
+check of every
+from.ref  and
+projected column
+5 generateStarSchemaPackage
+action and cds.Association
+links
+Neither is defined in the
+service or the transform
+module. Bulk generation
+produces deduplicated
+tables, per-view definitions,
+SQL and a replication flow
+Implement the
+action and
+association
+generation, or
+remove star-
+schema claims
+from user-facing
+material
+6 Search latency below 30 ms Query uses UPPER(...)
+LIKE '%term%'  with a TOP
+limit; no benchmark is
+included. The client
+debounce is 350 ms
+Add a measured
+benchmark on the
+target system;
+consider a name
+index or prefix
+search
+7 Test files master-e2e-
+audit.js  and
+test_star_schema.js
+Neither file is in the
+repository.
+test/migration.test.js
+calls an importCatalog
+action that the service does
+not define, and
+package.json  has no test
+script
+Add the missing
+suites, repair or
+remove the stale
+test and add npm
+test
+8 Cloud Foundry build mta.yaml  runs
+scripts/copy-app.js ,
+which does not exist in
+scripts/
+Add the script
+(copy app/  into
+gen/srv ) or
+adjust the build
+commands
+HanaMorph – Technical Architecture & Operations Document
+Page 35 of 38
+
+--- PAGE 36 ---
+# Planned or documented
+capability
+Observation in the reviewed
+code
+Recommended
+action
+9 Data load stage of startJob triggerDataLoad  waits 1.5
+seconds and returns a fixed
+row count of 500; the
+COMPLETED  status and row
+counts of this pipeline are
+therefore not real
+reconciliation
+Replace with a
+replication flow
+run plus actual
+source and target
+row counts
+10 Phase messages in the
+combined deploy action
+The connection validation
+message and the 100%
+records transferred
+message are static text, not
+measured results
+Derive these
+messages from
+actual CLI results
+11 Destination-based connectivity HANA_ONPREM_DEST  is
+configured, but the
+connector connects directly
+with host and port
+Implement
+destination lookup
+for BTP
+deployments, or
+remove the
+setting
+12 Calculation view detection Views are classified as
+calculation views only when
+named CA_  or CV_  (unless
+viewType  is passed);
+getArtifacts  and
+getColumns  take no
+viewType
+Pass the view type
+through these
+functions, or
+classify by catalog
+lookup
+13 Script dependencies cli-login.js  and
+execute-realtime-
+plan1.js  import axios ,
+which is not declared in
+package.json
+Declare the
+dependency or
+use the built-in
+fetch
+HanaMorph – Technical Architecture & Operations Document
+Page 36 of 38
+
+--- PAGE 37 ---
+A.2 Priority Summary
+Appendix B – Glossary
+# Planned or documented
+capability
+Observation in the reviewed
+code
+Recommended
+action
+14 Persistence in production SQLite is a development
+dependency, and the file
+store is not durable on Cloud
+Foundry
+Bind SAP HANA
+Cloud or
+PostgreSQL for
+production and
+move the driver
+accordingly
+Priority Items
+Immediate (security) Credential rotation and removal from the
+repository; service authentication; CLI input
+validation (Section 5.5)
+High (correctness) Items 2, 9 and 10 (parser robustness and truthful
+job and phase reporting)
+Medium (planned capability) Items 1, 3, 4, 5 and 12
+Housekeeping Items 6, 7, 8, 11, 13 and 14
+Term Meaning
+CAP SAP Cloud Application Programming Model
+CDS Core Data Services (ABAP CDS views in S/4HANA;
+CDS modelling language in CAP)
+CSN Core Schema Notation, the JSON representation
+of CDS models used by Datasphere imports
+CDC Change Data Capture (insert, update and delete
+tracking for delta replication)
+HanaMorph – Technical Architecture & Operations Document
+Page 37 of 38
+
+--- PAGE 38 ---
+Revision History
+Term Meaning
+DAG Directed acyclic graph; here, the tiered node
+structure of a calculation view
+Fact View Datasphere Data Builder view carrying an
+analytical ( #CUBE ) or fact semantic
+Analytic Model Datasphere Business Builder model with
+dimensions, measures and aggregation
+Local Table Datasphere table stored in a space, used as the
+replication target
+Replication Flow Datasphere object that copies data from a source
+to a target, with initial and delta modes
+MTA Multi-Target Application, the packaging format for
+SAP BTP deployments
+Version Date Description
+1.0 20 November 2026 First issue, based on source code review of the
+HANAMORPH repository
+HanaMorph – Technical Architecture & Operations Document
+Page 38 of 38

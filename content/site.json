@@ -1,20 +1,20 @@
 {
   "brand": "Abhiyanta India Solutions",
-  "subBrand": "Aayam — AIS Experience Centre",
+  "subBrand": "Aayam: AIS Experience Centre",
   "botName": "Aayam",
   "tagline": "Exploring new dimensions of technology",
-  "sub": "Experience the next generation of enterprise intelligence with SAP BTP, AI, SAP Analytics Cloud, and SAP Business Data Cloud — engineered to transform business processes, data, and decision-making.",
+  "sub": "Production SAP BTP, Business AI, and SAP Analytics Cloud solutions: engineered for enterprise ERP modernization, data federation, and touchless business execution.",
   "heroTitle": "Aayam",
-  "heroSubtitle": "AIS Experience Centre — Exploring new dimensions of technology",
+  "heroSubtitle": "AIS Experience Centre: Exploring new dimensions of technology",
   "introLines": [
     "Hello everyone! Parachuting is definitely my favorite adventure sport... but do you know what excites me even more?",
     "Exploring frontier technology, Generative AI, and predictive analytics! Let me walk you through the game-changing innovations Abhiyanta has built.",
-    "Hi, I'm Aayam! We have engineered production-grade Clean Core solutions designed to modernize enterprise operations and shape the future of business."
+    "Hi, I'm Aayam! We have engineered production-grade enterprise solutions designed to modernize operations and shape the future of technology."
   ],
   "defaultContact": {
-    "name": "Manisha Sawarkar",
-    "role": "Sales Head",
-    "email": "Manisha.s@abhiyantatech.com",
+    "name": "Abhiyanta Sales Team",
+    "role": "Sales Team",
+    "email": "sales@abhiyantatech.com",
     "phone": "9136124009"
   },
   "stats": [
@@ -23,12 +23,12 @@
       "label": "Enterprise Solutions"
     },
     {
-      "value": "3",
+      "value": "4",
       "label": "Architectural Pillars"
     },
     {
       "value": "100%",
-      "label": "Clean Core Compliant"
+      "label": "Standard ERP Compatible"
     },
     {
       "value": "<30s",
@@ -39,20 +39,8 @@
     "copyright": "© 2026 Abhiyanta India Solutions (AIS). Confidential. All rights reserved.",
     "links": [
       {
-        "label": "Architecture",
-        "href": "/architecture"
-      },
-      {
-        "label": "Prerequisites",
-        "href": "/prerequisites"
-      },
-      {
         "label": "Present Mode",
         "href": "/present"
-      },
-      {
-        "label": "Clean Core Standard",
-        "href": "https://sap.com"
       }
     ]
   }

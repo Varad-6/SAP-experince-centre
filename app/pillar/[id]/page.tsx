@@ -1,10 +1,11 @@
 import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { SiteHeader } from '@/components/SiteHeader';
 import pillarsData from '@/content/pillars.json';
 import solutionsData from '@/content/solutions.json';
 import aiUseCasesData from '@/content/ai-use-cases.json';
-import { ArrowLeft, ArrowRight, ShieldCheck, Cpu, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ShieldCheck, Cpu, Film } from 'lucide-react';
 import { PillarBotDock } from '@/components/PillarBotDock';
 
 export function generateStaticParams() {
@@ -27,18 +28,20 @@ export default async function PillarDetailPage({
   const solutions = solutionsData.filter((s) => s.pillarId === id);
 
   return (
-    <div className="min-h-[calc(100vh-56px)] bg-transparent text-[var(--text)] px-6 sm:px-8 py-8 sm:py-12 max-w-[1200px] mx-auto">
-      {/* Top Bar / Header */}
-      <div className="mb-8 pb-6 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-        <div>
-          <Link
-            href="/pillars"
-            prefetch={true}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-2)] text-xs font-semibold text-[var(--navy)] transition-colors shadow-xs mb-4"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to All Pillars</span>
-          </Link>
+    <div className="min-h-screen text-[var(--text)] pb-24">
+      <SiteHeader />
+      <div className="px-6 sm:px-8 py-8 sm:py-12 max-w-[1200px] mx-auto">
+        {/* Top Bar / Header */}
+        <div className="mb-8 pb-6 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+          <div>
+            <Link
+              href="/#pillars"
+              prefetch={true}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-2)] active:scale-95 text-xs font-semibold text-[var(--navy)] transition-all shadow-xs mb-4 cursor-pointer"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Back to All Pillars</span>
+            </Link>
 
           <div className="flex flex-wrap items-center gap-3 mb-2">
             <span
@@ -109,7 +112,7 @@ export default async function PillarDetailPage({
 
               <div className="pt-3 border-t border-[var(--border)]/60 flex items-center justify-between text-xs font-semibold text-amber-700 mt-auto">
                 <span className="inline-flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+                  <Cpu className="w-3.5 h-3.5 text-amber-600" />
                   <span>Agent in development</span>
                 </span>
                 <span className="text-[11px] font-mono text-[var(--text-dim)]">Q1 2027</span>
@@ -157,7 +160,14 @@ export default async function PillarDetailPage({
 
               {/* Action Link aligned at bottom */}
               <div className="pt-3 border-t border-[var(--border)]/60 flex items-center justify-between text-xs font-semibold text-[var(--brand)] group-hover:translate-x-0.5 transition-transform mt-auto">
-                <span>View solution architecture</span>
+                <span className="flex items-center gap-1.5">
+                  {(sol as any).videoUrl && (
+                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-[#0070F2] border border-blue-200">
+                      <Film className="w-2.5 h-2.5" /> Video
+                    </span>
+                  )}
+                  <span>View solution architecture</span>
+                </span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </div>
             </Link>
@@ -167,6 +177,7 @@ export default async function PillarDetailPage({
 
       {/* Docked Bot */}
       <PillarBotDock />
+      </div>
     </div>
   );
 }

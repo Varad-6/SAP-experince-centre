@@ -1,10 +1,10 @@
 {
   "slug": "reconly",
-  "title": "RECONLY Automated 3-Way Vendor Reconciliation",
   "pillarId": "p1",
-  "heroHeadline": "RECONLY Automated 3-Way Vendor Reconciliation \u2014 Enterprise Architecture",
-  "intro": "Enterprise solution overview for RECONLY Automated 3-Way Vendor Reconciliation.",
+  "title": "RECONLY Automated 3-Way Vendor Reconciliation",
+  "heroHeadline": "Cognitive 3-Way Reconciliation with Zero ERP Ledger Drift",
   "basicIntro": "I am Aayam! I will guide you through RECONLY Automated 3-Way Vendor Reconciliation, demonstrating live production cockpits, Clean Core architecture, and verified business ROI.",
+  "intro": "Enterprise solution overview for RECONLY Automated 3-Way Vendor Reconciliation.",
   "sapComponents": [
     "SAP BTP Cloud Foundry",
     "SAP S/4HANA Cloud",
@@ -12,298 +12,311 @@
     "SAP HANA Cloud"
   ],
   "hasContent": true,
+  "briefing": {
+    "problemHeadline": "Accounts Payable Ledger Drift & Slow 3-Way Verification",
+    "problemSummary": "Finance teams manually cross-check disconnected Excel vendor statements against SAP S/4HANA General Ledger accounts, Purchase Orders, and MIGO Goods Receipts, causing payment backlogs and missed early-payment discounts.",
+    "problemPoints": [
+      "Disconnected vendor statements and S/4HANA GL entries create recurring reconciliation backlogs.",
+      "Manual line-by-line checking across invoices, POs, and receipts consumes AP team capacity.",
+      "Undetected price variances, missing GRs, and duplicate invoices risk financial leakage and MSME penalties."
+    ],
+    "solutionHeadline": "Automated 3-Way Vendor Reconciliation & 1-Click MIRO Posting",
+    "solutionSummary": "Abhiyanta's RECONLY centralizes vendor statements and invoice scans, runs Vision OCR with SHA-256 duplicate blocking, validates ±2.0% tolerance gates across PO, GR, and QM records, and tracks 45-day India MSME deadlines.",
+    "solutionPoints": [
+      "Ingests vendor Excel statements, PDFs, and scans into one canonical reconciliation ledger.",
+      "Executes 5-gate 3-way matching against EKKO/EKPO, MSEG receipts, and QALS inspection lots.",
+      "Routes exceptions to an interactive dispute queue and clears compliant matches via 1-click SAP MIRO BAPI."
+    ],
+    "botDialogue": "Welcome! Start by seeing how RECONLY resolves AP ledger drift and automates 3-way vendor matching on SAP BTP."
+  },
   "cards": [
     {
+      "index": 0,
       "id": "card-1",
       "type": "live-ui",
-      "title": "Autonomous 3-Way Invoice Matching",
+      "title": "Accounts Payable Ledger Drift & Discrepancy Latency",
       "subtitle": "RECONLY Automated 3-Way Vendor Reconciliation",
       "description": {
-        "plain": "Autonomous 3-way reconciliation bridging Vendor Statements, SAP S/4HANA General Ledgers, and Warehouse Goods Receipts in real time. Features 1-Click direct MIRO settlement.",
+        "plain": "Disconnected vendor statements and SAP S/4HANA General Ledger records create reconciliation backlogs. Unmatched warehouse goods receipts and missing delivery receipts delay payments, causing vendor friction and missed early-payment cash discounts.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Autonomous 3-way matching between Vendor Statements, S/4HANA Ledgers, and Goods Receipts.",
-              "Instant 1-Click MIRO touchless settlement without standard ERP modification.",
-              "Real-time exception identification with 98.2% automated match rate."
-            ]
+            "type": "p",
+            "text": "Disconnected vendor statements and SAP S/4HANA General Ledger records create reconciliation backlogs. Unmatched warehouse goods receipts and missing delivery receipts delay payments, causing vendor friction and missed early-payment cash discounts."
           }
         ],
-        "source": "Reconly Executive Architecture",
-        "words": 35
+        "source": "content/curated/reconly.json",
+        "words": 30
       },
-      "badge": "Slide 1 of 9",
-      "caption": "Reconly Autonomous 3-Way Invoice Matching Cockpit",
-      "botDialogue": "Welcome to Reconly! Here you see autonomous 3-way invoice matching with 1-click MIRO posting and zero financial leakage.",
+      "bullets": [
+        "Disconnected vendor statements and SAP S/4HANA General Ledger records create reconciliation backlogs.",
+        "Unmatched goods receipts and missing delivery paperwork delay accounts payable settlement.",
+        "Manual verification across hundreds of vendor invoice lines leads to missed early-payment discounts.",
+        "Inconsistent cross-referencing between purchase orders and warehouse receipts risks overpayments."
+      ],
+      "botDialogue": "Automate vendor statement reconciliation against SAP S/4HANA ledgers with zero core modification.",
       "botPose": "present",
+      "badge": "1 of 6",
+      "caption": "Accounts Payable Ledger Drift & Discrepancy Latency.",
       "imageUrl": "/assets/apps/reconly/c1_1.webp",
       "screenshot": "/assets/apps/reconly/c1_1.webp",
-      "imageWidth": 1315,
-      "imageHeight": 538,
-      "botChat": [
-        "Autonomous 3-way matching between Vendor Statements, S/4HANA Ledgers, and Goods Receipts.",
-        "Instant 1-Click MIRO touchless settlement."
-      ],
-      "botChatMode": "condensed"
+      "hotspots": [
+        {
+          "x": 26,
+          "y": 32,
+          "label": "AP Ledger Drift",
+          "tooltip": "Discrepancies between incoming vendor statements and internal accounting ledgers."
+        },
+        {
+          "x": 74,
+          "y": 58,
+          "label": "Manual Verification Lag",
+          "tooltip": "Slow multi-line checking causing supplier friction and missed discounts."
+        }
+      ]
     },
     {
+      "index": 1,
       "id": "card-2",
       "type": "live-ui",
-      "title": "Slide 2",
+      "title": "Reconciliation Performance & Financial Exposure Cockpit",
       "subtitle": "RECONLY Automated 3-Way Vendor Reconciliation",
       "description": {
-        "plain": "Business problem.\n\nTarget Industries: Discrete & Process Manufacturing, Consumer Packaged Goods (CPG), Wholesale Distribution, Engineering & Construction.\n\nUser Personas: Accounts Payable Lead, Reconciliation Analyst, Procurement.",
+        "plain": "One-screen command center monitoring total invoice volumes, automated match percentages, pending receipts, and identified exceptions. Quantifies total financial exposure across disputed transactions before releasing payment runs.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Business problem.",
-              "Target Industries: Discrete & Process Manufacturing, Consumer Packaged Goods (CPG), Wholesale Distribution, Engineering & Construction.",
-              "User Personas: Accounts Payable Lead, Reconciliation Analyst, Procurement."
-            ]
+            "type": "p",
+            "text": "One-screen command center monitoring total invoice volumes, automated match percentages, pending receipts, and identified exceptions. Quantifies total financial exposure across disputed transactions before releasing payment runs."
           }
         ],
-        "source": "btp\\RECONLY-1.docx",
-        "words": 25
+        "source": "content/curated/reconly.json",
+        "words": 26
       },
-      "badge": "Slide 2 of 9",
-      "caption": "Enterprise production workflow stage 2 for RECONLY Automated 3-Way Vendor Reconciliation.",
-      "botDialogue": "Business problem.",
-      "botPose": "point",
+      "bullets": [
+        "Real-time command center monitoring total invoice volumes and automated matching velocity.",
+        "Tracks match outcomes across clear transactions, pending receipts, and flagged discrepancies.",
+        "Quantifies total financial exposure across disputed line items before releasing payment runs.",
+        "Centralizes reconciliation metrics across operating divisions and vendor supplier tiers."
+      ],
+      "botDialogue": "Monitor reconciliation volumes, matching velocity, and financial exposure in a single cockpit.",
+      "botPose": "tablet",
+      "badge": "2 of 6",
+      "caption": "Reconciliation Performance & Financial Exposure Cockpit.",
       "imageUrl": "/assets/apps/reconly/c2_1.webp",
       "screenshot": "/assets/apps/reconly/c2_1.webp",
-      "imageWidth": 1521,
-      "imageHeight": 666,
-      "botChat": [
-        "Business problem."
-      ],
-      "botChatMode": "condensed"
+      "hotspots": [
+        {
+          "x": 28,
+          "y": 30,
+          "label": "Match Velocity Metric",
+          "tooltip": "Tracks automated matching percentage across incoming statement lines."
+        },
+        {
+          "x": 72,
+          "y": 56,
+          "label": "Financial Exposure Monitor",
+          "tooltip": "Identifies total value of disputed or pending reconciliation records."
+        }
+      ]
     },
     {
+      "index": 2,
       "id": "card-3",
-      "type": "workflow",
-      "title": "Business problem",
-      "subtitle": "RECONLY Automated 3-Way Vendor Reconciliation",
-      "description": {
-        "plain": "SAP CAP (Node.js 20+), OData V4 / V2, SAPUI5 (v1.120+), SAP HANA Cloud /.\n\nPersistent SQLite, SAP BTP CF eu30, SAP Cloud Connector, xlsx.",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "SAP CAP (Node.js 20+), OData V4 / V2, SAPUI5 (v1.120+), SAP HANA Cloud /.",
-              "Persistent SQLite, SAP BTP CF eu30, SAP Cloud Connector, xlsx."
-            ]
-          }
-        ],
-        "source": "btp\\RECONLY-1.docx",
-        "words": 24
-      },
-      "badge": "Slide 3 of 9",
-      "caption": "Business problem",
-      "botDialogue": "SAP CAP (Node.js 20+), OData V4 / V2, SAPUI5 (v1.120+), SAP HANA Cloud /.",
-      "botPose": "tablet",
-      "botChat": [
-        "SAP CAP (Node.js 20+), OData V4 / V2, SAPUI5 (v1.120+), SAP HANA Cloud /."
-      ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-4",
-      "type": "workflow",
-      "title": "techstack",
-      "subtitle": "RECONLY Automated 3-Way Vendor Reconciliation",
-      "description": {
-        "plain": "BTP prequiste.\n\nSAP HANA Cloud (hana-td or hdi-shared plan).\n\nSAP BTP Cloud Foundry Runtime (Node.js 20 buildpack across Approuter and CAP SRV).",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "BTP prequiste.",
-              "SAP HANA Cloud (hana-td or hdi-shared plan).",
-              "SAP BTP Cloud Foundry Runtime (Node.js 20 buildpack across Approuter and CAP SRV)."
-            ]
-          }
-        ],
-        "source": "btp\\RECONLY-1.docx",
-        "words": 22
-      },
-      "badge": "Slide 4 of 9",
-      "caption": "SAP CAP (Node.js 20+), OData V4 / V2, SAPUI5 (v1.120+), SAP HANA Cloud / Persistent SQLite, SAP BTP CF eu30, SAP Cloud Connector, xlsx",
-      "botDialogue": "BTP prequiste.",
-      "botPose": "laptop",
-      "botChat": [
-        "BTP prequiste."
-      ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-5",
-      "type": "workflow",
-      "title": "BTP prequiste",
-      "subtitle": "RECONLY Automated 3-Way Vendor Reconciliation",
-      "description": {
-        "plain": "Reconly Executive Cockpit displaying real-time reconciliation match rates, financial exposure, and exception work queues (reconly_c1_1.png).\n\nStandard Clean Core compliant interface ensuring zero ERP ledger drift.",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "Reconly Executive Cockpit displaying real-time reconciliation match rates, financial exposure, and exception work queues (reconly_c1_1.png).",
-              "Standard Clean Core compliant interface ensuring zero ERP ledger drift."
-            ]
-          }
-        ],
-        "source": "btp\\RECONLY-1.docx",
-        "words": 25
-      },
-      "badge": "Slide 5 of 9",
-      "caption": "BTP prequiste",
-      "botDialogue": "Reconly Executive Cockpit displaying real-time reconciliation match rates, financial exposure, and exception work queues (reconly_c1_1.png).",
-      "botPose": "explain",
-      "botChat": [
-        "Reconly Executive Cockpit displaying real-time reconciliation match rates, financial exposure, and exception work queues (reconly_c1_1.png)."
-      ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-6",
       "type": "live-ui",
-      "title": "Figure 1: Reconly Executive Cockpit displaying real-time reconciliation match rates, financial exposure, and exception work queues (reconly_c1_1.png).",
+      "title": "Multimodal Intake, Data Centralization & Smart Vision OCR",
       "subtitle": "RECONLY Automated 3-Way Vendor Reconciliation",
       "description": {
-        "plain": "End-to-end 3-way match lifecycle: Ingestion, matching comparison, and exception investigation (reconly_c3_1.png).\n\nStandard Clean Core compliant interface ensuring zero ERP ledger drift.",
+        "plain": "Centralizes vendor statements (Excel), inbound invoices (PDF/photos), and SAP purchase orders into a single data repository. Computer Vision OCR automatically extracts invoice numbers, dates, HSN codes, and line amounts with cryptographic duplicate detection.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "End-to-end 3-way match lifecycle: Ingestion, matching comparison, and exception investigation (reconly_c3_1.png).",
-              "Standard Clean Core compliant interface ensuring zero ERP ledger drift."
-            ]
+            "type": "p",
+            "text": "Centralizes vendor statements (Excel), inbound invoices (PDF/photos), and SAP purchase orders into a single data repository. Computer Vision OCR automatically extracts invoice numbers, dates, HSN codes, and line amounts with cryptographic duplicate detection."
           }
         ],
-        "source": "btp\\RECONLY-1.docx",
-        "words": 21
+        "source": "content/curated/reconly.json",
+        "words": 33
       },
-      "badge": "Slide 6 of 9",
-      "caption": "Figure 1: Reconly Executive Cockpit displaying real-time reconciliation match rates, financial exposure, and exception work queues (reconly_c1_1.png).",
-      "botDialogue": "End-to-end 3-way match lifecycle: Ingestion, matching comparison, and exception investigation (reconly_c3_1.png).",
-      "botPose": "beckon",
+      "bullets": [
+        "Centralizes vendor statements, SAP purchase orders, and warehouse goods receipts into one ledger.",
+        "Computer Vision OCR automatically extracts invoice numbers, dates, HSN codes, and line amounts.",
+        "SHA-256 cryptographic hash checks immediately block duplicate invoice submissions.",
+        "Standardizes disparate vendor statement layouts into a canonical reconciliation schema."
+      ],
+      "botDialogue": "Centralize vendor statements and extract invoice lines automatically with Vision OCR.",
+      "botPose": "point",
+      "badge": "3 of 6",
+      "caption": "Multimodal Intake, Data Centralization & Smart Vision OCR.",
+      "imageUrl": "/assets/apps/reconly/c4_1.webp",
+      "screenshot": "/assets/apps/reconly/c4_1.webp",
+      "hotspots": [
+        {
+          "x": 30,
+          "y": 34,
+          "label": "Vision OCR Extraction",
+          "tooltip": "Extracts supplier GSTIN, invoice dates, HSN codes, and line values."
+        },
+        {
+          "x": 70,
+          "y": 60,
+          "label": "Duplicate Check Hash",
+          "tooltip": "Cryptographic SHA-256 check prevents duplicate invoice submissions."
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "id": "card-4",
+      "type": "live-ui",
+      "title": "Deterministic 3-Way Match & ±2.0% Tolerance Gate",
+      "subtitle": "RECONLY Automated 3-Way Vendor Reconciliation",
+      "description": {
+        "plain": "Automates cross-matching between statement lines, SAP Purchase Orders (EKKO/EKPO), and Goods Receipts (MSEG). Evaluates dynamic tolerance gates (±2.0% price, strict 0% quantity) and verifies SAP QM inspection lot acceptance before confirming lines.",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Automates cross-matching between statement lines, SAP Purchase Orders (EKKO/EKPO), and Goods Receipts (MSEG). Evaluates dynamic tolerance gates (±2.0% price, strict 0% quantity) and verifies SAP QM inspection lot acceptance before confirming lines."
+          }
+        ],
+        "source": "content/curated/reconly.json",
+        "words": 32
+      },
+      "bullets": [
+        "Compares PO line items, MIGO Goods Receipts, and invoiced statement lines across 5 validation gates.",
+        "Configurable dynamic tolerance gates: evaluates ±2.0% price variance and strict 0% quantity variance.",
+        "Automatically correlates SAP QM inspection lot acceptance status before confirming line matches.",
+        "Classifies outcomes into clear matches, price differences, and pending warehouse goods receipts."
+      ],
+      "botDialogue": "Cross-check invoices against SAP POs and MIGO receipts with dynamic tolerance gates.",
+      "botPose": "laptop",
+      "badge": "4 of 6",
+      "caption": "Deterministic 3-Way Match & ±2.0% Tolerance Gate.",
+      "imageUrl": "/assets/apps/reconly/c5_1.webp",
+      "screenshot": "/assets/apps/reconly/c5_1.webp",
+      "hotspots": [
+        {
+          "x": 32,
+          "y": 36,
+          "label": "3-Way Match Engine",
+          "tooltip": "Cross-checks invoice lines against SAP PO items and net MIGO receipts."
+        },
+        {
+          "x": 68,
+          "y": 64,
+          "label": "±2.0% Price Tolerance",
+          "tooltip": "Configurable vendor tolerance gate auto-approves minor unit price differences."
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "id": "card-5",
+      "type": "live-ui",
+      "title": "Consolidated Exception Queue, Dispute Triage & MSME Watch",
+      "subtitle": "RECONLY Automated 3-Way Vendor Reconciliation",
+      "description": {
+        "plain": "Consolidates exceptions into an action queue categorized by root cause: price differences, missing goods receipts, or tax mismatches. Supports interactive dispute triage and monitors statutory 45-day India MSME payment countdowns.",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Consolidates exceptions into an action queue categorized by root cause: price differences, missing goods receipts, or tax mismatches. Supports interactive dispute triage and monitors statutory 45-day India MSME payment countdowns."
+          }
+        ],
+        "source": "content/curated/reconly.json",
+        "words": 30
+      },
+      "bullets": [
+        "Consolidates reconciliation exceptions into an action queue prioritized by financial risk.",
+        "Categorizes root causes: price variances, missing goods receipts, and tax calculation differences.",
+        "Provides interactive dispute triage with contextual vendor communication histories.",
+        "India MSME Watchdog: monitors statutory 45-day payment countdowns to avoid regulatory penalties."
+      ],
+      "botDialogue": "Triage reconciliation exceptions by risk and enforce 45-day MSME statutory compliance.",
+      "botPose": "point",
+      "badge": "5 of 6",
+      "caption": "Consolidated Exception Queue, Dispute Triage & MSME Watch.",
       "imageUrl": "/assets/apps/reconly/c6_1.webp",
       "screenshot": "/assets/apps/reconly/c6_1.webp",
-      "imageWidth": 589,
-      "imageHeight": 395,
-      "botChat": [
-        "End-to-end 3-way match lifecycle: Ingestion, matching comparison, and exception investigation (reconly_c3_1.png)."
-      ],
-      "botChatMode": "condensed"
+      "hotspots": [
+        {
+          "x": 28,
+          "y": 35,
+          "label": "Exception Action Queue",
+          "tooltip": "Prioritizes unmatched line items by aging and financial exposure."
+        },
+        {
+          "x": 72,
+          "y": 62,
+          "label": "45-Day MSME Watchdog",
+          "tooltip": "Tracks statutory supplier payment countdowns to prevent legal penalties."
+        }
+      ]
     },
     {
-      "id": "card-7",
-      "type": "live-ui",
-      "title": "Figure 3: End-to-end 3-way match lifecycle: Ingestion, matching comparison, and exception investigation (reconly_c3_1.png).",
+      "index": 5,
+      "id": "card-6",
+      "type": "impact",
+      "title": "Autonomous 1-Click MIRO Posting & Financial Control ROI",
       "subtitle": "RECONLY Automated 3-Way Vendor Reconciliation",
       "description": {
-        "plain": "Exception Investigation & Variance Triage Workspace (reconly_c4_2.png).\n\nStandard Clean Core compliant interface ensuring zero ERP ledger drift.",
+        "plain": "Clean matches trigger autonomous SAP BAPI MIRO posting with zero manual data entry. Eliminates payment leakage, reduces verification overhead by 70%, and compresses invoice turnaround from three weeks to three days.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Exception Investigation & Variance Triage Workspace (reconly_c4_2.png).",
-              "Standard Clean Core compliant interface ensuring zero ERP ledger drift."
-            ]
+            "type": "p",
+            "text": "Clean matches trigger autonomous SAP BAPI MIRO posting with zero manual data entry. Eliminates payment leakage, reduces verification overhead by 70%, and compresses invoice turnaround from three weeks to three days."
           }
         ],
-        "source": "btp\\RECONLY-1.docx",
-        "words": 17
+        "source": "content/curated/reconly.json",
+        "words": 31
       },
-      "badge": "Slide 7 of 9",
-      "caption": "Figure 3: End-to-end 3-way match lifecycle: Ingestion, matching comparison, and exception investigation (reconly_c3_1.png).",
-      "botDialogue": "Exception Investigation & Variance Triage Workspace (reconly_c4_2.png).",
+      "bullets": [
+        "1-Click Touchless Settlement: Clean matches trigger SAP BAPI MIRO posting autonomously.",
+        "70% Cost Reduction: Eliminates repetitive manual line-by-line verification across AP teams.",
+        "Zero Financial Leakage: Catches duplicate billing and unauthorized price escalations before payment.",
+        "3-Day Payment Acceleration: Compresses vendor reconciliation turnaround from weeks to three days."
+      ],
+      "botDialogue": "Cut processing costs by 70% and eliminate payment leakage with autonomous 1-click MIRO settlement.",
       "botPose": "present",
-      "imageUrl": "/assets/apps/reconly/c7_1.webp",
-      "screenshot": "/assets/apps/reconly/c7_1.webp",
-      "imageWidth": 424,
-      "imageHeight": 285,
-      "botChat": [
-        "Exception Investigation & Variance Triage Workspace (reconly_c4_2.png)."
-      ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-8",
-      "type": "live-ui",
-      "title": "Exception Investigation & Variance Triage Workspace (reconly_c4_2.png).",
-      "subtitle": "RECONLY Automated 3-Way Vendor Reconciliation",
-      "description": {
-        "plain": "% Automated Touchless Match Rate across 162 evaluated enterprise invoices (sample/demo dataset).\n\nBefore: Invoice checks require manual comparison across ME23N, MIGO and MIRO screens, taking 3\u20137 business days per cycle with frequent overbilling leakage.\n\nAfter: Automated 3-way matching in seconds; 131 clean invoices clear touchless, while manual review is confined to 31 pre-triaged exceptions with full variance.",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "% Automated Touchless Match Rate across 162 evaluated enterprise invoices (sample/demo dataset).",
-              "Before: Invoice checks require manual comparison across ME23N, MIGO and MIRO screens, taking 3\u20137 business days per cycle with frequent overbilling leakage.",
-              "After: Automated 3-way matching in seconds; 131 clean invoices clear touchless, while manual review is confined to 31 pre-triaged exceptions with full variance."
-            ]
-          }
-        ],
-        "source": "btp\\RECONLY-1.docx",
-        "words": 57
-      },
-      "badge": "Slide 8 of 9",
-      "caption": "Exception Investigation & Variance Triage Workspace (reconly_c4_2.png).",
-      "botDialogue": "% Automated Touchless Match Rate across 162 evaluated enterprise invoices (sample/demo dataset).",
-      "botPose": "point",
+      "badge": "6 of 6",
+      "caption": "Autonomous 1-Click MIRO Posting & Financial Control ROI.",
       "imageUrl": "/assets/apps/reconly/c8_1.webp",
       "screenshot": "/assets/apps/reconly/c8_1.webp",
-      "imageWidth": 377,
-      "imageHeight": 255,
-      "botChat": [
-        "% Automated Touchless Match Rate across 162 evaluated enterprise invoices (sample/demo dataset)."
-      ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-9",
-      "type": "workflow",
-      "title": "Results",
-      "subtitle": "RECONLY Automated 3-Way Vendor Reconciliation",
-      "description": {
-        "plain": "Enterprise architectural execution for Results.\n\nVerified Clean Core extensibility with real-time SAP BTP telemetry.",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "Enterprise architectural execution for Results.",
-              "Verified Clean Core extensibility with real-time SAP BTP telemetry."
-            ]
-          }
-        ],
-        "source": "",
-        "words": 14
-      },
-      "badge": "Slide 9 of 9",
-      "caption": "Results",
-      "botDialogue": "Enterprise architectural execution for Results.",
-      "botPose": "tablet",
-      "botChat": [
-        "Enterprise architectural execution for Results."
-      ],
-      "botChatMode": "condensed"
+      "hotspots": [],
+      "metrics": [
+        {
+          "value": "98.4%",
+          "label": "AI OCR Precision",
+          "delta": "Calibrated"
+        },
+        {
+          "value": "70%",
+          "label": "Cost Reduction",
+          "delta": "+70%"
+        },
+        {
+          "value": "Zero",
+          "label": "Payment Leakage",
+          "delta": "Audited"
+        },
+        {
+          "value": "3 Days",
+          "label": "Turnaround Velocity",
+          "delta": "from 21 Days"
+        }
+      ]
     }
   ],
+  "contact": {
+    "name": "Abhiyanta Sales Team",
+    "role": "Sales Team, Abhiyanta India Solutions",
+    "email": "sales@abhiyantatech.com",
+    "teamsUrl": "https://teams.microsoft.com/l/chat/0/0?users=sales@abhiyantatech.com"
+  },
   "closing": {
     "liveDemoInfo": "Live SAP BTP Cloud Foundry tenant accessible for authenticated enterprise reviewers. Single Sign-On enabled with automated role segregation.",
     "feedbackUrl": "https://abhiyantaindia.com"
   },
-  "contact": {
-    "name": "Manisha Sawarkar",
-    "role": "Sales Head, Abhiyanta India Solutions",
-    "email": "Manisha.s@abhiyantatech.com",
-    "teamsUrl": "https://teams.microsoft.com/l/chat/0/0?users=Manisha.s@abhiyantatech.com"
-  },
   "architecture": {
     "badge": "Clean Core Architecture Certified",
-    "title": "RECONLY Automated 3-Way Vendor Reconciliation \u2014 Enterprise Blueprint",
+    "title": "RECONLY Automated 3-Way Vendor Reconciliation: Enterprise Blueprint",
     "subtitle": "Modular 3-Tier decoupled cloud topology compliant with SAP Clean Core mandate.",
     "tiers": [
       {
@@ -331,6 +344,36 @@
         "text": "Released CDS Views, standard OData v4 APIs, and touchless transaction settlement without modifying ERP standard tables."
       }
     ],
+    "topology": {
+      "boundaryNote": "Clean Core Boundary: Side-by-side BTP 3-way matching reads EKKO, MSEG, and QALS via OData and posts MIRO via BAPI.",
+      "nodes": [
+        { "id": "ui-cmd", "tier": 1, "label": "AP Command Center", "sublabel": "Fiori Horizon UI5", "detail": "Displays match rates, open discrepancies, financial exposure, and India MSME 45-day compliance priorities.", "sapArtifact": "UI5 Analytical View" },
+        { "id": "ui-intake", "tier": 1, "label": "Statement & Invoice UI", "sublabel": "Excel & PDF Upload", "detail": "Centralizes vendor statement uploads alongside scanned supplier invoices with side-by-side preview.", "sapArtifact": "5-Persona Portal" },
+        { "id": "ui-dispute", "tier": 1, "label": "Dispute & Approval UI", "sublabel": "Action Queue", "detail": "Interactive workbench for AP analysts and buyers to resolve price variances or trigger 1-click MIRO.", "sapArtifact": "Exception Workbench" },
+        { "id": "btp-ocr", "tier": 2, "label": "Vision OCR & Hash", "sublabel": "SHA-256 Duplicate Guard", "detail": "Extracts invoice numbers, HSN codes, GSTINs, and line amounts while blocking duplicate submissions.", "sapArtifact": "Document AI + SHA-256" },
+        { "id": "btp-match", "tier": 2, "label": "5-Gate Match Engine", "sublabel": "CAP Node.js Runtime", "detail": "Evaluates ±2.0% price variance and strict 0% quantity tolerance across PO, MIGO receipt, and QM status.", "sapArtifact": "CAP REST /api/v1" },
+        { "id": "btp-msme", "tier": 2, "label": "MSME & Joule AI", "sublabel": "45-Day Watchdog", "detail": "Monitors statutory vendor payment windows and executes natural-language reconciliation queries in SAP Joule.", "sapArtifact": "Joule + Compliance Rules" },
+        { "id": "s4-po", "tier": 3, "label": "Purchase Orders", "sublabel": "EKKO / EKPO", "detail": "Master procurement price and ordered quantity baselines fetched from S/4HANA Purchasing.", "sapArtifact": "API_PURCHASEORDER_PROCESS_SRV" },
+        { "id": "s4-gr", "tier": 3, "label": "Goods Receipts & QM", "sublabel": "MSEG / QALS", "detail": "Confirmed MIGO material receipt documents and SAP Quality Management inspection lot acceptance.", "sapArtifact": "API_MATERIAL_DOCUMENT_SRV" },
+        { "id": "s4-miro", "tier": 3, "label": "MIRO & FI-AP Ledger", "sublabel": "BSAK / BSIK Clearing", "detail": "Executes touchless vendor invoice posting and accounts payable clearing inside S/4HANA Finance.", "sapArtifact": "API_SUPPLIERINVOICE" }
+      ],
+      "edges": [
+        { "from": "ui-intake", "to": "btp-ocr", "protocol": "Upload & Extract" },
+        { "from": "s4-po", "to": "btp-match", "protocol": "OData v4 PO Lines" },
+        { "from": "s4-gr", "to": "btp-match", "protocol": "OData GR & QALS" },
+        { "from": "btp-ocr", "to": "btp-match", "protocol": "Canonical Invoice" },
+        { "from": "btp-match", "to": "ui-cmd", "protocol": "Match Scoring (0-100)" },
+        { "from": "btp-match", "to": "btp-msme", "protocol": "Exception Flag" },
+        { "from": "btp-msme", "to": "ui-dispute", "protocol": "Priority Queue" },
+        { "from": "ui-dispute", "to": "s4-miro", "protocol": "1-Click MIRO BAPI" }
+      ],
+      "flowSteps": [
+        { "step": 1, "title": "Multi-Source Intake & OCR", "summary": "Vendor Excel statements and PDF invoices are ingested, checked against SHA-256 duplicates, and parsed by Vision OCR.", "activeNodes": ["ui-intake", "btp-ocr"], "protocol": "OCR + SHA-256" },
+        { "step": 2, "title": "Deterministic 3-Way Match", "summary": "CAP engine cross-checks invoiced lines against EKKO/EKPO purchase orders, MSEG goods receipts, and QALS inspection status.", "activeNodes": ["s4-po", "s4-gr", "btp-match", "ui-cmd"], "protocol": "OData v4" },
+        { "step": 3, "title": "Exception & MSME Triage", "summary": "Price diffs exceeding ±2.0% or missing GRs route to the AP Action Queue with 45-day MSME statutory alerts.", "activeNodes": ["btp-match", "btp-msme", "ui-dispute"], "protocol": "MSME Watchdog" },
+        { "step": 4, "title": "1-Click Touchless MIRO", "summary": "Cleared records post directly to S/4HANA FI-AP via BAPI without modifying ERP standard tables.", "activeNodes": ["ui-dispute", "s4-miro"], "protocol": "BAPI MIRO" }
+      ]
+    },
     "chipsTitle": "Provisioned SAP Cloud Services:",
     "chips": [
       "SAP BTP Cloud Foundry",
@@ -338,5 +381,9 @@
       "SAP Event Mesh",
       "SAP HANA Cloud"
     ]
+  },
+  "videoDemo": {
+    "url": "/assets/video/demos/reconly.mp4",
+    "title": "RECONLY Automated 3-Way Vendor Reconciliation Live Demo"
   }
 }

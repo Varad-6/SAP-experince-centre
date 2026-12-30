@@ -1,10 +1,10 @@
 {
   "slug": "mdr",
-  "title": "MDR Master Data Remediation Engine",
   "pillarId": "p1",
-  "heroHeadline": "MDR Master Data Remediation Engine \u2014 Enterprise Architecture",
-  "intro": "Enterprise solution overview for MDR Master Data Remediation Engine.",
+  "title": "MDR Master Data Remediation Engine",
+  "heroHeadline": "Controlled Form Master Data Remediation & Clean Core S/4HANA Sync",
   "basicIntro": "I am Aayam! I will guide you through MDR Master Data Remediation Engine, demonstrating live production cockpits, Clean Core architecture, and verified business ROI.",
+  "intro": "Enterprise solution overview for MDR Master Data Remediation Engine.",
   "sapComponents": [
     "SAP BTP Cloud Foundry",
     "SAP S/4HANA Cloud",
@@ -12,302 +12,311 @@
     "SAP HANA Cloud"
   ],
   "hasContent": true,
+  "briefing": {
+    "problemHeadline": "ERP Master Data Fragmentation, Duplicates & Governance Gaps",
+    "problemSummary": "Unstructured spreadsheet requests and decentralized ERP entry create duplicate material codes, misclassified vendor records, and inaccurate General Ledger postings that stall supply chain operations and S/4HANA transformations.",
+    "problemPoints": [
+      "Duplicate vendor codes and inconsistent material classifications disrupt procurement and billing.",
+      "Spreadsheet and email maintenance lacks syntax validation and audit-ready change trails.",
+      "Slow manual coordination across business domains delays S/4HANA Clean Core readiness."
+    ],
+    "solutionHeadline": "Governed Master Data Workflows & Clean Core S/4HANA Sync",
+    "solutionSummary": "Abhiyanta's MDR provides one governed hub across Customer, Material, and Service domains with structured creation forms, bulk Excel pre-validation, dual-control approval inboxes, and immutable audit trails.",
+    "solutionPoints": [
+      "Detects duplicate master records before submission and enforces mandatory SAP field rules.",
+      "Supports predefined bulk Excel uploads with row-level syntax validation and error reload.",
+      "Maintains dual-control approval history and synchronizes validated records cleanly to SAP S/4HANA."
+    ],
+    "botDialogue": "Welcome! See how MDR stops master data rot with controlled forms, bulk validation, and dual-control S/4HANA sync."
+  },
   "cards": [
     {
+      "index": 0,
       "id": "card-1",
       "type": "live-ui",
-      "title": "Master Data Remediation Engine",
+      "title": "Enterprise Master Data Fragmentation & Rot",
       "subtitle": "MDR Master Data Remediation Engine",
       "description": {
-        "plain": "Enterprise governance cockpit for automated SAP master data cleansing, duplicate detection, and rule-based remediation.",
+        "plain": "Inconsistent master data distributed across legacy ERPs causes procurement disruptions, incorrect invoice postings, and inventory blind spots. Manual spreadsheet maintenance lacks verification standards and audit-compliant change histories.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Automated detection of duplicate vendor, customer, and material master records.",
-              "Real-time AI-powered field standardization and anomaly remediation.",
-              "Governed Clean Core synchronization with SAP S/4HANA without table locks."
-            ]
+            "type": "p",
+            "text": "Inconsistent master data distributed across legacy ERPs causes procurement disruptions, incorrect invoice postings, and inventory blind spots. Manual spreadsheet maintenance lacks verification standards and audit-compliant change histories."
           }
         ],
-        "source": "MDR Executive Architecture",
-        "words": 30
+        "source": "content/curated/mdr.json",
+        "words": 27
       },
-      "badge": "Slide 1 of 9",
-      "caption": "MDR Master Data Remediation Command Center",
-      "botDialogue": "Welcome to MDR! This cockpit continuously validates, cleanses, and remediates enterprise master data across SAP systems.",
+      "bullets": [
+        "Inconsistent master data distributed across legacy ERPs causes procurement and billing disruptions.",
+        "Unstructured record creation leads to duplicate supplier codes, misclassified materials, and GL errors.",
+        "Manual spreadsheet maintenance lacks verification standards and audit-compliant change histories.",
+        "Fragmented master data governance delays S/4HANA clean core migrations and analytics initiatives."
+      ],
+      "botDialogue": "Centralize enterprise master data governance to eliminate duplicates and prevent data rot.",
       "botPose": "present",
+      "badge": "1 of 6",
+      "caption": "Enterprise Master Data Fragmentation & Rot.",
       "imageUrl": "/assets/apps/mdr/c1_1.webp",
       "screenshot": "/assets/apps/mdr/c1_1.webp",
-      "imageWidth": 1406,
-      "imageHeight": 426,
-      "botChat": [
-        "Automated detection of duplicate vendor, customer, and material master records.",
-        "Governed Clean Core synchronization with SAP S/4HANA."
-      ],
-      "botChatMode": "condensed"
+      "hotspots": [
+        {
+          "x": 26,
+          "y": 32,
+          "label": "Master Data Rot",
+          "tooltip": "Data inconsistencies causing supply chain and financial disruptions."
+        },
+        {
+          "x": 74,
+          "y": 58,
+          "label": "Central Governance Hub",
+          "tooltip": "Unified entry point for managing enterprise business master records."
+        }
+      ]
     },
     {
+      "index": 1,
       "id": "card-2",
       "type": "live-ui",
-      "title": "Slide 2",
+      "title": "Unified Domains: Customer, Materials & Services",
       "subtitle": "MDR Master Data Remediation Engine",
       "description": {
-        "plain": "Use Case & Business Problem\tEnterprise Intake & Problem Space.\n\nTarget Industries: Discrete & Process Manufacturing, Consumer Packaged Goods (CPG), Wholesale Distribution, Utilities & Enterprise Services.\n\nUser Personas: Enterprise Master Data Requester, Data Steward / Governance Specialist.",
+        "plain": "Organizes enterprise master records into 3 dedicated functional domains: Customer Master, Materials Master, and Services Master. Provides structured navigation directly to entity repositories, tax groupings, and purchasing organization parameters.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Use Case & Business Problem\tEnterprise Intake & Problem Space.",
-              "Target Industries: Discrete & Process Manufacturing, Consumer Packaged Goods (CPG), Wholesale Distribution, Utilities & Enterprise Services.",
-              "User Personas: Enterprise Master Data Requester, Data Steward / Governance Specialist."
-            ]
+            "type": "p",
+            "text": "Organizes enterprise master records into 3 dedicated functional domains: Customer Master, Materials Master, and Services Master. Provides structured navigation directly to entity repositories, tax groupings, and purchasing organization parameters."
           }
         ],
-        "source": "btp\\MDR-1.docx",
-        "words": 37
+        "source": "content/curated/mdr.json",
+        "words": 29
       },
-      "badge": "Slide 2 of 9",
-      "caption": "Enterprise production workflow stage 2 for MDR Master Data Remediation Engine.",
-      "botDialogue": "Use Case & Business Problem\tEnterprise Intake & Problem Space.",
-      "botPose": "point",
+      "bullets": [
+        "Organizes master data into 3 functional domains: Customer Master, Materials Master, Services Master.",
+        "Displays available entities, tax groupings, and purchasing organizations within each domain.",
+        "Provides intuitive multi-attribute filtering by product hierarchy, vendor classification, and company code.",
+        "Ensures clean separation of business entities while enforcing enterprise-wide naming standards."
+      ],
+      "botDialogue": "Organize master records across customer, material, and service domains in one catalog.",
+      "botPose": "tablet",
+      "badge": "2 of 6",
+      "caption": "Unified Domains: Customer, Materials & Services.",
       "imageUrl": "/assets/apps/mdr/c2_1.webp",
       "screenshot": "/assets/apps/mdr/c2_1.webp",
-      "imageWidth": 1642,
-      "imageHeight": 924,
-      "botChat": [
-        "Use Case & Business Problem\tEnterprise Intake & Problem Space."
-      ],
-      "botChatMode": "condensed"
+      "hotspots": [
+        {
+          "x": 28,
+          "y": 30,
+          "label": "3 Functional Domains",
+          "tooltip": "Navigate seamlessly between Customer, Material, and Service catalogs."
+        },
+        {
+          "x": 72,
+          "y": 56,
+          "label": "Entity Hierarchy",
+          "tooltip": "Displays business entity classifications and attribute structures."
+        }
+      ]
     },
     {
+      "index": 2,
       "id": "card-3",
-      "type": "workflow",
-      "title": "Use Case & Business Problem\tEnterprise Intake & Problem Space",
+      "type": "live-ui",
+      "title": "Material Master Repository & Attribute Management",
       "subtitle": "MDR Master Data Remediation Engine",
       "description": {
-        "plain": "Central Master Data Workspace\tOperational UI Console.\n\nCaption \u2014 Master-data workspace for controlled record maintenance ( zmdr_cntrl_main ).\n\nCallouts (Up to 3) \u2014 Functional Area & Entity Navigation: Switch dynamically between Customer, Materials, and Services to load entity catalogs (e.g. Business Partner) with zero UI recoding.",
+        "plain": "Centralized repository providing comprehensive search and filtering for material master records. Surfaces material types, descriptions, units of measure, plant storage views, and valuation classes while flagging potential duplicates before creation.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Central Master Data Workspace\tOperational UI Console.",
-              "Caption \u2014 Master-data workspace for controlled record maintenance ( zmdr_cntrl_main ).",
-              "Callouts (Up to 3) \u2014 Functional Area & Entity Navigation: Switch dynamically between Customer, Materials, and Services to load entity catalogs (e.g. Business Partner) with zero UI recoding."
-            ]
+            "type": "p",
+            "text": "Centralized repository providing comprehensive search and filtering for material master records. Surfaces material types, descriptions, units of measure, plant storage views, and valuation classes while flagging potential duplicates before creation."
           }
         ],
-        "source": "btp\\MDR-1.docx",
-        "words": 46
+        "source": "content/curated/mdr.json",
+        "words": 30
       },
-      "badge": "Slide 3 of 9",
-      "caption": "Use Case & Business Problem\tEnterprise Intake & Problem Space",
-      "botDialogue": "Central Master Data Workspace\tOperational UI Console.",
-      "botPose": "tablet",
-      "botChat": [
-        "Central Master Data Workspace\tOperational UI Console."
+      "bullets": [
+        "Centralized repository providing real-time visibility into active material master records.",
+        "Comprehensive attribute search across material types, descriptions, units of measure, and valuation classes.",
+        "Live inspection of plant storage views, purchasing groups, and sales organization assignments.",
+        "Prevents redundant material code generation by surfacing existing records before creation requests."
       ],
-      "botChatMode": "condensed"
+      "botDialogue": "Search, inspect, and maintain material master records with complete attribute visibility.",
+      "botPose": "point",
+      "badge": "3 of 6",
+      "caption": "Material Master Repository & Attribute Management.",
+      "imageUrl": "/assets/apps/mdr/c3_1.webp",
+      "screenshot": "/assets/apps/mdr/c3_1.webp",
+      "hotspots": [
+        {
+          "x": 30,
+          "y": 34,
+          "label": "Attribute Search",
+          "tooltip": "Filter materials by type, plant storage view, and valuation class."
+        },
+        {
+          "x": 70,
+          "y": 60,
+          "label": "Duplicate Prevention",
+          "tooltip": "Surfaces existing matching items before allowing new record creation."
+        }
+      ]
     },
     {
+      "index": 3,
       "id": "card-4",
-      "type": "workflow",
-      "title": "Central Master Data Workspace\tOperational UI Console",
+      "type": "live-ui",
+      "title": "Structured Creation Forms & Workflow Submission",
       "subtitle": "MDR Master Data Remediation Engine",
       "description": {
-        "plain": "Enterprise architectural execution for Central Master Data Workspace\tOperational UI Console.\n\nVerified Clean Core extensibility with real-time SAP BTP telemetry.",
+        "plain": "Dynamic creation forms enforce mandatory enterprise fields, material groups, base units of measure, and tax parameters. Automatically validates inputs against S/4HANA tables and generates a unique workflow reference ID upon submission.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Enterprise architectural execution for Central Master Data Workspace\tOperational UI Console.",
-              "Verified Clean Core extensibility with real-time SAP BTP telemetry."
-            ]
+            "type": "p",
+            "text": "Dynamic creation forms enforce mandatory enterprise fields, material groups, base units of measure, and tax parameters. Automatically validates inputs against S/4HANA tables and generates a unique workflow reference ID upon submission."
           }
         ],
-        "source": "",
-        "words": 20
+        "source": "content/curated/mdr.json",
+        "words": 31
       },
-      "badge": "Slide 4 of 9",
-      "caption": "Central Master Data Workspace\tOperational UI Console",
-      "botDialogue": "Enterprise architectural execution for Central Master Data Workspace\tOperational UI Console.",
-      "botPose": "laptop",
-      "botChat": [
-        "Enterprise architectural execution for Central Master Data Workspace\tOperational UI Console."
+      "bullets": [
+        "Controlled dynamic input forms enforce mandatory enterprise fields and valid SAP data types.",
+        "Captures material groups, base units of measure, tax classifications, and plant-specific parameters.",
+        "Automatically generates unique workflow tracking reference IDs upon request submission.",
+        "Validates field inputs against S/4HANA configuration tables before initiating approval routes."
       ],
-      "botChatMode": "condensed"
+      "botDialogue": "Enter master data through controlled forms that validate syntax before submission.",
+      "botPose": "laptop",
+      "badge": "4 of 6",
+      "caption": "Structured Creation Forms & Workflow Submission.",
+      "imageUrl": "/assets/apps/mdr/c4_1.webp",
+      "screenshot": "/assets/apps/mdr/c4_1.webp",
+      "hotspots": [
+        {
+          "x": 32,
+          "y": 36,
+          "label": "Controlled Creation Form",
+          "tooltip": "Validates mandatory enterprise fields, units, and tax classifications."
+        },
+        {
+          "x": 68,
+          "y": 64,
+          "label": "Workflow Reference Generator",
+          "tooltip": "Generates unique tracking IDs for every master data request."
+        }
+      ]
     },
     {
+      "index": 4,
       "id": "card-5",
       "type": "live-ui",
-      "title": "Slide 5",
+      "title": "Dual-Control Approval Inbox & Predefined Bulk Upload",
       "subtitle": "MDR Master Data Remediation Engine",
       "description": {
-        "plain": "Live Bulk Data Load Screen (`zmdr_bulkload`) with automated validation counter: 100 invalid records caught and exportable for remediation via `[Download Invalid Records]`.\n\nStandard Clean Core compliant interface ensuring zero ERP ledger drift.",
+        "plain": "Consolidates pending master data tasks into a dual-control approval inbox with side-by-side field diffs. Includes a bulk Excel template engine that validates uploaded records, identifies invalid syntax lines, and supports rapid error correction.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Live Bulk Data Load Screen (`zmdr_bulkload`) with automated validation counter: 100 invalid records caught and exportable for remediation via `[Download Invalid Records]`.",
-              "Standard Clean Core compliant interface ensuring zero ERP ledger drift."
-            ]
+            "type": "p",
+            "text": "Consolidates pending master data tasks into a dual-control approval inbox with side-by-side field diffs. Includes a bulk Excel template engine that validates uploaded records, identifies invalid syntax lines, and supports rapid error correction."
           }
         ],
-        "source": "btp\\MDR-1.docx",
-        "words": 32
+        "source": "content/curated/mdr.json",
+        "words": 33
       },
-      "badge": "Slide 5 of 9",
-      "caption": "Enterprise production workflow stage 5 for MDR Master Data Remediation Engine.",
-      "botDialogue": "Live Bulk Data Load Screen (`zmdr_bulkload`) with automated validation counter: 100 invalid records caught and exportable for remediation via `[Download Invalid Records]`.",
-      "botPose": "explain",
-      "imageUrl": "/assets/apps/mdr/c5_1.webp",
-      "screenshot": "/assets/apps/mdr/c5_1.webp",
-      "imageWidth": 1000,
-      "imageHeight": 520,
-      "botChat": [
-        "Live Bulk Data Load Screen (`zmdr_bulkload`) with automated validation counter: 100 invalid records caught and exportable for remediation via `[Download Invalid Records]`."
+      "bullets": [
+        "Dual-control approval inbox consolidates pending creation and modification tasks in one view.",
+        "Authorizers review proposed master record changes with side-by-side field diff comparisons.",
+        "Bulk template engine supports predefined Excel uploads for multi-record creation and updates.",
+        "Validates uploaded records, highlights invalid syntax lines, and supports rapid error correction."
       ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-6",
-      "type": "live-ui",
-      "title": "Figure 4.2: Live Bulk Data Load Screen (`zmdr_bulkload`) with automated validation counter: 100 invalid records caught and exportable for remediation via `[Download Invalid Records]`.",
-      "subtitle": "MDR Master Data Remediation Engine",
-      "description": {
-        "plain": "Central Master Data Navigation (zmdr_cntrl_main) \u2014 Functional Area hierarchy (Customer, Materials, Services) and Entity List.\n\nStandard Clean Core compliant interface ensuring zero ERP ledger drift.",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "Central Master Data Navigation (zmdr_cntrl_main) \u2014 Functional Area hierarchy (Customer, Materials, Services) and Entity List.",
-              "Standard Clean Core compliant interface ensuring zero ERP ledger drift."
-            ]
-          }
-        ],
-        "source": "btp\\MDR-1.docx",
-        "words": 25
-      },
-      "badge": "Slide 6 of 9",
-      "caption": "Figure 4.2: Live Bulk Data Load Screen (`zmdr_bulkload`) with automated validation counter: 100 invalid records caught and exportable for remediation via `[Download Invalid Records...",
-      "botDialogue": "Central Master Data Navigation (zmdr_cntrl_main): Functional Area hierarchy (Customer, Materials, Services) and Entity List.",
-      "botPose": "beckon",
+      "botDialogue": "Review pending approval requests and validate bulk Excel uploads with instant error checks.",
+      "botPose": "point",
+      "badge": "5 of 6",
+      "caption": "Dual-Control Approval Inbox & Predefined Bulk Upload.",
       "imageUrl": "/assets/apps/mdr/c6_1.webp",
       "screenshot": "/assets/apps/mdr/c6_1.webp",
-      "imageWidth": 496,
-      "imageHeight": 250,
-      "botChat": [
-        "Central Master Data Navigation (zmdr_cntrl_main): Functional Area hierarchy (Customer, Materials, Services) and Entity List."
-      ],
-      "botChatMode": "condensed"
+      "hotspots": [
+        {
+          "x": 28,
+          "y": 35,
+          "label": "Dual-Control Approval Inbox",
+          "tooltip": "Enables managers to review, approve, or reject master data requests."
+        },
+        {
+          "x": 72,
+          "y": 62,
+          "label": "Bulk Template Upload",
+          "tooltip": "Validates uploaded Excel files and pinpoints syntax errors for correction."
+        }
+      ]
     },
     {
-      "id": "card-7",
-      "type": "live-ui",
-      "title": "Figure 2.1: Central Master Data Navigation (zmdr_cntrl_main) \u2014 Functional Area hierarchy (Customer, Materials, Services) and Entity List.",
+      "index": 5,
+      "id": "card-6",
+      "type": "impact",
+      "title": "Audit Trail Activity Tracker & Governance ROI",
       "subtitle": "MDR Master Data Remediation Engine",
       "description": {
-        "plain": "Live Dynamic Form Engine (`zmdr_cntrl_cmn`) for Business Partner Create Record showing Basic Information and Address sections.\n\nStandard Clean Core compliant interface ensuring zero ERP ledger drift.",
+        "plain": "Provides full visibility into master data workflow histories, tracking requesters, approvers, stages, and timestamps. Reduces administrative overhead by 80%, cuts creation cycle times by 75%, and ensures 98% master data precision.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Live Dynamic Form Engine (`zmdr_cntrl_cmn`) for Business Partner Create Record showing Basic Information and Address sections.",
-              "Standard Clean Core compliant interface ensuring zero ERP ledger drift."
-            ]
+            "type": "p",
+            "text": "Provides full visibility into master data workflow histories, tracking requesters, approvers, stages, and timestamps. Reduces administrative overhead by 80%, cuts creation cycle times by 75%, and ensures 98% master data precision."
           }
         ],
-        "source": "btp\\MDR-1.docx",
-        "words": 26
+        "source": "content/curated/mdr.json",
+        "words": 31
       },
-      "badge": "Slide 7 of 9",
-      "caption": "Figure 2.1: Central Master Data Navigation (zmdr_cntrl_main) \u2014 Functional Area hierarchy (Customer, Materials, Services) and Entity List.",
-      "botDialogue": "Live Dynamic Form Engine (`zmdr_cntrl_cmn`) for Business Partner Create Record showing Basic Information and Address sections.",
+      "bullets": [
+        "End-to-End Audit Trail: Tracks requester, approver, timestamps, and field-level modification history.",
+        "75% Faster Request Cycles: Accelerates master data creation and updates through standardized workflows.",
+        "98% Data Precision: Eliminates inconsistent entries and duplicate records through structured validation.",
+        "80% Lower Admin Overhead: Replaces untracked email requests with automated governance workflows."
+      ],
+      "botDialogue": "Track full workflow audit trails and cut master data cycle times by 75% with governed sync.",
       "botPose": "present",
-      "imageUrl": "/assets/apps/mdr/c7_1.webp",
-      "screenshot": "/assets/apps/mdr/c7_1.webp",
-      "imageWidth": 532,
-      "imageHeight": 250,
-      "botChat": [
-        "Live Dynamic Form Engine (`zmdr_cntrl_cmn`) for Business Partner Create Record showing Basic Information and Address sections."
-      ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-8",
-      "type": "live-ui",
-      "title": "Figure 4.1: Live Dynamic Form Engine (`zmdr_cntrl_cmn`) for Business Partner Create Record showing Basic Information and Address sections.",
-      "subtitle": "MDR Master Data Remediation Engine",
-      "description": {
-        "plain": "Headline Metric \u2014 75% Faster Request Turnaround (Cycle time reduced from 4.5 days to under 4 hours).\n\nBefore \u2192 After \u2014 Before: Master data requests arrived across uncoordinated emails and spreadsheets; manual validation caused high error rates; updates took 4\u20137 days with zero audit visibility.\n\nAfter: Unified self-service portal on SAP BTP; pre-commit automated schema and relational checking; multi-tier BPA approval routing with single-click promotion to S/4HANA.",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "Headline Metric \u2014 75% Faster Request Turnaround (Cycle time reduced from 4.5 days to under 4 hours).",
-              "Before \u2192 After \u2014 Before: Master data requests arrived across uncoordinated emails and spreadsheets; manual validation caused high error rates; updates took 4\u20137 days with zero audit visibility.",
-              "After: Unified self-service portal on SAP BTP; pre-commit automated schema and relational checking; multi-tier BPA approval routing with single-click promotion to S/4HANA."
-            ]
-          }
-        ],
-        "source": "btp\\MDR-1.docx",
-        "words": 67
-      },
-      "badge": "Slide 8 of 9",
-      "caption": "Figure 4.1: Live Dynamic Form Engine (`zmdr_cntrl_cmn`) for Business Partner Create Record showing Basic Information and Address sections.",
-      "botDialogue": "Headline Metric: 75% Faster Request Turnaround (Cycle time reduced from 4.5 days to under 4 hours).",
-      "botPose": "point",
+      "badge": "6 of 6",
+      "caption": "Audit Trail Activity Tracker & Governance ROI.",
       "imageUrl": "/assets/apps/mdr/c8_1.webp",
       "screenshot": "/assets/apps/mdr/c8_1.webp",
-      "imageWidth": 536,
-      "imageHeight": 250,
-      "botChat": [
-        "Headline Metric: 75% Faster Request Turnaround (Cycle time reduced from 4.5 days to under 4 hours)."
-      ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-9",
-      "type": "workflow",
-      "title": "Result",
-      "subtitle": "MDR Master Data Remediation Engine",
-      "description": {
-        "plain": "Enterprise architectural execution for Result.\n\nVerified Clean Core extensibility with real-time SAP BTP telemetry.",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "Enterprise architectural execution for Result.",
-              "Verified Clean Core extensibility with real-time SAP BTP telemetry."
-            ]
-          }
-        ],
-        "source": "",
-        "words": 14
-      },
-      "badge": "Slide 9 of 9",
-      "caption": "Enterprise production workflow stage 9 for MDR Master Data Remediation Engine.",
-      "botDialogue": "Enterprise architectural execution for Result.",
-      "botPose": "tablet",
-      "botChat": [
-        "Enterprise architectural execution for Result."
-      ],
-      "botChatMode": "condensed"
+      "hotspots": [],
+      "metrics": [
+        {
+          "value": "75%",
+          "label": "Cycle Time Cut",
+          "delta": "+75%"
+        },
+        {
+          "value": "98%",
+          "label": "Data Precision",
+          "delta": "Audited"
+        },
+        {
+          "value": "80%",
+          "label": "Admin Overhead Cut",
+          "delta": "+80%"
+        },
+        {
+          "value": "100%",
+          "label": "S/4HANA Sync",
+          "delta": "Clean Core"
+        }
+      ]
     }
   ],
+  "contact": {
+    "name": "Abhiyanta Sales Team",
+    "role": "Sales Team, Abhiyanta India Solutions",
+    "email": "sales@abhiyantatech.com",
+    "teamsUrl": "https://teams.microsoft.com/l/chat/0/0?users=sales@abhiyantatech.com"
+  },
   "closing": {
     "liveDemoInfo": "Live SAP BTP Cloud Foundry tenant accessible for authenticated enterprise reviewers. Single Sign-On enabled with automated role segregation.",
     "feedbackUrl": "https://abhiyantaindia.com"
   },
-  "contact": {
-    "name": "Manisha Sawarkar",
-    "role": "Sales Head, Abhiyanta India Solutions",
-    "email": "Manisha.s@abhiyantatech.com",
-    "teamsUrl": "https://teams.microsoft.com/l/chat/0/0?users=Manisha.s@abhiyantatech.com"
-  },
   "architecture": {
     "badge": "Clean Core Architecture Certified",
-    "title": "MDR Master Data Remediation Engine \u2014 Enterprise Blueprint",
+    "title": "MDR Master Data Remediation Engine: Enterprise Blueprint",
     "subtitle": "Modular 3-Tier decoupled cloud topology compliant with SAP Clean Core mandate.",
     "tiers": [
       {
@@ -335,6 +344,36 @@
         "text": "Released CDS Views, standard OData v4 APIs, and touchless transaction settlement without modifying ERP standard tables."
       }
     ],
+    "topology": {
+      "boundaryNote": "Clean Core Boundary: Governed creation, bulk validation, and dual-control approvals synchronize via standard S/4HANA OData APIs.",
+      "nodes": [
+        { "id": "ui-hub", "tier": 1, "label": "Master Data Hub", "sublabel": "Customer / Mat / Service", "detail": "Domain catalog allowing stewards to search, inspect classifications, and prevent redundant codes.", "sapArtifact": "Fiori Horizon Launchpad" },
+        { "id": "ui-form", "tier": 1, "label": "Controlled Entry & Bulk", "sublabel": "Dynamic Forms + Excel", "detail": "Enforces mandatory SAP material groups, UoM, and tax fields or ingests predefined Excel templates.", "sapArtifact": "Dynamic Schema UI" },
+        { "id": "ui-inbox", "tier": 1, "label": "Dual-Control Inbox", "sublabel": "Side-by-Side Diffs", "detail": "Manager workbench presenting field-level changes, requester metadata, and approve/reject actions.", "sapArtifact": "Workflow My Inbox" },
+        { "id": "btp-val", "tier": 2, "label": "Pre-Validation & Dup AI", "sublabel": "Syntax & Similarity", "detail": "Checks Excel rows and form inputs against SAP config rules and surfaces existing matching items.", "sapArtifact": "CAP Validation Service" },
+        { "id": "btp-wf", "tier": 2, "label": "BTP Workflow Engine", "sublabel": "Tracking IDs & SLA", "detail": "Generates unique workflow reference IDs, enforces dual-control routing, and tracks stage timestamps.", "sapArtifact": "SAP Build Process Automation" },
+        { "id": "btp-sync", "tier": 2, "label": "OData Sync Adapter", "sublabel": "Clean Core Connector", "detail": "Maps approved master data payloads to standard S/4HANA Business Partner and Material OData APIs.", "sapArtifact": "BTP Destination Service" },
+        { "id": "s4-mat", "tier": 3, "label": "Material Master", "sublabel": "MARA / MARC / MARD", "detail": "Target S/4HANA Material Master tables updated cleanly via released standard OData services.", "sapArtifact": "API_PRODUCT_SRV" },
+        { "id": "s4-bp", "tier": 3, "label": "Business Partner", "sublabel": "KNA1 / LFA1 / BUT000", "detail": "Target S/4HANA Customer and Vendor Business Partner master records with validated tax keys.", "sapArtifact": "API_BUSINESS_PARTNER" },
+        { "id": "s4-audit", "tier": 3, "label": "Audit Activity Ledger", "sublabel": "Requester & Approver Log", "detail": "Immutable audit repository storing workflow IDs, entity diffs, and compliance approval trails.", "sapArtifact": "Change Document CDHDR" }
+      ],
+      "edges": [
+        { "from": "ui-hub", "to": "ui-form", "protocol": "Domain Selection" },
+        { "from": "ui-form", "to": "btp-val", "protocol": "Form / Excel Payload" },
+        { "from": "btp-val", "to": "btp-wf", "protocol": "Validated Request" },
+        { "from": "btp-wf", "to": "ui-inbox", "protocol": "Approval Task" },
+        { "from": "ui-inbox", "to": "btp-sync", "protocol": "Approved Release" },
+        { "from": "btp-sync", "to": "s4-mat", "protocol": "OData v4 API" },
+        { "from": "btp-sync", "to": "s4-bp", "protocol": "OData v4 API" },
+        { "from": "btp-wf", "to": "s4-audit", "protocol": "Audit Trail Commit" }
+      ],
+      "flowSteps": [
+        { "step": 1, "title": "Domain Lookup & Controlled Entry", "summary": "User selects Customer, Material, or Service domain and submits a controlled form or bulk Excel file.", "activeNodes": ["ui-hub", "ui-form"], "protocol": "Dynamic Schema" },
+        { "step": 2, "title": "Syntax & Duplicate Pre-Validation", "summary": "BTP checks field formats against SAP config tables and flags near-duplicate records before routing.", "activeNodes": ["btp-val", "btp-wf"], "protocol": "CAP Validation" },
+        { "step": 3, "title": "Dual-Control Manager Review", "summary": "Stewards inspect proposed field diffs inside the Approval Inbox with tracked workflow reference IDs.", "activeNodes": ["btp-wf", "ui-inbox"], "protocol": "Process Automation" },
+        { "step": 4, "title": "Clean Core S/4HANA Sync & Audit", "summary": "Approved records update S/4HANA Product and Business Partner APIs while logging full requester/approver trails.", "activeNodes": ["btp-sync", "s4-mat", "s4-bp", "s4-audit"], "protocol": "OData API Sync" }
+      ]
+    },
     "chipsTitle": "Provisioned SAP Cloud Services:",
     "chips": [
       "SAP BTP Cloud Foundry",

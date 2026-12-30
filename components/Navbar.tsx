@@ -3,15 +3,13 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Layers, Compass, CheckSquare, Presentation, ExternalLink, Sparkles } from 'lucide-react';
+import { Layers, Presentation, ExternalLink } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
   const pathname = usePathname();
 
   const navItems = [
     { label: 'Solutions', href: '/', icon: Layers },
-    { label: '3-Tier Topology', href: '/architecture', icon: Compass },
-    { label: 'Prerequisites Planner', href: '/prerequisites', icon: CheckSquare },
     { label: 'Presenter Mode', href: '/present', icon: Presentation, highlight: true },
   ];
 

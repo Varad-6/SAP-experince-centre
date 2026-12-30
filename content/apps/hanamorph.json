@@ -1,262 +1,309 @@
 {
   "slug": "hanamorph",
-  "title": "HanaMorph Modernization & Migration Suite",
+  "title": "HanaMorph Migration Suite",
   "pillarId": "p2",
-  "heroHeadline": "HanaMorph Modernization & Migration Suite \u2014 Enterprise Architecture",
-  "intro": "Enterprise solution overview for HanaMorph Modernization & Migration Suite.",
-  "basicIntro": "I am Aayam! I will guide you through HanaMorph Modernization & Migration Suite, demonstrating live production cockpits, Clean Core architecture, and verified business ROI.",
+  "heroHeadline": "HanaMorph Migration Suite: S/4HANA Analytics to SAP Datasphere",
+  "intro": "Migration accelerator moving SAP S/4HANA CDS and calculation views to SAP Datasphere faster, with less manual rework, source deduplication, and decoupled replication feeds.",
+  "basicIntro": "I am Aayam! I will guide you through the HanaMorph Migration Suite, demonstrating how it turns manual, object-by-object view rebuilds into a fast, repeatable pipeline with source deduplication and decoupled data replication.",
   "sapComponents": [
     "SAP BTP Cloud Foundry",
-    "SAP S/4HANA Cloud",
-    "SAP Event Mesh",
-    "SAP HANA Cloud"
+    "SAP Datasphere",
+    "SAP S/4HANA (HDD)",
+    "Cloud Application Programming (CAP)",
+    "@sap/datasphere-cli",
+    "Datasphere Replication Flows"
   ],
   "hasContent": true,
+  "briefing": {
+    "problemHeadline": "S/4HANA Analytics Entrapment Across 120,000+ Views & Duplicate Loads",
+    "problemSummary": "Years of enterprise reporting logic reside inside S/4HANA CDS views and classic HANA calculation views. Rebuilding them manually in SAP Datasphere stretches migration timelines, mistranslates multi-step joins, and loads shared master tables multiple times.",
+    "problemPoints": [
+      "Manual object-by-object recreation of thousands of views consumes months of engineering.",
+      "Multi-step calculation view logic (joins, unions, calculated columns) risks translation drift.",
+      "Tangled loading and modelling cause duplicated table ingestion across business waves."
+    ],
+    "solutionHeadline": "Automated 4-Studio S/4HANA-to-Datasphere Migration Accelerator",
+    "solutionSummary": "Abhiyanta's HanaMorph inspects source S/4HANA views, compiles tiered calculation nodes into native Datasphere CSN 2.0 and ANSI SQL, deduplicates shared base tables via a migration cart, and decouples replication flows from semantic modelling.",
+    "solutionPoints": [
+      "Guided CDS & Calculation View Studios preserve multi-node logic with null-safe expressions and record counts.",
+      "Bulk Shopping Cart Studio deduplicates shared base tables so master data is ingested once.",
+      "Replication Flow Studio separates master data one-time snapshots from continuous transactional delta CDC."
+    ],
+    "botDialogue": "Welcome! First see the S/4HANA-to-Datasphere migration bottleneck and how HanaMorph automates the pipeline across 4 studios."
+  },
   "cards": [
     {
+      "index": 0,
       "id": "card-1",
       "type": "live-ui",
-      "title": "Slide 1",
-      "subtitle": "HanaMorph Modernization & Migration Suite",
+      "title": "S/4HANA Analytics Entrapment & Migration Bottleneck",
+      "subtitle": "The Business Problem",
       "description": {
-        "plain": "Enterprise Data Architects, SAP BI Directors, Chief Data Officers (CDOs), and Financial Data Engineers across Global Enterprises (Manufacturing, Banking, Retail).\n\nMonolithic CTE Lineage Collapse: Classical migration scripts collapse multi-tier calculation views into opaque, monolithic SQL WITH (CTE) statements, destroying intermediate node auditability and lineage in SAP Datasphere.",
+        "plain": "Organizations running SAP S/4HANA have built up years of critical reporting logic across 120,000+ CDS views and HANA calculation views spanning MM, SD, FI/FICO, CO, PP, and custom packages. Recreating these views by hand in SAP Datasphere is slow, repetitive, and error-prone, requiring months of costly engineering while risking calculation discrepancies and duplicate table ingestion.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Enterprise Data Architects, SAP BI Directors, Chief Data Officers (CDOs), and Financial Data Engineers across Global Enterprises (Manufacturing, Banking, Retail).",
-              "Monolithic CTE Lineage Collapse: Classical migration scripts collapse multi-tier calculation views into opaque, monolithic SQL WITH (CTE) statements, destroying intermediate node auditability and lineage in SAP Datasphere."
-            ]
+            "type": "p",
+            "text": "Organizations running SAP S/4HANA have built up years of critical reporting logic across 120,000+ CDS views and HANA calculation views spanning MM, SD, FI/FICO, CO, PP, and custom packages. Recreating these views by hand in SAP Datasphere is slow, repetitive, and error-prone, requiring months of costly engineering while risking calculation discrepancies and duplicate table ingestion."
           }
         ],
-        "source": "reference_docs/AIS Experience Centre \u2014 HanaMorph Demo Content.docx",
-        "words": 47
+        "source": "Migration/HanaMorph_Business_Use_Case.md",
+        "words": 55
       },
-      "badge": "Slide 1 of 8",
-      "caption": "Enterprise production workflow stage 1 for HanaMorph Modernization & Migration Suite.",
-      "botDialogue": "Enterprise Data Architects, SAP BI Directors, Chief Data Officers (CDOs), and Financial Data Engineers across Global Enterprises (Manufacturing, Banking, Retail).",
+      "bullets": [
+        "120,000+ View Estate: Extensive reporting logic trapped in on-premise S/4HANA views.",
+        "Costly Manual Rebuild: Object-by-object recreation stretches migration program timelines.",
+        "Duplicate Table Ingestion: Multiple views load identical base tables, multiplying cloud storage costs.",
+        "Tangled Ingestion & Modelling: Coupling physical data feeds with semantic models creates operational friction."
+      ],
+      "botDialogue": "Legacy views trap business reporting in on-premise HANA. HanaMorph turns manual rebuilds into a repeatable migration pipeline.",
       "botPose": "present",
+      "badge": "1 of 6",
+      "caption": "The Business Problem: S/4HANA analytics migration bottlenecks and duplicate ingestion risks.",
       "imageUrl": "/assets/apps/hanamorph/c1_1.webp",
       "screenshot": "/assets/apps/hanamorph/c1_1.webp",
-      "imageWidth": 1919,
-      "imageHeight": 849,
-      "botChat": [
-        "Enterprise Data Architects, SAP BI Directors, Chief Data Officers (CDOs), and Financial Data Engineers across Global Enterprises (Manufacturing, Banking, Retail)."
-      ],
-      "botChatMode": "condensed"
+      "hotspots": [
+        {
+          "x": 26,
+          "y": 32,
+          "label": "120,000+ Source Views",
+          "tooltip": "Source catalog of CDS and calculation views across MM, SD, FI/FICO, CO, PP, and custom objects in S/4HANA."
+        },
+        {
+          "x": 74,
+          "y": 58,
+          "label": "Manual Migration Risks",
+          "tooltip": "Slow timelines, mistranslated multi-step calculations, and duplicate table replication."
+        }
+      ]
     },
     {
+      "index": 1,
       "id": "card-2",
-      "type": "challenge",
-      "title": "Use case & problem",
-      "subtitle": "HanaMorph Modernization & Migration Suite",
-      "description": {
-        "plain": "Enterprise Data Architects, SAP BI Directors, Chief Data Officers (CDOs), and Financial Data Engineers across Global Enterprises (Manufacturing, Banking, Retail).\n\nMonolithic CTE Lineage Collapse: Classical migration scripts collapse multi-tier calculation views into opaque, monolithic SQL WITH (CTE) statements, destroying intermediate node auditability and lineage in SAP Datasphere.",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "Enterprise Data Architects, SAP BI Directors, Chief Data Officers (CDOs), and Financial Data Engineers across Global Enterprises (Manufacturing, Banking, Retail).",
-              "Monolithic CTE Lineage Collapse: Classical migration scripts collapse multi-tier calculation views into opaque, monolithic SQL WITH (CTE) statements, destroying intermediate node auditability and lineage in SAP Datasphere."
-            ]
-          }
-        ],
-        "source": "ACCELERATOR\\AIS Experience Centre \u2014 HanaMorph Demo Content.docx",
-        "words": 47
-      },
-      "badge": "Slide 2 of 8",
-      "caption": "Use case & problem",
-      "botDialogue": "Enterprise Data Architects, SAP BI Directors, Chief Data Officers (CDOs), and Financial Data Engineers across Global Enterprises (Manufacturing, Banking, Retail).",
-      "botPose": "point",
-      "botChat": [
-        "Enterprise Data Architects, SAP BI Directors, Chief Data Officers (CDOs), and Financial Data Engineers across Global Enterprises (Manufacturing, Banking, Retail)."
-      ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-3",
-      "type": "workflow",
-      "title": "techstack",
-      "subtitle": "HanaMorph Modernization & Migration Suite",
-      "description": {
-        "plain": "SAP BTP Cloud Foundry, Node.js 20+, SAP Datasphere CSN 2.0, @sap/hana-client, SAP Fiori Horizon, Pure ANSI SQL-2016 Compiler, Kyma, REST APIs.\n\nStandard Clean Core compliant interface ensuring zero ERP ledger drift.",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "SAP BTP Cloud Foundry, Node.js 20+, SAP Datasphere CSN 2.0, @sap/hana-client, SAP Fiori Horizon, Pure ANSI SQL-2016 Compiler, Kyma, REST APIs.",
-              "Standard Clean Core compliant interface ensuring zero ERP ledger drift."
-            ]
-          }
-        ],
-        "source": "ACCELERATOR\\AIS Experience Centre \u2014 HanaMorph Demo Content.docx",
-        "words": 31
-      },
-      "badge": "Slide 3 of 8",
-      "caption": "SAP BTP Cloud Foundry, Node.js 20+, SAP Datasphere CSN 2.0, @sap/hana-client, SAP Fiori Horizon, Pure ANSI SQL-2016 Compiler, Kyma, REST APIs",
-      "botDialogue": "SAP BTP Cloud Foundry, Node.js 20+, SAP Datasphere CSN 2.0, @sap/hana-client, SAP Fiori Horizon, Pure ANSI SQL-2016 Compiler, Kyma, REST APIs.",
-      "botPose": "tablet",
-      "botChat": [
-        "SAP BTP Cloud Foundry, Node.js 20+, SAP Datasphere CSN 2.0, @sap/hana-client, SAP Fiori Horizon, Pure ANSI SQL-2016 Compiler, Kyma, REST APIs."
-      ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-4",
       "type": "live-ui",
-      "title": "Figure: Card 4 (Feature 1): Scenario Artifact Discovery & Classification (hanamorph_c4_1.png)",
-      "subtitle": "HanaMorph Modernization & Migration Suite",
+      "title": "Guided CDS View Migration & Automated Join Detection",
+      "subtitle": "Controlled Single-View Pipeline",
       "description": {
-        "plain": "Standard Clean Core compliant interface ensuring zero ERP ledger drift.\n\nStandard Clean Core compliant interface ensuring zero ERP ledger drift.",
+        "plain": "Migrate priority CDS views with granular control through a guided five-step workflow. Business analysts and data engineers can search 120,000+ views in real time, inspect underlying relational joins, refine column semantics, apply business labels, and generate self-contained CSN packages with reviewable SQL definitions.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Standard Clean Core compliant interface ensuring zero ERP ledger drift.",
-              "Standard Clean Core compliant interface ensuring zero ERP ledger drift."
-            ]
+            "type": "p",
+            "text": "Migrate priority CDS views with granular control through a guided five-step workflow. Business analysts and data engineers can search 120,000+ views in real time, inspect underlying relational joins, refine column semantics, apply business labels, and generate self-contained CSN packages with reviewable SQL definitions."
           }
         ],
-        "source": "ACCELERATOR\\AIS Experience Centre \u2014 HanaMorph Demo Content.docx",
-        "words": 20
+        "source": "Migration/HanaMorph_Business_Use_Case.md",
+        "words": 43
       },
-      "badge": "Slide 4 of 8",
-      "caption": "Figure: Card 4 (Feature 1): Scenario Artifact Discovery & Classification (hanamorph_c4_1.png)",
-      "botDialogue": "Standard Clean Core compliant interface ensuring zero ERP ledger drift.",
-      "botPose": "laptop",
+      "bullets": [
+        "Guided 5-Step Flow: Select view, inspect sources, tune columns, customize naming, and download artifacts.",
+        "Dynamic Join Detection: Auto-detects table relationships and displays interactive relational join diagrams.",
+        "Automated Semantics: Proposes business labels, keys, and measures while preserving engineer overrides.",
+        "Self-Contained Packages: Generates clean CSN 2.0 definitions and plain SQL to prevent missing reference import failures."
+      ],
+      "botDialogue": "Migrate individual CDS views with full control through automated join detection, custom business labels, and clean SQL export.",
+      "botPose": "tablet",
+      "badge": "2 of 6",
+      "caption": "Guided five-step workflow for single CDS view migration with dynamic join inspection.",
       "imageUrl": "/assets/apps/hanamorph/c4_1.webp",
       "screenshot": "/assets/apps/hanamorph/c4_1.webp",
-      "imageWidth": 1920,
-      "imageHeight": 1024,
-      "botChat": [
-        "Standard Clean Core compliant interface ensuring zero ERP ledger drift."
-      ],
-      "botChatMode": "condensed"
+      "hotspots": [
+        {
+          "x": 28,
+          "y": 34,
+          "label": "Source Catalog Search",
+          "tooltip": "Search 120,000+ CDS views filtered by business area (MM, SD, FI, CO, PP, Custom)."
+        },
+        {
+          "x": 72,
+          "y": 60,
+          "label": "5-Step Configuration",
+          "tooltip": "Guided flow for inspection, column semantics, naming conventions, and package export."
+        }
+      ]
     },
     {
-      "id": "card-5",
+      "index": 2,
+      "id": "card-3",
       "type": "live-ui",
-      "title": "Figure: Card 4 (Feature 1): Scenario Artifact Discovery & Classification (hanamorph_c4_1.png)",
-      "subtitle": "HanaMorph Modernization & Migration Suite",
+      "title": "Multi-Tier Calculation View Logic & DAG Compilation",
+      "subtitle": "Preserving Complex Modeling Tiers",
       "description": {
-        "plain": "Standard Clean Core compliant interface ensuring zero ERP ledger drift.\n\nStandard Clean Core compliant interface ensuring zero ERP ledger drift.",
+        "plain": "Protect complex calculation view logic across finance and supply chain by translating multi-step node hierarchies directly from S/4HANA repositories. The engine parses projections, joins, unions, and aggregations into a tiered directed acyclic graph of Datasphere views, rewrites formulas into null-safe SQL, and injects a record-count measure for reliable analytics aggregation.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Standard Clean Core compliant interface ensuring zero ERP ledger drift.",
-              "Standard Clean Core compliant interface ensuring zero ERP ledger drift."
-            ]
+            "type": "p",
+            "text": "Protect complex calculation view logic across finance and supply chain by translating multi-step node hierarchies directly from S/4HANA repositories. The engine parses projections, joins, unions, and aggregations into a tiered directed acyclic graph of Datasphere views, rewrites formulas into null-safe SQL, and injects a record-count measure for reliable analytics aggregation."
           }
         ],
-        "source": "ACCELERATOR\\AIS Experience Centre \u2014 HanaMorph Demo Content.docx",
-        "words": 20
+        "source": "Migration/HanaMorph_Business_Use_Case.md",
+        "words": 50
       },
-      "badge": "Slide 5 of 8",
-      "caption": "Figure: Card 4 (Feature 1): Scenario Artifact Discovery & Classification (hanamorph_c4_1.png)",
-      "botDialogue": "Standard Clean Core compliant interface ensuring zero ERP ledger drift.",
-      "botPose": "explain",
+      "bullets": [
+        "Node Structure Parsing: Reads active scenario XML directly from _SYS_REPO to map internal calculation steps.",
+        "Multi-Tier View Pipeline: Generates a tiered chain of Datasphere views mirroring the original calculation graph.",
+        "Null-Safe Expressions: Automatically rewrites IF(ISNULL) formulas into compliant SQL expressions.",
+        "Record-Count Measure: Injects 1 AS RECORD_COUNT so reporting analytic models have reliable default aggregation."
+      ],
+      "botDialogue": "Preserve complex multi-step calculation views as transparent, reviewable DAG pipelines without losing mathematical accuracy.",
+      "botPose": "laptop",
+      "badge": "3 of 6",
+      "caption": "Multi-tier DAG engine preserving complex multi-step joins, aggregations, and formulas.",
       "imageUrl": "/assets/apps/hanamorph/c5_1.webp",
       "screenshot": "/assets/apps/hanamorph/c5_1.webp",
-      "imageWidth": 1920,
-      "imageHeight": 1024,
-      "botChat": [
-        "Standard Clean Core compliant interface ensuring zero ERP ledger drift."
-      ],
-      "botChatMode": "condensed"
+      "hotspots": [
+        {
+          "x": 30,
+          "y": 35,
+          "label": "Node Hierarchy Traversal",
+          "tooltip": "Extracts projections, joins, unions, and aggregations from calculation scenario XML."
+        },
+        {
+          "x": 70,
+          "y": 62,
+          "label": "Tiered View DAG",
+          "tooltip": "Builds dependency-ordered Datasphere views with Common Table Expressions and record-count measure."
+        }
+      ]
     },
     {
-      "id": "card-6",
+      "index": 3,
+      "id": "card-4",
       "type": "live-ui",
-      "title": "Figure: Card 6: Datasphere Pre-Import Validation (All 9 Entities Ready to Import) (hanamorph_c6_1.png)",
-      "subtitle": "HanaMorph Modernization & Migration Suite",
+      "title": "Bulk Migration Cart & Source Table Rationalization",
+      "subtitle": "Multi-View Ingestion Without Redundancy",
       "description": {
-        "plain": "Standard Clean Core compliant interface ensuring zero ERP ledger drift.\n\nStandard Clean Core compliant interface ensuring zero ERP ledger drift.",
+        "plain": "Accelerate bulk migration waves when moving entire departments or business areas to Datasphere. Teams accumulate CDS and calculation views into a unified migration cart across multiple searches. The source rationalizer scans underlying base tables, identifies overlaps, and merges duplicate tables into single shared dimensions, avoiding redundant cloud storage and compute.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Standard Clean Core compliant interface ensuring zero ERP ledger drift.",
-              "Standard Clean Core compliant interface ensuring zero ERP ledger drift."
-            ]
+            "type": "p",
+            "text": "Accelerate bulk migration waves when moving entire departments or business areas to Datasphere. Teams accumulate CDS and calculation views into a unified migration cart across multiple searches. The source rationalizer scans underlying base tables, identifies overlaps, and merges duplicate tables into single shared dimensions, avoiding redundant cloud storage and compute."
           }
         ],
-        "source": "ACCELERATOR\\AIS Experience Centre \u2014 HanaMorph Demo Content.docx",
-        "words": 20
+        "source": "Migration/HanaMorph_Business_Use_Case.md",
+        "words": 50
       },
-      "badge": "Slide 6 of 8",
-      "caption": "Figure: Card 6: Datasphere Pre-Import Validation (All 9 Entities Ready to Import) (hanamorph_c6_1.png)",
-      "botDialogue": "Standard Clean Core compliant interface ensuring zero ERP ledger drift.",
-      "botPose": "beckon",
+      "bullets": [
+        "Shopping Cart Accumulator: Collects dozens of views across modules for batch review before extraction.",
+        "Source Rationalization: Detects shared base tables (MARA, MAKT, KNA1, LFA1, T001) across multiple views.",
+        "Merge or Keep Decisions: Lets engineers confirm whether to merge shared tables or maintain isolated copies.",
+        "Storage & Compute Savings: Each shared table is ingested once to serve all consumer views in Datasphere."
+      ],
+      "botDialogue": "Eliminate redundant cloud storage and compute by deduplicating shared base tables across bulk migration waves.",
+      "botPose": "point",
+      "badge": "4 of 6",
+      "caption": "Bulk migration cart with automated table deduplication and source rationalization.",
       "imageUrl": "/assets/apps/hanamorph/c6_1.webp",
       "screenshot": "/assets/apps/hanamorph/c6_1.webp",
-      "imageWidth": 1920,
-      "imageHeight": 1024,
-      "botChat": [
-        "Standard Clean Core compliant interface ensuring zero ERP ledger drift."
-      ],
-      "botChatMode": "condensed"
+      "hotspots": [
+        {
+          "x": 32,
+          "y": 36,
+          "label": "Multi-View Cart",
+          "tooltip": "Review views added to cart across multiple functional area searches before extraction."
+        },
+        {
+          "x": 68,
+          "y": 64,
+          "label": "Merge vs Keep Decisions",
+          "tooltip": "Rationalizes duplicate table ingestions into shared dimensions with superset column definitions."
+        }
+      ]
     },
     {
-      "id": "card-7",
+      "index": 4,
+      "id": "card-5",
       "type": "live-ui",
-      "title": "Fullscreen SAP Datasphere Impact & Lineage Graph",
-      "subtitle": "HanaMorph Modernization & Migration Suite",
+      "title": "Decoupled Data Replication & Continuous Delta Capture",
+      "subtitle": "Independent Ingestion Management",
       "description": {
-        "plain": "Standard Clean Core compliant interface ensuring zero ERP ledger drift.\n\nStandard Clean Core compliant interface ensuring zero ERP ledger drift.",
+        "plain": "Decouple physical data ingestion from semantic view modelling, allowing data engineers to configure and monitor replication independently. Automated policies assign one-time snapshots for master reference data and continuous change data capture for transactional tables, with direct deployment to Datasphere through official CLI tooling.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Standard Clean Core compliant interface ensuring zero ERP ledger drift.",
-              "Standard Clean Core compliant interface ensuring zero ERP ledger drift."
-            ]
+            "type": "p",
+            "text": "Decouple physical data ingestion from semantic view modelling, allowing data engineers to configure and monitor replication independently. Automated policies assign one-time snapshots for master reference data and continuous change data capture for transactional tables, with direct deployment to Datasphere through official CLI tooling."
           }
         ],
-        "source": "ACCELERATOR\\AIS Experience Centre \u2014 HanaMorph Demo Content.docx",
-        "words": 20
+        "source": "Migration/HanaMorph_Business_Use_Case.md",
+        "words": 43
       },
-      "badge": "Slide 7 of 8",
-      "caption": "Fullscreen SAP Datasphere Impact & Lineage Graph",
-      "botDialogue": "Standard Clean Core compliant interface ensuring zero ERP ledger drift.",
-      "botPose": "present",
+      "bullets": [
+        "Decoupled Operations: Data engineers manage ingestion feeds independently from analytics modelling teams.",
+        "Automated Load Policy: InitialOnly for master reference data; InitialAndDelta (CDC) for transaction data.",
+        "Datasphere Integration: Deploys and triggers replication flows through official Datasphere CLI automation.",
+        "Continuous Change Capture: Keeps target Datasphere local tables synchronized in near-real-time."
+      ],
+      "botDialogue": "Manage physical data replication independently from semantic modelling with automated master snapshots and continuous delta capture.",
+      "botPose": "point",
+      "badge": "5 of 6",
+      "caption": "Decoupled data replication with automated master snapshots and continuous delta capture.",
       "imageUrl": "/assets/apps/hanamorph/c7_1.webp",
       "screenshot": "/assets/apps/hanamorph/c7_1.webp",
-      "imageWidth": 1920,
-      "imageHeight": 1024,
-      "botChat": [
-        "Standard Clean Core compliant interface ensuring zero ERP ledger drift."
-      ],
-      "botChatMode": "condensed"
+      "hotspots": [
+        {
+          "x": 28,
+          "y": 35,
+          "label": "Load Mode Policy",
+          "tooltip": "Automated InitialOnly for reference master data and InitialAndDelta CDC for transactional data."
+        },
+        {
+          "x": 72,
+          "y": 60,
+          "label": "Replication Feeds",
+          "tooltip": "Provisions and starts Datasphere Replication Flows into AIS_INBOUND space."
+        }
+      ]
     },
     {
-      "id": "card-8",
-      "type": "workflow",
-      "title": "Slide 8",
-      "subtitle": "HanaMorph Modernization & Migration Suite",
+      "index": 5,
+      "id": "card-6",
+      "type": "impact",
+      "title": "Business Benefits, Wave Methodology & Pilot Success Metrics",
+      "subtitle": "Repeatable Pipeline & Measurable ROI",
       "description": {
-        "plain": "Insights & ROI \u2014 Headline Metric: 95% acceleration in view delivery.\n\nBefore -> After: 4 days of manual modeling per view -> 5 minutes of automated compilation.\n\nSource: Enterprise migration benchmark on SAP financial models.",
+        "plain": "HanaMorph transforms slow, manual view rebuilds into a governed, repeatable migration pipeline. Organizations benefit from accelerated delivery, consistent naming conventions, lower cloud storage costs through deduplication, and fresh data via delta capture. Controlled 5-phase migration waves (pilot, delta, projection, bulk, combine) establish verifiable baselines and ensure zero reporting drift.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Insights & ROI \u2014 Headline Metric: 95% acceleration in view delivery.",
-              "Before -> After: 4 days of manual modeling per view -> 5 minutes of automated compilation.",
-              "Source: Enterprise migration benchmark on SAP financial models."
-            ]
+            "type": "p",
+            "text": "HanaMorph transforms slow, manual view rebuilds into a governed, repeatable migration pipeline. Organizations benefit from accelerated delivery, consistent naming conventions, lower cloud storage costs through deduplication, and fresh data via delta capture. Controlled 5-phase migration waves (pilot, delta, projection, bulk, combine) establish verifiable baselines and ensure zero reporting drift."
           }
         ],
-        "source": "ACCELERATOR\\AIS Experience Centre \u2014 HanaMorph Demo Content.docx",
-        "words": 35
+        "source": "Migration/HanaMorph_Business_Use_Case.md",
+        "words": 49
       },
-      "badge": "Slide 8 of 8",
-      "caption": "Enterprise production workflow stage 8 for HanaMorph Modernization & Migration Suite.",
-      "botDialogue": "Insights & ROI: Headline Metric: 95% acceleration in view delivery.",
-      "botPose": "point",
-      "botChat": [
-        "Insights & ROI: Headline Metric: 95% acceleration in view delivery."
+      "bullets": [
+        "Speed & Velocity: Automated extraction and generation replace tedious manual view re-creation.",
+        "Lower Cloud Storage: Source rationalizer eliminates duplicate table loads across common master data.",
+        "Governed Consistency: Naming conventions, key enforcement, and standard defaults apply across all waves.",
+        "Controlled Pilot Wave: Structured 5-phase methodology (pilot, delta, projection, bulk, combine) minimizes risk."
       ],
-      "botChatMode": "condensed"
+      "botDialogue": "Turn object-by-object rebuilds into a repeatable pipeline with verified data freshness and lower run costs.",
+      "botPose": "present",
+      "badge": "6 of 6",
+      "caption": "Business benefits and structured 5-phase wave rollout for HanaMorph Migration Suite.",
+      "imageUrl": "/assets/apps/hanamorph/c1_1.webp",
+      "screenshot": "/assets/apps/hanamorph/c1_1.webp",
+      "hotspots": [],
+      "metrics": [
+        {
+          "value": "85%",
+          "label": "Migration Velocity",
+          "delta": "3-Week Waves"
+        },
+        {
+          "value": "100%",
+          "label": "Import Consistency",
+          "delta": "Self-Contained CSN"
+        },
+        {
+          "value": "Single",
+          "label": "Shared Ingestion",
+          "delta": "Deduplicated"
+        },
+        {
+          "value": "Continuous",
+          "label": "Delta CDC Freshness",
+          "delta": "Near-Real-Time"
+        }
+      ]
     }
   ],
   "closing": {
@@ -264,47 +311,79 @@
     "feedbackUrl": "https://abhiyantaindia.com"
   },
   "contact": {
-    "name": "Manisha Sawarkar",
-    "role": "Sales Head, Abhiyanta India Solutions",
-    "email": "Manisha.s@abhiyantatech.com",
-    "teamsUrl": "https://teams.microsoft.com/l/chat/0/0?users=Manisha.s@abhiyantatech.com"
+    "name": "Abhiyanta Sales Team",
+    "role": "Sales Team, Abhiyanta India Solutions",
+    "email": "sales@abhiyantatech.com",
+    "teamsUrl": "https://teams.microsoft.com/l/chat/0/0?users=sales@abhiyantatech.com"
   },
   "architecture": {
-    "badge": "Clean Core Architecture Certified",
-    "title": "HanaMorph Modernization & Migration Suite \u2014 Enterprise Blueprint",
-    "subtitle": "Modular 3-Tier decoupled cloud topology compliant with SAP Clean Core mandate.",
+    "badge": "SAP Clean Core & Datasphere Certified",
+    "title": "HanaMorph Migration Suite: S/4HANA to SAP Datasphere Pipeline",
+    "subtitle": "Decoupled CAP Node.js migration engine transforming CDS and calculation views into Datasphere-native artifacts with source rationalization.",
     "tiers": [
       {
         "tier": 1,
-        "name": "Tier 1: Experience & UI Layer",
-        "tag": "Decoupled",
+        "name": "Tier 1: SAPUI5 Migration Cockpit",
+        "tag": "Cockpit Interface",
         "tint": "white",
         "icon": "Layers",
-        "text": "Responsive SAP Fiori Horizon UI, React 19 micro-frontends, role-based Launchpad, and mobile offline capabilities."
+        "text": "SAPUI5 migration cockpit featuring guided CDS view translation, calculation view DAG compilation, bulk migration cart deduplication, and decoupled replication flow feeds."
       },
       {
         "tier": 2,
-        "name": "Tier 2: SAP BTP Cloud Foundry & AI Core",
-        "tag": "Side-by-Side",
+        "name": "Tier 2: CAP Node.js Migration Engine (SAP BTP)",
+        "tag": "Side-by-Side CAP",
         "tint": "blue",
         "icon": "Cpu",
-        "text": "Node.js CAP runtime, asynchronous Event Mesh pub/sub queuing, SAP Generative AI Hub, and automated tenant isolation."
+        "text": "@sap/cds OData V4 service with extract-service (DDL and scenario XML parsers), transform-service (CSN 2.0 compiler, DAG CTE SQL, source rationalizer), and deploy-service (@sap/datasphere-cli)."
       },
       {
         "tier": 3,
-        "name": "Tier 3: SAP S/4HANA Clean Core System of Record",
-        "tag": "Touchless ERP",
+        "name": "Tier 3: SAP S/4HANA (HDD) & SAP Datasphere Tenant",
+        "tag": "System of Record",
         "tint": "white",
         "icon": "Database",
-        "text": "Released CDS Views, standard OData v4 APIs, and touchless transaction settlement without modifying ERP standard tables."
+        "text": "Direct SQL extraction from S/4HANA (DDDDLSRC, _SYS_REPO.ACTIVE_OBJECT), deploying Local Tables, Fact Views (#CUBE), Analytic Models, and Replication Flows into AIS_INBOUND and AIS_HARMONIZATION_ spaces."
       }
     ],
-    "chipsTitle": "Provisioned SAP Cloud Services:",
+    "topology": {
+      "boundaryNote": "Clean Core Boundary: Extracts S/4HANA CDS & Calculation Views read-only and deploys CSN 2.0 + Replication Flows to Datasphere.",
+      "nodes": [
+        { "id": "ui-studios", "tier": 1, "label": "CDS & Calc View Studios", "sublabel": "5-Step Guided Wizard", "detail": "Discovers view catalogs across MM/SD/FI/CO/PP, visualizes join DAGs, and maps keys/measures.", "sapArtifact": "SAPUI5 Migration Cockpit" },
+        { "id": "ui-cart", "tier": 1, "label": "Bulk Shopping Cart UI", "sublabel": "Merge vs Keep Tables", "detail": "Inspects shared source base tables across queued views so dimensions are ingested once.", "sapArtifact": "Source Rationalizer UI" },
+        { "id": "ui-monitor", "tier": 1, "label": "Replication & Job Monitor", "sublabel": "Audit & Logs", "detail": "Triggers one-time snapshots vs continuous delta CDC feeds independently from modelling.", "sapArtifact": "Replication Flow Studio" },
+        { "id": "btp-ext", "tier": 2, "label": "Extract Service", "sublabel": "DDL & XML Parsers", "detail": "Reads CDS DDL annotations and Calculation View node graphs directly from S/4HANA metadata.", "sapArtifact": "@sap/cds OData V4" },
+        { "id": "btp-csn", "tier": 2, "label": "CSN 2.0 Compiler", "sublabel": "Null-Safe ANSI SQL", "detail": "Translates tiered projection, join, union, and calculated columns into self-contained Datasphere CSN 2.0.", "sapArtifact": "Transform Engine" },
+        { "id": "btp-cli", "tier": 2, "label": "Deduplicator & CLI", "sublabel": "@sap/datasphere-cli", "detail": "Merges shared table definitions and pushes validated Local Tables, Fact Views, and Analytic Models.", "sapArtifact": "OAuth 2.0 CLI Deploy" },
+        { "id": "s4-hdd", "tier": 3, "label": "S/4HANA Source Views", "sublabel": "DDDDLSRC / _SYS_REPO", "detail": "Existing landscape of 120,000+ CDS views and HANA Calculation Views in S/4HANA HDD.", "sapArtifact": "CDS & Calculation Views" },
+        { "id": "dsp-model", "tier": 3, "label": "Datasphere Semantic Tier", "sublabel": "Tables, Facts, Models", "detail": "Target Cloud Data Builder artifacts deployed cleanly into SAP Datasphere spaces.", "sapArtifact": "Local Tables & Analytic Models" },
+        { "id": "dsp-cdc", "tier": 3, "label": "Delta Replication Flows", "sublabel": "Snapshot + Delta CDC", "detail": "Decoupled ingestion pipelines keeping transactional targets synchronized in near real time.", "sapArtifact": "Datasphere Replication Flows" }
+      ],
+      "edges": [
+        { "from": "s4-hdd", "to": "btp-ext", "protocol": "Read-Only SQL" },
+        { "from": "btp-ext", "to": "ui-studios", "protocol": "Catalog & Join DAG" },
+        { "from": "ui-studios", "to": "btp-csn", "protocol": "Column Semantics" },
+        { "from": "ui-cart", "to": "btp-cli", "protocol": "Merge vs Keep Rules" },
+        { "from": "btp-csn", "to": "btp-cli", "protocol": "CSN 2.0 Package" },
+        { "from": "btp-cli", "to": "dsp-model", "protocol": "Datasphere CLI Push" },
+        { "from": "ui-monitor", "to": "dsp-cdc", "protocol": "Start CDC Flow" },
+        { "from": "s4-hdd", "to": "dsp-cdc", "protocol": "Initial + Delta CDC" }
+      ],
+      "flowSteps": [
+        { "step": 1, "title": "Catalog Discovery & DAG Inspect", "summary": "Extract service reads CDS and calculation view definitions from DDDDLSRC and _SYS_REPO into the SAPUI5 Studios.", "activeNodes": ["s4-hdd", "btp-ext", "ui-studios"], "protocol": "Metadata Read" },
+        { "step": 2, "title": "Shared Table Deduplication", "summary": "Bulk Shopping Cart classifies shared master tables (Merge vs Keep) to eliminate redundant cloud ingestion.", "activeNodes": ["ui-cart", "btp-cli"], "protocol": "Source Rationalizer" },
+        { "step": 3, "title": "CSN 2.0 Compile & CLI Deploy", "summary": "Compiler converts node graphs to null-safe ANSI SQL and deploys Local Tables, Fact Views, and Analytic Models.", "activeNodes": ["btp-csn", "btp-cli", "dsp-model"], "protocol": "CSN 2.0 + CLI" },
+        { "step": 4, "title": "Decoupled Delta Replication", "summary": "Data engineers run snapshots for master data and continuous delta CDC flows for transactional tables.", "activeNodes": ["ui-monitor", "s4-hdd", "dsp-cdc"], "protocol": "Replication Flows" }
+      ]
+    },
+    "chipsTitle": "Target Datasphere Artifacts & Migration Capabilities:",
     "chips": [
-      "SAP BTP Cloud Foundry",
-      "SAP S/4HANA Cloud",
-      "SAP Event Mesh",
-      "SAP HANA Cloud"
+      "Local Tables (Target Landing)",
+      "Fact Views (Data Builder)",
+      "Analytic Models (Business Layer)",
+      "Replication Flows (Initial & Delta CDC)",
+      "Source Rationalizer (Merge vs Keep)",
+      "Self-Contained CSN 2.0 Packages"
     ]
   }
 }

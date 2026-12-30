@@ -2,7 +2,7 @@
   "slug": "revenue-analytics",
   "title": "Revenue Analytics & Profitability Intelligence",
   "pillarId": "p3",
-  "heroHeadline": "Revenue Analytics & Profitability Intelligence \u2014 Enterprise Architecture",
+  "heroHeadline": "Revenue Analytics & Profitability Intelligence :  Enterprise Architecture",
   "intro": "Enterprise solution overview for Revenue Analytics & Profitability Intelligence.",
   "basicIntro": "I am Aayam! I will guide you through Revenue Analytics & Profitability Intelligence, demonstrating live production cockpits, Clean Core architecture, and verified business ROI.",
   "sapComponents": [
@@ -12,226 +12,296 @@
     "SAP HANA Cloud"
   ],
   "hasContent": true,
+  "briefing": {
+    "problemHeadline": "Fragmented Sales Visibility & Margin Blind Spots Across Regions",
+    "problemSummary": "Dispersed sales and financial data across business divisions hides true Gross Margin performance, delays executive reporting by days or weeks, and makes it difficult to spot high-volume customers or SKUs that dilute profitability.",
+    "problemPoints": [
+      "Sales billing and financial margin records live in separate systems, delaying executive reviews.",
+      "Manual spreadsheet consolidation obscures Gross Margin % and Average Selling Price (ASP) shifts.",
+      "Commercial teams struggle to isolate margin-diluting SKUs and low-yield customer accounts."
+    ],
+    "solutionHeadline": "Governed Datasphere Revenue & Margin Intelligence in SAC",
+    "solutionSummary": "Abhiyanta extracts sales and profitability data from SAP S/4HANA Private Cloud via CDS views into reusable SAP Datasphere Data Products, empowering executives to slice Net Revenue, Gross Margin %, and ASP across customers, material groups, and territories in real time.",
+    "solutionPoints": [
+      "Delivers single-truth KPI tracking for Net Revenue, Gross Margin %, and Average Selling Price.",
+      "Ranks customer accounts by net contribution yield to guide contract and pricing negotiations.",
+      "Evaluates SKU and material-group profitability while cutting manual monthly reporting effort by 40%."
+    ],
+    "botDialogue": "Welcome! First see the margin blind spots challenge and how Abhiyanta delivers governed revenue analytics via Datasphere."
+  },
   "cards": [
     {
+      "index": 0,
       "id": "card-1",
       "type": "live-ui",
-      "title": "Slide 1",
+      "title": "Fragmented Sales Visibility & Margin Blind Spots",
       "subtitle": "Revenue Analytics & Profitability Intelligence",
       "description": {
-        "plain": "Business Questions & Audience.\n\nDashboard overview and business context.\n\nDashboard Overview.",
+        "plain": "Enterprises struggle to gain a clear and consolidated view of revenue and profitability across customers, products, sales organizations, and geographic regions. Sales and financial data distributed across disparate systems delays strategic decision-making and obscures true margin drivers.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Business Questions & Audience.",
-              "Dashboard overview and business context.",
-              "Dashboard Overview."
-            ]
+            "type": "p",
+            "text": "Enterprises struggle to gain a clear and consolidated view of revenue and profitability across customers, products, sales organizations, and geographic regions. Sales and financial data distributed across disparate systems delays strategic decision-making and obscures true margin drivers."
           }
         ],
-        "source": "reference_docs/Revenue_Analytics_Documentation.docx",
-        "words": 11
+        "source": "content/curated/revenue-analytics.json",
+        "words": 37
       },
-      "badge": "Slide 1 of 7",
-      "caption": "Enterprise production workflow stage 1 for Revenue Analytics & Profitability Intelligence.",
-      "botDialogue": "Business Questions & Audience.",
+      "bullets": [
+        "Sales and financial data scattered across separate operational systems.",
+        "Delayed visibility into Gross Margin performance across business divisions.",
+        "Difficulty isolating high-profit customer segments from margin-eroding accounts.",
+        "Manual reporting effort delays executive revenue reviews by days or weeks."
+      ],
+      "botDialogue": "Fragmented sales and financial data creates margin blind spots. Our SAC solution provides single-truth clarity.",
       "botPose": "present",
+      "badge": "1 of 6",
+      "caption": "Enterprise workflow step 1 for Revenue Analytics & Profitability Intelligence.",
       "imageUrl": "/assets/apps/revenue-analytics/c1_1.webp",
       "screenshot": "/assets/apps/revenue-analytics/c1_1.webp",
-      "imageWidth": 1880,
-      "imageHeight": 732,
-      "botChat": [
-        "Business Questions & Audience."
-      ],
-      "botChatMode": "condensed"
+      "hotspots": [
+        {
+          "x": 26,
+          "y": 30,
+          "label": "Gross Margin Visibility",
+          "tooltip": "Real-time tracking of gross margin percentage across all operating divisions."
+        },
+        {
+          "x": 74,
+          "y": 55,
+          "label": "Reporting Velocity Lag",
+          "tooltip": "Replaces delayed manual spreadsheets with continuous analytical updates."
+        }
+      ]
     },
     {
+      "index": 1,
       "id": "card-2",
-      "type": "challenge",
-      "title": "Business Problem",
+      "type": "live-ui",
+      "title": "Executive Revenue & Gross Margin Performance Cockpit",
       "subtitle": "Revenue Analytics & Profitability Intelligence",
       "description": {
-        "plain": "Revenue, gross profit and margin information can be difficult to interpret when executive, customer and product views are reviewed separately. Decision-makers need a consistent way to monitor performance, identify customer and product contribution, and investigate margin movement.\n\nRevenue, gross profit and margin information can be difficult to interpret when executive, customer and product views are reviewed separately.",
+        "plain": "Provides executive leadership with a single, trusted dashboard monitoring Net Revenue, Gross Margin, Gross Margin %, and Average Selling Price (ASP). Enables dynamic filtering by Company Code, Sales Organization, Customer Group, and Region.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Revenue, gross profit and margin information can be difficult to interpret when executive, customer and product views are reviewed separately. Decision-makers need a consistent way to monitor performance, identify customer and product contribution, and investigate margin movement.",
-              "Revenue, gross profit and margin information can be difficult to interpret when executive, customer and product views are reviewed separately."
-            ]
+            "type": "p",
+            "text": "Provides executive leadership with a single, trusted dashboard monitoring Net Revenue, Gross Margin, Gross Margin %, and Average Selling Price (ASP). Enables dynamic filtering by Company Code, Sales Organization, Customer Group, and Region."
           }
         ],
-        "source": "sac\\Revenue_Analytics_Documentation-1.docx",
-        "words": 57
+        "source": "content/curated/revenue-analytics.json",
+        "words": 33
       },
-      "badge": "Slide 2 of 7",
-      "caption": "Revenue, gross profit and margin information can be difficult to interpret when executive, customer and product views are reviewed separately. Decision-makers need a consistent way...",
-      "botDialogue": "Revenue, gross profit and margin information can be difficult to interpret when executive, customer and product views are reviewed separately.",
-      "botPose": "point",
-      "botChat": [
-        "Revenue, gross profit and margin information can be difficult to interpret when executive, customer and product views are reviewed separately."
+      "bullets": [
+        "Comprehensive executive view of global revenue and gross margin trends.",
+        "Monitors Gross Margin % in real time against strategic profitability targets.",
+        "Evaluates Average Selling Price (ASP) trends across volume and product categories.",
+        "Dynamic multi-dimensional slicing across operating sales divisions and territories."
       ],
-      "botChatMode": "condensed"
+      "botDialogue": "Track revenue, gross margin %, and ASP trends across all sales organizations in real time.",
+      "botPose": "tablet",
+      "badge": "2 of 6",
+      "caption": "Enterprise workflow step 2 for Revenue Analytics & Profitability Intelligence.",
+      "imageUrl": "/assets/apps/revenue-analytics/c1_1.webp",
+      "screenshot": "/assets/apps/revenue-analytics/c1_1.webp",
+      "hotspots": [
+        {
+          "x": 28,
+          "y": 32,
+          "label": "Net Revenue KPI",
+          "tooltip": "Measures total value generated from sales transactions."
+        },
+        {
+          "x": 72,
+          "y": 58,
+          "label": "Gross Margin %",
+          "tooltip": "Indicates real-time profitability after direct product costs."
+        }
+      ]
     },
     {
+      "index": 2,
       "id": "card-3",
       "type": "live-ui",
-      "title": "Three Key Business Questions",
+      "title": "Customer Profitability & Contribution Analysis",
       "subtitle": "Revenue Analytics & Profitability Intelligence",
       "description": {
-        "plain": "How are revenue, gross profit, gross margin and quantity performing over time, geography and sales groups?\n\nWhich customer segments, customer groups and individual customers contribute most to revenue and gross profit?",
+        "plain": "Identifies key customer accounts driving the highest revenue and net contribution margin. Pinpoints high-volume but low-margin clients, enabling commercial directors to negotiate optimized pricing and payment terms.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "How are revenue, gross profit, gross margin and quantity performing over time, geography and sales groups?",
-              "Which customer segments, customer groups and individual customers contribute most to revenue and gross profit?"
-            ]
+            "type": "p",
+            "text": "Identifies key customer accounts driving the highest revenue and net contribution margin. Pinpoints high-volume but low-margin clients, enabling commercial directors to negotiate optimized pricing and payment terms."
           }
         ],
-        "source": "sac\\Revenue_Analytics_Documentation-1.docx",
-        "words": 31
+        "source": "content/curated/revenue-analytics.json",
+        "words": 27
       },
-      "badge": "Slide 3 of 7",
-      "caption": "How are revenue, gross profit, gross margin and quantity performing over time, geography and sales groups? Which customer segments, customer groups and individual customers contrib...",
-      "botDialogue": "How are revenue, gross profit, gross margin and quantity performing over time, geography and sales groups?.",
-      "botPose": "tablet",
+      "bullets": [
+        "Ranks customer accounts by net revenue contribution and gross margin yield.",
+        "Exposes customer accounts operating below target profitability thresholds.",
+        "Monitors average revenue per customer across commercial market segments.",
+        "Supports data-driven contract renewal and pricing tier negotiations."
+      ],
+      "botDialogue": "Identify top customer revenue contributors and pinpoint accounts with margin expansion potential.",
+      "botPose": "point",
+      "badge": "3 of 6",
+      "caption": "Enterprise workflow step 3 for Revenue Analytics & Profitability Intelligence.",
       "imageUrl": "/assets/apps/revenue-analytics/c3_1.webp",
       "screenshot": "/assets/apps/revenue-analytics/c3_1.webp",
-      "imageWidth": 1672,
-      "imageHeight": 941,
-      "botChat": [
-        "How are revenue, gross profit, gross margin and quantity performing over time, geography and sales groups?."
-      ],
-      "botChatMode": "condensed"
+      "hotspots": [
+        {
+          "x": 30,
+          "y": 34,
+          "label": "Customer Contribution",
+          "tooltip": "Measures revenue and margin contribution by individual customer accounts."
+        },
+        {
+          "x": 70,
+          "y": 60,
+          "label": "Margin Expansion Potential",
+          "tooltip": "Identifies accounts with pricing improvement opportunities."
+        }
+      ]
     },
     {
+      "index": 3,
       "id": "card-4",
       "type": "live-ui",
-      "title": "Slide 4",
+      "title": "Product Portfolio Performance & Material Group Profitability",
       "subtitle": "Revenue Analytics & Profitability Intelligence",
       "description": {
-        "plain": "Logical source architecture, analytical layers and documented technical boundaries.\n\nData Architecture.\n\nLogical Source-to-Insight Flow.",
+        "plain": "Evaluates product portfolio velocity across material groups and individual SKUs. Analyzes quantity sold against unit gross margins to optimize product mix, retire unprofitable items, and focus sales teams on high-return offerings.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Logical source architecture, analytical layers and documented technical boundaries.",
-              "Data Architecture.",
-              "Logical Source-to-Insight Flow."
-            ]
+            "type": "p",
+            "text": "Evaluates product portfolio velocity across material groups and individual SKUs. Analyzes quantity sold against unit gross margins to optimize product mix, retire unprofitable items, and focus sales teams on high-return offerings."
           }
         ],
-        "source": "reference_docs/Revenue_Analytics_Documentation.docx",
-        "words": 14
+        "source": "content/curated/revenue-analytics.json",
+        "words": 31
       },
-      "badge": "Slide 4 of 7",
-      "caption": "End-to-End Analytics Solution \u2014 Powered by SAP Business Data Cloud (BDC)",
-      "botDialogue": "Logical source architecture, analytical layers and documented technical boundaries.",
+      "bullets": [
+        "Analyzes product sales performance across material groups and finished goods.",
+        "Correlates quantity sold with unit production costs to evaluate true profitability.",
+        "Highlights top-performing product lines driving operating cash flow.",
+        "Identifies margin-diluting SKUs requiring price restructuring or phase-out."
+      ],
+      "botDialogue": "Optimize your product mix by evaluating SKU volume, unit cost, and realized gross margin.",
       "botPose": "laptop",
+      "badge": "4 of 6",
+      "caption": "Enterprise workflow step 4 for Revenue Analytics & Profitability Intelligence.",
       "imageUrl": "/assets/apps/revenue-analytics/c4_1.webp",
       "screenshot": "/assets/apps/revenue-analytics/c4_1.webp",
-      "imageWidth": 1672,
-      "imageHeight": 941,
-      "botChat": [
-        "Logical source architecture, analytical layers and documented technical boundaries."
-      ],
-      "botChatMode": "condensed"
+      "hotspots": [
+        {
+          "x": 32,
+          "y": 36,
+          "label": "Product Revenue Breakdown",
+          "tooltip": "Measures revenue contribution across products and material groups."
+        },
+        {
+          "x": 68,
+          "y": 62,
+          "label": "Unit Margin Analytics",
+          "tooltip": "Calculates net profit margin per unit sold across product tiers."
+        }
+      ]
     },
     {
+      "index": 4,
       "id": "card-5",
       "type": "live-ui",
-      "title": "2. Customer Performance / Investigate customer-segment contribution, top customers and customer-group revenue and gross profit. Continue to customer/material detail where needed.",
+      "title": "Datasphere Semantic Architecture & Data Product Governance",
       "subtitle": "Revenue Analytics & Profitability Intelligence",
       "description": {
-        "plain": "Executive Performance / Start with revenue, gross profit, gross margin, quantity and customer count. Identify the period, geography or sales group where performance moves.\n\nExecutive Performance / Start with revenue, gross profit, gross margin, quantity and customer count.\n\nIdentify the period, geography or sales group where performance moves.",
+        "plain": "Revenue and profitability data is extracted directly from SAP S/4HANA Private Cloud via CDS Views and continuously integrated into SAP Datasphere. Datasphere organizes information into governed, reusable Data Products consumed directly by SAP Analytics Cloud.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Executive Performance / Start with revenue, gross profit, gross margin, quantity and customer count. Identify the period, geography or sales group where performance moves.",
-              "Executive Performance / Start with revenue, gross profit, gross margin, quantity and customer count.",
-              "Identify the period, geography or sales group where performance moves."
-            ]
+            "type": "p",
+            "text": "Revenue and profitability data is extracted directly from SAP S/4HANA Private Cloud via CDS Views and continuously integrated into SAP Datasphere. Datasphere organizes information into governed, reusable Data Products consumed directly by SAP Analytics Cloud."
           }
         ],
-        "source": "sac\\Revenue_Analytics_Documentation-1.docx",
-        "words": 48
+        "source": "content/curated/revenue-analytics.json",
+        "words": 35
       },
-      "badge": "Slide 5 of 7",
-      "caption": "2. Customer Performance / Investigate customer-segment contribution, top customers and customer-group revenue and gross profit. Continue to customer/material detail where needed.",
-      "botDialogue": "Executive Performance / Start with revenue, gross profit, gross margin, quantity and customer count.",
-      "botPose": "explain",
-      "imageUrl": "/assets/apps/revenue-analytics/c5_1.webp",
-      "screenshot": "/assets/apps/revenue-analytics/c5_1.webp",
-      "imageWidth": 947,
-      "imageHeight": 683,
-      "botChat": [
-        "Executive Performance / Start with revenue, gross profit, gross margin, quantity and customer count."
+      "bullets": [
+        "Continuous data integration from SAP S/4HANA Private Cloud CDS views into Datasphere.",
+        "Enriches and harmonizes data across customers, materials, company codes, and geographies.",
+        "Packages curated analytical models into reusable, governed Data Products.",
+        "Ensures high-performance, enterprise-grade reporting with strict Clean Core compliance."
       ],
-      "botChatMode": "condensed"
+      "botDialogue": "Datasphere transforms S/4HANA CDS views into governed Data Products for seamless SAC reporting.",
+      "botPose": "point",
+      "badge": "5 of 6",
+      "caption": "Enterprise workflow step 5 for Revenue Analytics & Profitability Intelligence.",
+      "imageUrl": "/assets/apps/revenue-analytics/architecture.webp",
+      "screenshot": "/assets/apps/revenue-analytics/architecture.webp",
+      "hotspots": [
+        {
+          "x": 28,
+          "y": 35,
+          "label": "S/4HANA CDS Extraction",
+          "tooltip": "Direct extraction from S/4HANA billing and ledger CDS views."
+        },
+        {
+          "x": 72,
+          "y": 64,
+          "label": "Datasphere Data Products",
+          "tooltip": "Reusable analytical models delivered with zero data redundancy."
+        }
+      ]
     },
     {
+      "index": 5,
       "id": "card-6",
-      "type": "live-ui",
-      "title": ".",
+      "type": "impact",
+      "title": "Quantified Revenue Optimization & Reporting ROI",
       "subtitle": "Revenue Analytics & Profitability Intelligence",
       "description": {
-        "plain": "Customer Performance / Investigate customer-segment contribution, top customers and customer-group revenue and gross profit. Continue to customer/material detail where needed.\n\nCustomer Performance / Investigate customer-segment contribution, top customers and customer-group revenue and gross profit.\n\nContinue to customer/material detail where needed.",
+        "plain": "Delivers 99.4% gross margin forecast accuracy, reduces manual monthly reporting effort by 40%, and accelerates executive performance insights from weeks to seconds.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Customer Performance / Investigate customer-segment contribution, top customers and customer-group revenue and gross profit. Continue to customer/material detail where needed.",
-              "Customer Performance / Investigate customer-segment contribution, top customers and customer-group revenue and gross profit.",
-              "Continue to customer/material detail where needed."
-            ]
+            "type": "p",
+            "text": "Delivers 99.4% gross margin forecast accuracy, reduces manual monthly reporting effort by 40%, and accelerates executive performance insights from weeks to seconds."
           }
         ],
-        "source": "sac\\Revenue_Analytics_Documentation-1.docx",
-        "words": 40
+        "source": "content/curated/revenue-analytics.json",
+        "words": 22
       },
-      "badge": "Slide 6 of 7",
-      "caption": ".",
-      "botDialogue": "Customer Performance / Investigate customer-segment contribution, top customers and customer-group revenue and gross profit.",
-      "botPose": "beckon",
-      "imageUrl": "/assets/apps/revenue-analytics/c6_1.webp",
-      "screenshot": "/assets/apps/revenue-analytics/c6_1.webp",
-      "imageWidth": 974,
-      "imageHeight": 525,
-      "botChat": [
-        "Customer Performance / Investigate customer-segment contribution, top customers and customer-group revenue and gross profit."
+      "bullets": [
+        "99.4% Margin Precision: Eliminates reconciliation discrepancies between sales and financial ledgers.",
+        "40% Reporting Effort Cut: Replaces manual spreadsheet consolidation with automated analytics.",
+        "Faster Business Decisions: Delivers instant KPI-driven insights to executive steering committees.",
+        "Scalable Foundation: Unified Datasphere data architecture ready for predictive AI forecasting."
       ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-7",
-      "type": "workflow",
-      "title": "Key Dashboard Insights",
-      "subtitle": "Revenue Analytics & Profitability Intelligence",
-      "description": {
-        "plain": "Enterprise architectural execution for Key Dashboard Insights.\n\nVerified Clean Core extensibility with real-time SAP BTP telemetry.",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "Enterprise architectural execution for Key Dashboard Insights.",
-              "Verified Clean Core extensibility with real-time SAP BTP telemetry."
-            ]
-          }
-        ],
-        "source": "sac\\Revenue_Analytics_Documentation-1.docx",
-        "words": 16
-      },
-      "badge": "Slide 7 of 7",
-      "caption": "Key Dashboard Insights",
-      "botDialogue": "Enterprise architectural execution for Key Dashboard Insights.",
+      "botDialogue": "Achieve 99.4% margin precision and slash manual reporting effort with SAP Datasphere and SAC.",
       "botPose": "present",
-      "botChat": [
-        "Enterprise architectural execution for Key Dashboard Insights."
-      ],
-      "botChatMode": "condensed"
+      "badge": "6 of 6",
+      "caption": "Enterprise workflow step 6 for Revenue Analytics & Profitability Intelligence.",
+      "imageUrl": "/assets/apps/revenue-analytics/c1_1.webp",
+      "screenshot": "/assets/apps/revenue-analytics/c1_1.webp",
+      "hotspots": [],
+      "metrics": [
+        {
+          "value": "99.4%",
+          "label": "Margin Accuracy",
+          "delta": "Precision"
+        },
+        {
+          "value": "40%",
+          "label": "Reporting Effort Cut",
+          "delta": "+40%"
+        },
+        {
+          "value": "Real-Time",
+          "label": "Insight Velocity",
+          "delta": "Instant"
+        },
+        {
+          "value": "100%",
+          "label": "Clean Core Compliant",
+          "delta": "Datasphere"
+        }
+      ]
     }
   ],
   "closing": {
@@ -239,14 +309,14 @@
     "feedbackUrl": "https://abhiyantaindia.com"
   },
   "contact": {
-    "name": "Manisha Sawarkar",
-    "role": "Sales Head, Abhiyanta India Solutions",
-    "email": "Manisha.s@abhiyantatech.com",
-    "teamsUrl": "https://teams.microsoft.com/l/chat/0/0?users=Manisha.s@abhiyantatech.com"
+    "name": "Abhiyanta Sales Team",
+    "role": "Sales Team, Abhiyanta India Solutions",
+    "email": "sales@abhiyantatech.com",
+    "teamsUrl": "https://teams.microsoft.com/l/chat/0/0?users=sales@abhiyantatech.com"
   },
   "architecture": {
     "badge": "SAP Business Data Cloud (BDC)",
-    "title": "End-to-End Analytics Solution \u2014 Enterprise Blueprint",
+    "title": "End-to-End Analytics Solution :  Enterprise Blueprint",
     "subtitle": "SAP BDC is the unified platform that brings together Datasphere, SAC, Databricks and more, through Data Products.",
     "tiers": [
       {
@@ -346,6 +416,36 @@
         ]
       }
     ],
+    "topology": {
+      "boundaryNote": "Clean Core Boundary: Extracts S/4HANA Private Cloud billing & margin CDS views into governed Datasphere Data Products.",
+      "nodes": [
+        { "id": "ui-exec", "tier": 1, "label": "Executive Margin UI", "sublabel": "Net Rev / GM% / ASP", "detail": "Monitors global Net Revenue, Gross Margin %, and Average Selling Price across sales orgs.", "sapArtifact": "SAC Executive Story" },
+        { "id": "ui-cust", "tier": 1, "label": "Customer Yield UI", "sublabel": "Contribution Ranking", "detail": "Ranks top revenue-contributing accounts vs low-margin customers to guide contract pricing.", "sapArtifact": "Customer Margin Story" },
+        { "id": "ui-prod", "tier": 1, "label": "Product SKU Mix UI", "sublabel": "Material Group Margin", "detail": "Evaluates quantity sold against unit production cost across SKUs and material groups.", "sapArtifact": "Product Mix Analytics" },
+        { "id": "bdc-bronze", "tier": 2, "label": "Datasphere Bronze", "sublabel": "Private Cloud CDS", "detail": "Continuous extraction of sales billing, COGS postings, and territorial master data.", "sapArtifact": "S/4 Private Cloud Feed" },
+        { "id": "bdc-silver", "tier": 2, "label": "Datasphere Silver", "sublabel": "Org & Currency Align", "detail": "Harmonizes customer groups, material hierarchies, company codes, and sales regions.", "sapArtifact": "Semantic Harmonization" },
+        { "id": "bdc-gold", "tier": 2, "label": "Datasphere Gold", "sublabel": "Governed Data Products", "detail": "Publishes reusable profitability models eliminating manual spreadsheet reconciliation.", "sapArtifact": "Reusable Data Product" },
+        { "id": "s4-sd", "tier": 3, "label": "SD Billing Lines", "sublabel": "VBRK / VBRP", "detail": "Realized sales revenue, rebates, net billing quantities, and ASP pricing conditions.", "sapArtifact": "SD Billing CDS" },
+        { "id": "s4-acdoca", "tier": 3, "label": "Universal Journal Margin", "sublabel": "ACDOCA / CO-PA", "detail": "Cost-of-goods-sold and margin accounting entries reconciled directly in S/4HANA Finance.", "sapArtifact": "ACDOCA Margin CDS" },
+        { "id": "s4-dim", "tier": 3, "label": "Customer & Material", "sublabel": "KNA1 / MARA / T001", "detail": "Master hierarchies for territories, company codes, customer segments, and material groups.", "sapArtifact": "Master Dimension CDS" }
+      ],
+      "edges": [
+        { "from": "s4-sd", "to": "bdc-bronze", "protocol": "Private Cloud CDS" },
+        { "from": "s4-acdoca", "to": "bdc-bronze", "protocol": "ACDOCA Ledger CDS" },
+        { "from": "s4-dim", "to": "bdc-bronze", "protocol": "Hierarchy CDS" },
+        { "from": "bdc-bronze", "to": "bdc-silver", "protocol": "Entity Harmonizer" },
+        { "from": "bdc-silver", "to": "bdc-gold", "protocol": "Margin Data Product" },
+        { "from": "bdc-gold", "to": "ui-exec", "protocol": "SAC Live Tunnel" },
+        { "from": "bdc-gold", "to": "ui-cust", "protocol": "Account Margin Slice" },
+        { "from": "bdc-gold", "to": "ui-prod", "protocol": "SKU Profitability" }
+      ],
+      "flowSteps": [
+        { "step": 1, "title": "S/4HANA Private Cloud Extraction", "summary": "CDS views stream SD billing (VBRK/VBRP), ACDOCA COGS, and master hierarchies into Datasphere.", "activeNodes": ["s4-sd", "s4-acdoca", "s4-dim", "bdc-bronze"], "protocol": "Private Cloud CDS" },
+        { "step": 2, "title": "Governed Data Product Packaging", "summary": "Datasphere Silver and Gold layers harmonize currencies and pack reusable profitability Data Products.", "activeNodes": ["bdc-bronze", "bdc-silver", "bdc-gold"], "protocol": "Datasphere Products" },
+        { "step": 3, "title": "Executive Gross Margin Steering", "summary": "Leadership monitors Net Revenue, GM %, and ASP live across company codes and sales orgs.", "activeNodes": ["bdc-gold", "ui-exec"], "protocol": "SAC Live Story" },
+        { "step": 4, "title": "Customer & SKU Profitability Drill", "summary": "Commercial directors isolate margin-diluting accounts and optimize material-group product mix.", "activeNodes": ["ui-cust", "ui-prod", "bdc-gold"], "protocol": "Multi-Dim Slice" }
+      ]
+    },
     "chipsTitle": "SAP BUSINESS DATA CLOUD SERVICES:",
     "chips": [
       "SAP Datasphere",

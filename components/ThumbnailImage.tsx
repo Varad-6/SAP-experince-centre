@@ -19,6 +19,9 @@ export const ThumbnailImage: React.FC<ThumbnailImageProps> = ({
     <img
       src={imgSrc}
       alt={alt}
+      width={400}
+      height={250}
+      loading="lazy"
       className={className}
       onError={() => {
         if (imgSrc !== '/assets/bot/_placeholder.svg') {

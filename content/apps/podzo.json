@@ -1,10 +1,10 @@
 {
   "slug": "podzo",
-  "title": "PODZO Logistics Execution & Touchless Settlement",
   "pillarId": "p1",
-  "heroHeadline": "PODZO Logistics Execution & Touchless Settlement \u2014 Enterprise Architecture",
-  "intro": "Enterprise solution overview for PODZO Logistics Execution & Touchless Settlement.",
+  "title": "PODZO Logistics Execution & Touchless Settlement",
+  "heroHeadline": "Autonomous Siding Dispatch & Touchless SAP MIRO Settlement",
   "basicIntro": "I am Aayam! I will guide you through PODZO Logistics Execution & Touchless Settlement, demonstrating live production cockpits, Clean Core architecture, and verified business ROI.",
+  "intro": "Enterprise solution overview for PODZO Logistics Execution & Touchless Settlement.",
   "sapComponents": [
     "SAP BTP Cloud Foundry",
     "SAP S/4HANA Cloud",
@@ -12,269 +12,311 @@
     "SAP HANA Cloud"
   ],
   "hasContent": true,
+  "briefing": {
+    "problemHeadline": "Manual Freight Paperwork, Weighbridge Shrinkage & Settlement Delays",
+    "problemSummary": "Enterprise bulk logistics teams rely on physical paper bilties, WhatsApp updates, and manual weighbridge checks across plant gates, freezing carrier payments for up to 14 days and leaving transit shrinkage unrecovered.",
+    "problemPoints": [
+      "14-day courier delays for stamped physical bilties freeze carrier settlements.",
+      "Unreconciled weighbridge discrepancies between mine sidings and destination yards cause unrecovered transit shrinkage.",
+      "Manual SAP MIRO invoice keying introduces frequent posting errors and audit exposure."
+    ],
+    "solutionHeadline": "Digital Freight Execution & Touchless SAP MIRO Settlement",
+    "solutionSummary": "Abhiyanta's PODZO platform connects S/4HANA Sales Orders (VA03) with a 5-persona mobile and web workspace, Quad-Gate weighbridge scale checks (±0.5% tolerance), Vision OCR bilty verification, and automated SAP MIRO posting.",
+    "solutionPoints": [
+      "Syncs live SAP Sales Orders (VA03) and Outbound Deliveries (VL03N) via OData v4 for carrier quota allocation.",
+      "Enforces cryptographic Quad-Gate weighbridge checks and Vision AI receiver-stamp verification.",
+      "Posts verified freight invoices autonomously via SAP BAPI MIRO, cutting settlement from 14 days to 4 hours."
+    ],
+    "botDialogue": "Welcome! Before stepping through the screens, review how PODZO removes 14-day bilty courier delays and automates SAP MIRO settlement."
+  },
   "cards": [
     {
+      "index": 0,
       "id": "card-1",
       "type": "live-ui",
-      "title": "Slide 1",
+      "title": "Paper Billing Delays & Quad-Gate Shrinkage Bottlenecks",
       "subtitle": "PODZO Logistics Execution & Touchless Settlement",
       "description": {
-        "plain": "Bulk Freight, Mining Logistics & Industrial Manufacturing \u00b7 Commercial Auditors, Transporters, Fleet Drivers, Yard Receivers.\n\nPaper Proof-of-Delivery Bottleneck: Physical bilties take 10\u201314 days to courier from remote siding gates to headquarters, delaying billing cycles and freezing carrier cash flow.",
+        "plain": "Manual logistics execution relies on paper bilties and physical courier receipts, causing 14-day billing delays. Unreconciled weighbridge scale discrepancies create unrecovered transit shrinkage. Manual invoice entry in SAP MIRO leads to costly error rates and audit exposure.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Bulk Freight, Mining Logistics & Industrial Manufacturing \u00b7 Commercial Auditors, Transporters, Fleet Drivers, Yard Receivers.",
-              "Paper Proof-of-Delivery Bottleneck: Physical bilties take 10\u201314 days to courier from remote siding gates to headquarters, delaying billing cycles and freezing carrier cash flow."
-            ]
+            "type": "p",
+            "text": "Manual logistics execution relies on paper bilties and physical courier receipts, causing 14-day billing delays. Unreconciled weighbridge scale discrepancies create unrecovered transit shrinkage. Manual invoice entry in SAP MIRO leads to costly error rates and audit exposure."
           }
         ],
-        "source": "reference_docs/AIS Experience Centre \u2014 PODZO Demo Content.docx",
-        "words": 39
+        "source": "content/curated/podzo.json",
+        "words": 37
       },
-      "badge": "Slide 1 of 8",
-      "caption": "Enterprise production workflow stage 1 for PODZO Logistics Execution & Touchless Settlement.",
-      "botDialogue": "Bulk Freight, Mining Logistics & Industrial Manufacturing \u00b7 Commercial Auditors, Transporters, Fleet Drivers, Yard Receivers.",
+      "bullets": [
+        "14-day paper courier delay freezes carrier payments and stretches working capital.",
+        "Weighbridge scale discrepancies at siding gates lead to unrecovered transit shrinkage.",
+        "Manual paper invoice entry in SAP MIRO causes frequent keying errors and compliance delays.",
+        "WhatsApp and paper bilties expose logistics operations to severe audit and tax risks."
+      ],
+      "botDialogue": "Eliminate manual dispatch latency and 14-day courier delays with AI-driven freight execution.",
       "botPose": "present",
+      "badge": "1 of 6",
+      "caption": "Paper Billing Delays & Quad-Gate Shrinkage Bottlenecks.",
       "imageUrl": "/assets/apps/podzo/c1_1.webp",
       "screenshot": "/assets/apps/podzo/c1_1.webp",
-      "imageWidth": 1908,
-      "imageHeight": 830,
-      "botChat": [
-        "Bulk Freight, Mining Logistics & Industrial Manufacturing \u00b7 Commercial Auditors, Transporters, Fleet Drivers, Yard Receivers."
-      ],
-      "botChatMode": "condensed"
+      "hotspots": [
+        {
+          "x": 26,
+          "y": 32,
+          "label": "Billing Delay Bottleneck",
+          "tooltip": "14-day courier lag holding up transporter payments."
+        },
+        {
+          "x": 74,
+          "y": 58,
+          "label": "Transit Shrinkage Risk",
+          "tooltip": "Unreconciled origin and destination weighbridge scale variance."
+        }
+      ]
     },
     {
+      "index": 1,
       "id": "card-2",
-      "type": "challenge",
-      "title": "Use case & problem",
+      "type": "live-ui",
+      "title": "5-Stage Order Lifecycle & Multi-Persona Command Center",
       "subtitle": "PODZO Logistics Execution & Touchless Settlement",
       "description": {
-        "plain": "Bulk Freight, Mining Logistics & Industrial Manufacturing \u00b7 Commercial Auditors, Transporters, Fleet Drivers, Yard Receivers.\n\nPaper Proof-of-Delivery Bottleneck: Physical bilties take 10\u201314 days to courier from remote siding gates to headquarters, delaying billing cycles and freezing carrier cash flow.",
+        "plain": "Connects all logistics stakeholders across a 5-stage order lifecycle: Open, Distributed, In Progress, In Transit, and Completed. Role-based views provide real-time coordination between shippers, fleet managers, gate operators, drivers, and customers.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Bulk Freight, Mining Logistics & Industrial Manufacturing \u00b7 Commercial Auditors, Transporters, Fleet Drivers, Yard Receivers.",
-              "Paper Proof-of-Delivery Bottleneck: Physical bilties take 10\u201314 days to courier from remote siding gates to headquarters, delaying billing cycles and freezing carrier cash flow."
-            ]
+            "type": "p",
+            "text": "Connects all logistics stakeholders across a 5-stage order lifecycle: Open, Distributed, In Progress, In Transit, and Completed. Role-based views provide real-time coordination between shippers, fleet managers, gate operators, drivers, and customers."
           }
         ],
-        "source": "btp\\AIS Experience Centre \u2014 PODZO Demo Content-1.docx",
-        "words": 39
+        "source": "content/curated/podzo.json",
+        "words": 31
       },
-      "badge": "Slide 2 of 8",
-      "caption": "Use case & problem",
-      "botDialogue": "Bulk Freight, Mining Logistics & Industrial Manufacturing \u00b7 Commercial Auditors, Transporters, Fleet Drivers, Yard Receivers.",
-      "botPose": "point",
-      "botChat": [
-        "Bulk Freight, Mining Logistics & Industrial Manufacturing \u00b7 Commercial Auditors, Transporters, Fleet Drivers, Yard Receivers."
+      "bullets": [
+        "Company Admin: Oversees S/4HANA Sales Order allocation and approves settlement runs.",
+        "Transporter Admin: Schedules fleet trucks, balances vehicle payloads, and assigns vetted drivers.",
+        "Gate Supervisor & Driver: Authorizes OTP siding entry and streams live GPS tracking.",
+        "Customer Yard Receiver: Confirms destination yard offload and applies stamped delivery receipts."
       ],
-      "botChatMode": "condensed"
+      "botDialogue": "Role-based personas connect admins, transporters, and drivers across the full order lifecycle.",
+      "botPose": "tablet",
+      "badge": "2 of 6",
+      "caption": "5-Stage Order Lifecycle & Multi-Persona Command Center.",
+      "imageUrl": "/assets/apps/podzo/c2_1.webp",
+      "screenshot": "/assets/apps/podzo/c2_1.webp",
+      "hotspots": [
+        {
+          "x": 28,
+          "y": 30,
+          "label": "5 Persona Switcher",
+          "tooltip": "Switch seamlessly between Company Admin, Transporter, Supervisor, Driver, and Customer."
+        },
+        {
+          "x": 72,
+          "y": 56,
+          "label": "Order Lifecycle Gate",
+          "tooltip": "Live tracking across Open, Distributed, In Progress, In Transit, and Completed."
+        }
+      ]
     },
     {
+      "index": 2,
       "id": "card-3",
       "type": "live-ui",
-      "title": "Slide 3",
+      "title": "S/4HANA Sales Order Intake & Transporter Quota Allocation",
       "subtitle": "PODZO Logistics Execution & Touchless Settlement",
       "description": {
-        "plain": "Step 1 title + 1 line \u2014 Step 1: S/4HANA Order Distribution & Fleet Dispatch \u2014 Commercial Auditor distributes SAP Sales Orders to transporters; drivers receive digital dispatch passes with origin gross/tare weighment.\n\nStep 2 title + 1 line \u2014 Step 2: Dual Weighbridge Telemetry & Yard Offload \u2014 Trucks offload at customer siding; destination weighbridge captures net payload and verifies tolerance threshold automatically.",
+        "plain": "Ingests live SAP Sales Orders (VA03) and Outbound Deliveries (VL03N) via OData v4. Validates cargo specifications, balances axle payloads against vehicle capacities, and automatically distributes delivery quotas to certified transporter partners.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Step 1 title + 1 line \u2014 Step 1: S/4HANA Order Distribution & Fleet Dispatch \u2014 Commercial Auditor distributes SAP Sales Orders to transporters; drivers receive digital dispatch passes with origin gross/tare weighment.",
-              "Step 2 title + 1 line \u2014 Step 2: Dual Weighbridge Telemetry & Yard Offload \u2014 Trucks offload at customer siding; destination weighbridge captures net payload and verifies tolerance threshold automatically."
-            ]
+            "type": "p",
+            "text": "Ingests live SAP Sales Orders (VA03) and Outbound Deliveries (VL03N) via OData v4. Validates cargo specifications, balances axle payloads against vehicle capacities, and automatically distributes delivery quotas to certified transporter partners."
           }
         ],
-        "source": "reference_docs/AIS Experience Centre \u2014 PODZO Demo Content.docx",
-        "words": 64
+        "source": "content/curated/podzo.json",
+        "words": 31
       },
-      "badge": "Slide 3 of 8",
-      "caption": "Enterprise production workflow stage 3 for PODZO Logistics Execution & Touchless Settlement.",
-      "botDialogue": "Step 1 title + 1 line.",
-      "botPose": "tablet",
+      "bullets": [
+        "Direct OData v4 ingestion from SAP S/4HANA Sales Orders (VA03) and Outbound Deliveries (VL03N).",
+        "Validates cargo quantities and balances truck axle payloads before carrier assignment.",
+        "Distributes delivery quotas to contracted transporter partners with automated job notifications.",
+        "Supports splitting high-volume bulk orders across multiple haulage carriers."
+      ],
+      "botDialogue": "Sync S/4HANA sales orders in real time and allocate carrier quotas with automated dispatch.",
+      "botPose": "point",
+      "badge": "3 of 6",
+      "caption": "S/4HANA Sales Order Intake & Transporter Quota Allocation.",
       "imageUrl": "/assets/apps/podzo/c3_1.webp",
       "screenshot": "/assets/apps/podzo/c3_1.webp",
-      "imageWidth": 1920,
-      "imageHeight": 1080,
-      "botChat": [
-        "Step 1 title + 1 line."
-      ],
-      "botChatMode": "condensed"
+      "hotspots": [
+        {
+          "x": 30,
+          "y": 34,
+          "label": "S/4HANA OData Intake",
+          "tooltip": "Live integration with VA03 sales orders and VL03N outbound deliveries."
+        },
+        {
+          "x": 70,
+          "y": 60,
+          "label": "Transporter Quota Allocation",
+          "tooltip": "Distributes cargo volume across contracted fleet carriers."
+        }
+      ]
     },
     {
+      "index": 3,
       "id": "card-4",
       "type": "live-ui",
-      "title": "Slide 4",
+      "title": "Quad-Gate Weighbridge Execution & ±0.5% Tolerance Gate",
       "subtitle": "PODZO Logistics Execution & Touchless Settlement",
       "description": {
-        "plain": "Feature 1: title, 1 line, image file \u2014 Feature 1: AI Decision Intelligence OCR Engine \u2014 Multimodal Vision extracts invoice header, line items, and verifies official customer receiver stamp with 99% accuracy. (podzo_c4_1.png).\n\nFeature 2: title, 1 line, image file \u2014 Feature 2: Dual Weighbridge Tolerance Reconciliation \u2014 Compares origin siding gross/tare against destination yard offload with configurable \u00b10.5% tolerance gates. (podzo_c4_2.png).",
+        "plain": "Enforces precision scale logging across mine siding gates (Tare & Gross) and destination receiving yards (Gross & Tare). The rule-based decision engine computes net payload (1 Box = 1 Ton) and enforces a strict ±0.5% tolerance gate to eliminate shrinkage disputes.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Feature 1: title, 1 line, image file \u2014 Feature 1: AI Decision Intelligence OCR Engine \u2014 Multimodal Vision extracts invoice header, line items, and verifies official customer receiver stamp with 99% accuracy. (podzo_c4_1.png).",
-              "Feature 2: title, 1 line, image file \u2014 Feature 2: Dual Weighbridge Tolerance Reconciliation \u2014 Compares origin siding gross/tare against destination yard offload with configurable \u00b10.5% tolerance gates. (podzo_c4_2.png)."
-            ]
+            "type": "p",
+            "text": "Enforces precision scale logging across mine siding gates (Tare & Gross) and destination receiving yards (Gross & Tare). The rule-based decision engine computes net payload (1 Box = 1 Ton) and enforces a strict ±0.5% tolerance gate to eliminate shrinkage disputes."
           }
         ],
-        "source": "reference_docs/AIS Experience Centre \u2014 PODZO Demo Content.docx",
-        "words": 62
+        "source": "content/curated/podzo.json",
+        "words": 41
       },
-      "badge": "Slide 4 of 8",
-      "caption": "Enterprise production workflow stage 4 for PODZO Logistics Execution & Touchless Settlement.",
-      "botDialogue": "Feature 1: title, 1 line, image file: Feature 1: AI Decision Intelligence OCR Engine: Multimodal Vision extracts invoice header, line items, and.",
+      "bullets": [
+        "Quad-gate weighbridge logging: Mine Tare/Gross and Destination Gross/Tare.",
+        "Deterministic decision engine computes net payload and enforces a strict ±0.5% tolerance gate.",
+        "Real-time shrinkage reconciliation flags out-of-tolerance deliveries before cargo unloading.",
+        "Cryptographically logs scale readings to eliminate destination weight disputes."
+      ],
+      "botDialogue": "Enforce strict ±0.5% weighbridge tolerance gates to stop transit shrinkage before unloading.",
       "botPose": "laptop",
-      "imageUrl": "/assets/apps/podzo/c4_1.webp",
-      "screenshot": "/assets/apps/podzo/c4_1.webp",
-      "imageWidth": 1901,
-      "imageHeight": 824,
-      "botChat": [
-        "Feature 1: title, 1 line, image file: Feature 1: AI Decision Intelligence OCR Engine: Multimodal Vision extracts invoice header, line items, and."
-      ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-5",
-      "type": "live-ui",
-      "title": "Slide 5",
-      "subtitle": "PODZO Logistics Execution & Touchless Settlement",
-      "description": {
-        "plain": "Architecture diagram file + caption \u2014 podzo_c5_1.png \u2014 High-availability cloud-to-on-premise architecture on SAP BTP Cloud Foundry and SAP S/4HANA.\n\nSystems connected \u2014 SAP S/4HANA on-premise (S21 System, Client 200 via Cloud Connector), SAP BTP Cloud Foundry Runtime, SAP GenAI Hub / OpenAI Vision API, Weighbridge IoT Scale REST Bridges, SQLite / SAP HANA Cloud.",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "Architecture diagram file + caption \u2014 podzo_c5_1.png \u2014 High-availability cloud-to-on-premise architecture on SAP BTP Cloud Foundry and SAP S/4HANA.",
-              "Systems connected \u2014 SAP S/4HANA on-premise (S21 System, Client 200 via Cloud Connector), SAP BTP Cloud Foundry Runtime, SAP GenAI Hub / OpenAI Vision API, Weighbridge IoT Scale REST Bridges, SQLite / SAP HANA Cloud."
-            ]
-          }
-        ],
-        "source": "reference_docs/AIS Experience Centre \u2014 PODZO Demo Content.docx",
-        "words": 54
-      },
-      "badge": "Slide 5 of 8",
-      "caption": "Enterprise production workflow stage 5 for PODZO Logistics Execution & Touchless Settlement.",
-      "botDialogue": "Architecture diagram file + caption: podzo_c5_1.png: High-availability cloud-to-on-premise architecture on SAP BTP Cloud Foundry and SAP S/4HANA.",
-      "botPose": "explain",
-      "imageUrl": "/assets/apps/podzo/c5_1.webp",
-      "screenshot": "/assets/apps/podzo/c5_1.webp",
-      "imageWidth": 595,
-      "imageHeight": 629,
-      "botChat": [
-        "Architecture diagram file + caption: podzo_c5_1.png: High-availability cloud-to-on-premise architecture on SAP BTP Cloud Foundry and SAP S/4HANA."
-      ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-6",
-      "type": "live-ui",
-      "title": "Slide 6",
-      "subtitle": "PODZO Logistics Execution & Touchless Settlement",
-      "description": {
-        "plain": "Headline metric \u2014 98% Touchless Delivery-to-Invoice Clearance & 85% Reduction in Billing Lead Time.\n\nBefore \u2192 after \u2014 Before: 12\u201314 days paper courier & manual 3-way match \u2192 After: 4 hours from truck offload to SAP MIRO invoice posting.",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "Headline metric \u2014 98% Touchless Delivery-to-Invoice Clearance & 85% Reduction in Billing Lead Time.",
-              "Before \u2192 after \u2014 Before: 12\u201314 days paper courier & manual 3-way match \u2192 After: 4 hours from truck offload to SAP MIRO invoice posting."
-            ]
-          }
-        ],
-        "source": "reference_docs/AIS Experience Centre \u2014 PODZO Demo Content.docx",
-        "words": 39
-      },
-      "badge": "Slide 6 of 8",
-      "caption": "Enterprise production workflow stage 6 for PODZO Logistics Execution & Touchless Settlement.",
-      "botDialogue": "Headline metric: 98% Touchless Delivery-to-Invoice Clearance & 85% Reduction in Billing Lead Time.",
-      "botPose": "beckon",
-      "imageUrl": "/assets/apps/podzo/c6_1.webp",
-      "screenshot": "/assets/apps/podzo/c6_1.webp",
-      "imageWidth": 1915,
-      "imageHeight": 558,
-      "botChat": [
-        "Headline metric: 98% Touchless Delivery-to-Invoice Clearance & 85% Reduction in Billing Lead Time."
-      ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-7",
-      "type": "live-ui",
-      "title": "Slide 7",
-      "subtitle": "PODZO Logistics Execution & Touchless Settlement",
-      "description": {
-        "plain": "BTP services + entitlements \u2014 SAP BTP Cloud Foundry Runtime (1 GB Memory / 2 GB Disk), SAP Authorization & Trust Management (XSUAA standard), SAP Destination Service (lite), SAP Cloud Connector (connectivity standard), SAP AI Core / GenAI Hub (optional for on-tenant LLM).\n\nS/4HANA config / authorizations \u2014 SAP S/4HANA 1909+ or ECC 6.0 EHP7+; Technical User with RFC authorizations for BAPI_INCOMINGINVOICE_CREATE1, BAPI_GOODSMVT_CREATE, OData services for Sales Orders (SD) & Deliveries (LE).",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "BTP services + entitlements \u2014 SAP BTP Cloud Foundry Runtime (1 GB Memory / 2 GB Disk), SAP Authorization & Trust Management (XSUAA standard), SAP Destination Service (lite), SAP Cloud Connector (connectivity standard), SAP AI Core / GenAI Hub (optional for on-tenant LLM).",
-              "S/4HANA config / authorizations \u2014 SAP S/4HANA 1909+ or ECC 6.0 EHP7+; Technical User with RFC authorizations for BAPI_INCOMINGINVOICE_CREATE1, BAPI_GOODSMVT_CREATE, OData services for Sales Orders (SD) & Deliveries (LE)."
-            ]
-          }
-        ],
-        "source": "reference_docs/AIS Experience Centre \u2014 PODZO Demo Content.docx",
-        "words": 72
-      },
-      "badge": "Slide 7 of 8",
-      "caption": "Enterprise production workflow stage 7 for PODZO Logistics Execution & Touchless Settlement.",
-      "botDialogue": "BTP services + entitlements: SAP BTP Cloud Foundry Runtime (1 GB Memory / 2 GB Disk), SAP Authorization & Trust Management (XSUAA.",
-      "botPose": "present",
+      "badge": "4 of 6",
+      "caption": "Quad-Gate Weighbridge Execution & ±0.5% Tolerance Gate.",
       "imageUrl": "/assets/apps/podzo/c7_1.webp",
       "screenshot": "/assets/apps/podzo/c7_1.webp",
-      "imageWidth": 1910,
-      "imageHeight": 762,
-      "botChat": [
-        "BTP services + entitlements: SAP BTP Cloud Foundry Runtime (1 GB Memory / 2 GB Disk), SAP Authorization & Trust Management (XSUAA."
-      ],
-      "botChatMode": "condensed"
+      "hotspots": [
+        {
+          "x": 32,
+          "y": 36,
+          "label": "Net Payload Engine",
+          "tooltip": "Computes Net = Gross - Tare across origin and destination scales."
+        },
+        {
+          "x": 68,
+          "y": 64,
+          "label": "±0.5% Tolerance Gate",
+          "tooltip": "Flags scale variance exceeding 0.5% into the exception audit queue."
+        }
+      ]
     },
     {
-      "id": "card-8",
-      "type": "workflow",
-      "title": "Results & ROI",
+      "index": 4,
+      "id": "card-5",
+      "type": "live-ui",
+      "title": "Vision AI POD OCR & Conversational Joule Assistant",
       "subtitle": "PODZO Logistics Execution & Touchless Settlement",
       "description": {
-        "plain": "Headline metric \u2014 98% Touchless Delivery-to-Invoice Clearance & 85% Reduction in Billing Lead Time.\n\nBefore \u2192 after \u2014 Before: 12\u201314 days paper courier & manual 3-way match \u2192 After: 4 hours from truck offload to SAP MIRO invoice posting.",
+        "plain": "Computer vision OCR inspects stamped physical delivery proofs (bilties) with 98.4% field accuracy, verifying receiver stamps and signatures. Custom SAP Joule conversational capability allows logistics admins to query open orders and trigger dispatch actions naturally.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Headline metric \u2014 98% Touchless Delivery-to-Invoice Clearance & 85% Reduction in Billing Lead Time.",
-              "Before \u2192 after \u2014 Before: 12\u201314 days paper courier & manual 3-way match \u2192 After: 4 hours from truck offload to SAP MIRO invoice posting."
-            ]
+            "type": "p",
+            "text": "Computer vision OCR inspects stamped physical delivery proofs (bilties) with 98.4% field accuracy, verifying receiver stamps and signatures. Custom SAP Joule conversational capability allows logistics admins to query open orders and trigger dispatch actions naturally."
           }
         ],
-        "source": "btp\\AIS Experience Centre \u2014 PODZO Demo Content-1.docx",
-        "words": 39
+        "source": "content/curated/podzo.json",
+        "words": 35
       },
-      "badge": "Slide 8 of 8",
-      "caption": "Results & ROI",
-      "botDialogue": "Headline metric: 98% Touchless Delivery-to-Invoice Clearance & 85% Reduction in Billing Lead Time.",
-      "botPose": "point",
-      "botChat": [
-        "Headline metric: 98% Touchless Delivery-to-Invoice Clearance & 85% Reduction in Billing Lead Time."
+      "bullets": [
+        "Vision AI OCR extracts line items from physical bilties with 98.4% field accuracy.",
+        "Verifies physical customer receiving stamps and signatures using computer vision inspection.",
+        "Automated 3-way match: Stamped physical POD vs S/4HANA Sales Order vs Weighbridge Net Tons.",
+        "Custom SAP Joule capability executes live order distribution and MIRO approvals via chat."
       ],
-      "botChatMode": "condensed"
+      "botDialogue": "Vision AI matches stamped bilties with SAP orders while Joule executes natural language commands.",
+      "botPose": "point",
+      "badge": "5 of 6",
+      "caption": "Vision AI POD OCR & Conversational Joule Assistant.",
+      "imageUrl": "/assets/apps/podzo/c10_1.webp",
+      "screenshot": "/assets/apps/podzo/c10_1.webp",
+      "hotspots": [
+        {
+          "x": 28,
+          "y": 34,
+          "label": "Vision AI Stamp Verification",
+          "tooltip": "Detects physical receiver stamps and signatures on delivery proofs."
+        },
+        {
+          "x": 72,
+          "y": 62,
+          "label": "SAP Joule Assistant",
+          "tooltip": "Conversational commands for querying open orders and releasing settlements."
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "id": "card-6",
+      "type": "impact",
+      "title": "Autonomous SAP MIRO Settlement & Quantified Freight ROI",
+      "subtitle": "PODZO Logistics Execution & Touchless Settlement",
+      "description": {
+        "plain": "Upon clean OCR reconciliation and scale tolerance clearance, the system triggers autonomous SAP BAPI MIRO posting. Compresses billing cycles from 14 days to 4 hours while eliminating carrier invoice disputes and transit shrinkage losses.",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Upon clean OCR reconciliation and scale tolerance clearance, the system triggers autonomous SAP BAPI MIRO posting. Compresses billing cycles from 14 days to 4 hours while eliminating carrier invoice disputes and transit shrinkage losses."
+          }
+        ],
+        "source": "content/curated/podzo.json",
+        "words": 34
+      },
+      "bullets": [
+        "14-Day to 4-Hour Settlement: Compresses carrier payment turnaround from two weeks to hours.",
+        "98% Touchless MIRO Invoicing: Autonomous SAP BAPI posting clears clean transactions without manual typing.",
+        "Zero Transit Leakage: Scale reconciliation recovers over $180,000 in unrecovered shrinkage annually.",
+        "92% Fewer Carrier Disputes: Objective weighbridge and stamped bilty lineage resolves haulage claims."
+      ],
+      "botDialogue": "Cut freight settlement from 14 days to 4 hours with 98% touchless SAP MIRO automation.",
+      "botPose": "present",
+      "badge": "6 of 6",
+      "caption": "Autonomous SAP MIRO Settlement & Quantified Freight ROI.",
+      "imageUrl": "/assets/apps/podzo/c9_1.webp",
+      "screenshot": "/assets/apps/podzo/c9_1.webp",
+      "hotspots": [],
+      "metrics": [
+        {
+          "value": "4 Hours",
+          "label": "Settlement Velocity",
+          "delta": "from 14 Days"
+        },
+        {
+          "value": "98%",
+          "label": "Touchless MIRO",
+          "delta": "+98%"
+        },
+        {
+          "value": "Zero",
+          "label": "Transit Leakage",
+          "delta": "Protected"
+        },
+        {
+          "value": "70%",
+          "label": "AP Cost Savings",
+          "delta": "+70%"
+        }
+      ]
     }
   ],
+  "contact": {
+    "name": "Abhiyanta Sales Team",
+    "role": "Sales Team, Abhiyanta India Solutions",
+    "email": "sales@abhiyantatech.com",
+    "teamsUrl": "https://teams.microsoft.com/l/chat/0/0?users=sales@abhiyantatech.com"
+  },
   "closing": {
     "liveDemoInfo": "Live SAP BTP Cloud Foundry tenant accessible for authenticated enterprise reviewers. Single Sign-On enabled with automated role segregation.",
     "feedbackUrl": "https://abhiyantaindia.com"
   },
-  "contact": {
-    "name": "Manisha Sawarkar",
-    "role": "Sales Head, Abhiyanta India Solutions",
-    "email": "Manisha.s@abhiyantatech.com",
-    "teamsUrl": "https://teams.microsoft.com/l/chat/0/0?users=Manisha.s@abhiyantatech.com"
-  },
   "architecture": {
     "badge": "Clean Core Architecture Certified",
-    "title": "PODZO Logistics Execution & Touchless Settlement \u2014 Enterprise Blueprint",
+    "title": "PODZO Logistics Execution & Touchless Settlement: Enterprise Blueprint",
     "subtitle": "Modular 3-Tier decoupled cloud topology compliant with SAP Clean Core mandate.",
     "tiers": [
       {
@@ -302,6 +344,36 @@
         "text": "Released CDS Views, standard OData v4 APIs, and touchless transaction settlement without modifying ERP standard tables."
       }
     ],
+    "topology": {
+      "boundaryNote": "Clean Core Boundary: S/4HANA VA03, VL03N, and MIRO BAPI accessed via OData v4 without ERP core modifications.",
+      "nodes": [
+        { "id": "ui-admin", "tier": 1, "label": "Company & Fleet UI", "sublabel": "React 18 / Fiori SPA", "detail": "Role-based web cockpit for Company Admin quota allocation, exception review, and Transporter truck assignment.", "sapArtifact": "5-Stage Order Lifecycle" },
+        { "id": "ui-driver", "tier": 1, "label": "Driver Mobile PWA", "sublabel": "GPS & Stamped POD", "detail": "Captures destination geofence arrival (500m radius) and uploads physical receiver-stamped bilty photos.", "sapArtifact": "Haversine Geofence + Upload" },
+        { "id": "ui-gate", "tier": 1, "label": "Siding & Yard Gate", "sublabel": "OTP & Weighbridge", "detail": "Verifies driver OTP credentials and records cryptographic Tare/Gross weights across mine and destination scales.", "sapArtifact": "Quad-Gate Scale Capture" },
+        { "id": "btp-api", "tier": 2, "label": "BTP Node.js CAP API", "sublabel": "Cloud Foundry eu30", "detail": "Orchestrates 5-stage freight state machine, SHA-256 bilty hashes, and S/4HANA OData integration.", "sapArtifact": "Express / CAP Runtime" },
+        { "id": "btp-ocr", "tier": 2, "label": "Vision AI POD OCR", "sublabel": "Document AI (98.4%)", "detail": "Extracts line items, receiver stamps, and signatures from scanned bilties and runs 3-way reconciliation.", "sapArtifact": "Document Information Extraction" },
+        { "id": "btp-joule", "tier": 2, "label": "Tolerance & Joule", "sublabel": "±0.5% Gate + NLP", "detail": "Enforces ±0.5% weighbridge variance threshold and exposes podzo_capability conversational actions in SAP Joule.", "sapArtifact": "Joule Studio CLI + Rules" },
+        { "id": "s4-va03", "tier": 3, "label": "S/4HANA Sales Orders", "sublabel": "VA03 / OData v4", "detail": "Authoritative enterprise Sales Order header and line quantities synchronized to PODZO dispatch queues.", "sapArtifact": "API_SALES_ORDER_SRV" },
+        { "id": "s4-vl03n", "tier": 3, "label": "Outbound Deliveries", "sublabel": "VL03N Dispatch", "detail": "Tracks released cargo deliveries, customer yard destinations, and vehicle payload limits.", "sapArtifact": "API_OUTBOUND_DELIVERY_SRV" },
+        { "id": "s4-miro", "tier": 3, "label": "SAP MIRO Settlement", "sublabel": "Autonomous BAPI", "detail": "Posts cleared transporter freight invoices directly into S/4HANA Financial Accounting with zero manual entry.", "sapArtifact": "BAPI_INCOMINGINVOICE_CREATE" }
+      ],
+      "edges": [
+        { "from": "s4-va03", "to": "btp-api", "protocol": "OData v4 GET" },
+        { "from": "s4-vl03n", "to": "btp-api", "protocol": "OData v4" },
+        { "from": "btp-api", "to": "ui-admin", "protocol": "REST / HTTPS" },
+        { "from": "ui-gate", "to": "btp-joule", "protocol": "Scale Telemetry" },
+        { "from": "ui-driver", "to": "btp-ocr", "protocol": "Multipart Image" },
+        { "from": "btp-ocr", "to": "btp-joule", "protocol": "3-Way Match Check" },
+        { "from": "btp-joule", "to": "btp-api", "protocol": "Clearance Event" },
+        { "from": "btp-api", "to": "s4-miro", "protocol": "MIRO BAPI Post" }
+      ],
+      "flowSteps": [
+        { "step": 1, "title": "Sales Order Sync & Dispatch", "summary": "Company Admin queries VA03 orders via Joule or Fiori UI and assigns vehicle quotas to certified transporters.", "activeNodes": ["s4-va03", "s4-vl03n", "btp-api", "ui-admin"], "protocol": "OData v4" },
+        { "step": 2, "title": "Quad-Gate Scale & OTP Entry", "summary": "Gate Supervisor verifies driver OTP and logs mine siding Tare/Gross weights against the ±0.5% tolerance gate.", "activeNodes": ["ui-gate", "btp-joule", "btp-api"], "protocol": "Scale Tolerance Gate" },
+        { "step": 3, "title": "Vision AI Bilty 3-Way Match", "summary": "Driver uploads receiver-stamped delivery proof at destination; Vision OCR reconciles POD vs VA03 vs Net Tons.", "activeNodes": ["ui-driver", "btp-ocr", "btp-joule"], "protocol": "Document AI OCR" },
+        { "step": 4, "title": "Touchless SAP MIRO Posting", "summary": "On clean OCR and scale verification, BTP triggers SAP MIRO BAPI to post settlement in S/4HANA.", "activeNodes": ["btp-joule", "btp-api", "s4-miro"], "protocol": "MIRO BAPI" }
+      ]
+    },
     "chipsTitle": "Provisioned SAP Cloud Services:",
     "chips": [
       "SAP BTP Cloud Foundry",
@@ -309,5 +381,9 @@
       "SAP Event Mesh",
       "SAP HANA Cloud"
     ]
+  },
+  "videoDemo": {
+    "url": "/assets/video/demos/podzo.mp4",
+    "title": "PODZO Logistics Execution & Weighbridge OCR Live Demo"
   }
 }

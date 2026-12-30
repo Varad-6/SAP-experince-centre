@@ -1,4 +1,5 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import * as fs from 'fs';
 import path from 'path';
@@ -8,6 +9,20 @@ import { SlideDeck } from '@/components/demo/SlideDeck';
 
 export function generateStaticParams() {
   return solutionsData.map((s) => ({ slug: s.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const sol = solutionsData.find((s) => s.slug === slug);
+  if (!sol) return {};
+  return {
+    title: `${sol.title}: Interactive Demo | AIS Experience Centre`,
+    description: sol.oneLiner,
+  };
 }
 
 export default async function DemoPage({

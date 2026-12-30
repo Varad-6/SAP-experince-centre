@@ -17,7 +17,7 @@ describe('Content Architecture & Schema Validation', () => {
     expect(parsed.brand).toBe('Abhiyanta India Solutions');
     expect(parsed.botName).toBe('Aayam');
     expect(parsed.introLines).toHaveLength(3);
-    expect(parsed.defaultContact?.email).toBe('Manisha.s@abhiyantatech.com');
+    expect(parsed.defaultContact?.email).toBe('sales@abhiyantatech.com');
     expect(parsed.stats.length).toBeGreaterThanOrEqual(4);
   });
 
@@ -51,7 +51,7 @@ describe('Content Architecture & Schema Validation', () => {
       const parsed = AppContentSchema.parse(appData);
       expect(parsed.cards.length).toBeGreaterThanOrEqual(1);
       expect(parsed.basicIntro).toBeTruthy();
-      expect(parsed.contact?.email).toBe('Manisha.s@abhiyantatech.com');
+      expect(parsed.contact?.email).toBe('sales@abhiyantatech.com');
       expect(parsed.closing?.liveDemoInfo).toBeTruthy();
 
       parsed.cards.forEach((card) => {

@@ -7,7 +7,7 @@ type CardData = z.infer<typeof CardSchema>;
 
 export const ChallengeCard: React.FC<{ card: CardData }> = ({ card }) => {
   const bullets = card.bullets && card.bullets.length > 0 ? card.bullets : [
-    'Legacy customization sprawl creates technical debt and prevents seamless cloud upgrades.',
+    'Legacy customization sprawl creates technical debt and prevents automated cloud upgrades.',
     'Asynchronous multi-system data synchronization introduces latency and reconciliation backlogs.',
     'Lack of centralized enterprise visibility impedes rapid operational decision-making.'
   ];

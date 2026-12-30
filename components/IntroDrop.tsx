@@ -5,7 +5,7 @@ import gsap from 'gsap';
 import { BotSprite } from '@/components/BotSprite';
 import { PoseName } from '@/lib/poses';
 import siteData from '@/content/site.json';
-import { Sparkles, X } from 'lucide-react';
+import { ShieldCheck, X } from 'lucide-react';
 
 export const IntroDrop: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -286,7 +286,7 @@ export const IntroDrop: React.FC = () => {
           className="relative mt-2 p-3.5 sm:p-4 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-[var(--shadow)] text-xs sm:text-sm text-[var(--text)] max-w-[280px] sm:max-w-[340px] pointer-events-auto transition-all"
         >
           <div className="text-xs font-bold text-[var(--brand)] mb-1 flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5" />
+            <ShieldCheck className="w-3.5 h-3.5" />
             <span>{siteData.botName || 'The Lead Architect'}</span>
           </div>
           <p className="leading-snug min-h-[38px] text-[var(--text)]">

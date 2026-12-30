@@ -16,7 +16,7 @@ export const Button: React.FC<ButtonProps> = ({
   ...props
 }) => {
   const variantClass = variant === 'secondary' ? 'btn-secondary' : 'btn-primary';
-  const sizeClass = size === 'sm' ? '!h-9 !px-3.5 !text-xs' : size === 'lg' ? '!h-12 !px-6 !text-base' : '';
+  const sizeClass = size === 'sm' ? 'min-h-[44px] !px-3.5 !text-xs' : size === 'lg' ? '!h-12 !px-6 !text-base' : '';
 
   return (
     <button

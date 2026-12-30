@@ -2,7 +2,7 @@
   "slug": "manufacturing-yield-scrap",
   "title": "Manufacturing Yield, Scrap & Quality Cockpit",
   "pillarId": "p3",
-  "heroHeadline": "Manufacturing Yield, Scrap & Quality Cockpit \u2014 Enterprise Architecture",
+  "heroHeadline": "Manufacturing Yield, Scrap & Quality Cockpit :  Enterprise Architecture",
   "intro": "Enterprise solution overview for Manufacturing Yield, Scrap & Quality Cockpit.",
   "basicIntro": "I am Aayam! I will guide you through Manufacturing Yield, Scrap & Quality Cockpit, demonstrating live production cockpits, Clean Core architecture, and verified business ROI.",
   "sapComponents": [
@@ -12,182 +12,296 @@
     "SAP HANA Cloud"
   ],
   "hasContent": true,
+  "briefing": {
+    "problemHeadline": "Uncontrolled Plant Scrap & Shift-Level Quality Blind Spots",
+    "problemSummary": "Across 48.7 lakh kg of production volume, usable yield sits at 93.2% (45.4 lakh kg vs 95% target) while scrap reaches 4.59% (2.24 lakh kg, exceeding the 3.5% threshold) and rework consumes machine capacity, costing ₹2.14 lakh in direct material loss.",
+    "problemPoints": [
+      "Plant yield (93.2%) trails the 95% benchmark while scrap (4.59%) exceeds the 3.5% threshold.",
+      "Rework volume (2.25%, 1.10 lakh kg) consumes scarce machine hours and operator shifts.",
+      "Disconnected S/4HANA PP and QM logs hide whether defects stem from shifts, work centers, or vendor lots."
+    ],
+    "solutionHeadline": "Multi-Plant Yield, Scrap & Vendor-Lot Traceability Cockpit",
+    "solutionSummary": "Abhiyanta unifies S/4HANA Production Orders (AFKO/AFPO), Goods Movements (AUFM), and Quality Lots (QALS/QMEL) in SAP Datasphere across 3 SAC Story Pages to trace scrap down to individual shifts, work centers, and supplier raw-material lots.",
+    "solutionPoints": [
+      "Compares Plant 1000, 2000, and 3000 First-Pass Yield and scrap trends in an Executive Overview.",
+      "Isolates work-center tooling drift, shift variances (Shifts A/B/C), and defective supplier batches.",
+      "Drills to individual Production Orders and batches to trigger maintenance work orders or vendor claims."
+    ],
+    "botDialogue": "Welcome! Review the 48.7 lakh kg production scrap challenge and how Abhiyanta traces root causes across SAP PP and QM."
+  },
   "cards": [
     {
+      "index": 0,
       "id": "card-1",
       "type": "live-ui",
-      "title": "Slide 1",
+      "title": "Manufacturing Output vs Scrap Inefficiency",
       "subtitle": "Manufacturing Yield, Scrap & Quality Cockpit",
       "description": {
-        "plain": "Business problem.\n\nManufacturing operations must balance production output, yield, scrap, rework and product quality. When production confirmations, goods movements, inspection results and quality notifications are analysed separately, managers may struggle to understand where losses occur and which plant, shift, work centre, supplier lot or batch requires attention.",
+        "plain": "High-volume production lines process 48.7 lakh kg with usable yield at 45.4 lakh kg (93.2% vs 95% target). Unplanned scrap generation reaches 2.24 lakh kg (4.59%), exceeding the 3.5% threshold and driving ₹2.14 lakh in direct material loss.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Business problem.",
-              "Manufacturing operations must balance production output, yield, scrap, rework and product quality. When production confirmations, goods movements, inspection results and quality notifications are analysed separately, managers may struggle to understand where losses occur and which plant, shift, work centre, supplier lot or batch requires attention."
-            ]
+            "type": "p",
+            "text": "High-volume production lines process 48.7 lakh kg with usable yield at 45.4 lakh kg (93.2% vs 95% target). Unplanned scrap generation reaches 2.24 lakh kg (4.59%), exceeding the 3.5% threshold and driving ₹2.14 lakh in direct material loss."
           }
         ],
-        "source": "reference_docs/Manufacturing_Yield_Scrap_Quality_Cockpit_Client_Documentation-10.docx",
-        "words": 47
+        "source": "content/curated/manufacturing-yield-scrap.json",
+        "words": 38
       },
-      "badge": "Slide 1 of 6",
-      "caption": "Enterprise production workflow stage 1 for Manufacturing Yield, Scrap & Quality Cockpit.",
-      "botDialogue": "Business problem.",
+      "bullets": [
+        "High-volume manufacturing lines process 48.7 lakh kg with usable yield at 45.4 lakh kg (93.2% vs 95% target).",
+        "Unplanned scrap generation reaches 2.24 lakh kg (4.59%), exceeding the strict 3.5% enterprise threshold.",
+        "Rework volume at 1.10 lakh kg (2.25%) consumes additional machine hours and operator capacity.",
+        "Financial scrap impact exceeds ₹2.14 lakh, eroding plant gross margins across operating shifts."
+      ],
+      "botDialogue": "Monitor 48.7 lakh kg production output and identify causes behind 4.59% scrap generation.",
       "botPose": "present",
+      "badge": "1 of 6",
+      "caption": "Manufacturing Output vs Scrap Inefficiency.",
       "imageUrl": "/assets/apps/manufacturing-yield-scrap/c1_1.webp",
       "screenshot": "/assets/apps/manufacturing-yield-scrap/c1_1.webp",
-      "imageWidth": 1453,
-      "imageHeight": 822,
-      "botChat": [
-        "Business problem."
-      ],
-      "botChatMode": "condensed"
+      "hotspots": [
+        {
+          "x": 26,
+          "y": 32,
+          "label": "Usable Yield (93.2%)",
+          "tooltip": "Current plant yield of 45.4 lakh kg against the 95% operating benchmark."
+        },
+        {
+          "x": 74,
+          "y": 58,
+          "label": "Scrap Impact (₹2.14L)",
+          "tooltip": "Direct financial loss from 2.24 lakh kg of discarded production material."
+        }
+      ]
     },
     {
+      "index": 1,
       "id": "card-2",
-      "type": "challenge",
-      "title": "Business problem",
-      "subtitle": "Manufacturing Yield, Scrap & Quality Cockpit",
-      "description": {
-        "plain": "Manufacturing operations must balance production output, yield, scrap, rework and product quality. When production confirmations, goods movements, inspection results and quality notifications are analysed separately, managers may struggle to understand where losses occur and which plant, shift, work centre, supplier lot or batch requires attention.\n\nManufacturing operations must balance production output, yield, scrap, rework and product quality.",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "Manufacturing operations must balance production output, yield, scrap, rework and product quality. When production confirmations, goods movements, inspection results and quality notifications are analysed separately, managers may struggle to understand where losses occur and which plant, shift, work centre, supplier lot or batch requires attention.",
-              "Manufacturing operations must balance production output, yield, scrap, rework and product quality."
-            ]
-          }
-        ],
-        "source": "sac\\Manufacturing_Yield_Scrap_Quality_Cockpit_Client_Documentation-10.docx",
-        "words": 57
-      },
-      "badge": "Slide 2 of 6",
-      "caption": "Manufacturing operations must balance production output, yield, scrap, rework and product quality. When production confirmations, goods movements, inspection results and quality no...",
-      "botDialogue": "Manufacturing operations must balance production output, yield, scrap, rework and product quality.",
-      "botPose": "point",
-      "botChat": [
-        "Manufacturing operations must balance production output, yield, scrap, rework and product quality."
-      ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-3",
-      "type": "workflow",
-      "title": "Three key business questions",
-      "subtitle": "Manufacturing Yield, Scrap & Quality Cockpit",
-      "description": {
-        "plain": "Which plants are performing well or poorly in terms of production yield and scrap?\n\nWhich suppliers, batches, shifts and work centres contribute to quality defects and production losses?",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "Which plants are performing well or poorly in terms of production yield and scrap?",
-              "Which suppliers, batches, shifts and work centres contribute to quality defects and production losses?"
-            ]
-          }
-        ],
-        "source": "sac\\Manufacturing_Yield_Scrap_Quality_Cockpit_Client_Documentation-10.docx",
-        "words": 28
-      },
-      "badge": "Slide 3 of 6",
-      "caption": "Which plants are performing well or poorly in terms of production yield and scrap? Which suppliers, batches, shifts and work centres contribute to quality defects and production lo...",
-      "botDialogue": "Which plants are performing well or poorly in terms of production yield and scrap?.",
-      "botPose": "tablet",
-      "botChat": [
-        "Which plants are performing well or poorly in terms of production yield and scrap?."
-      ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-4",
       "type": "live-ui",
-      "title": "Story Page 1: Executive Overview \u2014 Production, Quality & Plant Performance",
+      "title": "Story Page 1: Production, Quality & Plant Performance",
       "subtitle": "Manufacturing Yield, Scrap & Quality Cockpit",
       "description": {
-        "plain": "Production Order Quantity: 48.7 lakh kg.\n\nProduction Yield Performance: 93.2%.",
+        "plain": "The Executive Overview cockpit monitors total production quantity, yield percentage, scrap rates, and rework metrics. Enables comparative analysis across Plant 1000, 2000, and 3000, tracking First-Pass Yield (FPY) trends across product lines.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Production Order Quantity: 48.7 lakh kg.",
-              "Production Yield Performance: 93.2%."
-            ]
+            "type": "p",
+            "text": "The Executive Overview cockpit monitors total production quantity, yield percentage, scrap rates, and rework metrics. Enables comparative analysis across Plant 1000, 2000, and 3000, tracking First-Pass Yield (FPY) trends across product lines."
           }
         ],
-        "source": "sac\\Manufacturing_Yield_Scrap_Quality_Cockpit_Client_Documentation-10.docx",
-        "words": 10
+        "source": "content/curated/manufacturing-yield-scrap.json",
+        "words": 32
       },
-      "badge": "Slide 4 of 6",
-      "caption": "Production Order Quantity: 48.7 lakh kg. Production Yield Performance: 93.2%. Production Scrap Performance: 4.59%. Total Quality Defect Impact shown: 2.14 lakh. Sldie 5: Work Cente...",
-      "botDialogue": "Production Order Quantity: 48.7 lakh kg.",
-      "botPose": "laptop",
+      "bullets": [
+        "Consolidated executive overview monitoring total production, usable yield, and material loss.",
+        "Real-time comparison across manufacturing facilities: Plant 1000 (Primary), Plant 2000, and Plant 3000.",
+        "Evaluates First-Pass Yield (FPY) trends across production lines to identify performance drift.",
+        "Dynamic filtering by production plant, material group, date range, and shift supervisors."
+      ],
+      "botDialogue": "Compare plant-wide production output, yield percentages, and defect trends in real time.",
+      "botPose": "tablet",
+      "badge": "2 of 6",
+      "caption": "Story Page 1: Production, Quality & Plant Performance.",
+      "imageUrl": "/assets/apps/manufacturing-yield-scrap/c1_1.webp",
+      "screenshot": "/assets/apps/manufacturing-yield-scrap/c1_1.webp",
+      "hotspots": [
+        {
+          "x": 28,
+          "y": 30,
+          "label": "Plant Comparison Cockpit",
+          "tooltip": "Compares yield and scrap metrics across operating manufacturing facilities."
+        },
+        {
+          "x": 72,
+          "y": 56,
+          "label": "First-Pass Yield Trend",
+          "tooltip": "Tracks monthly production quality before rework or secondary processing."
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "id": "card-3",
+      "type": "live-ui",
+      "title": "Story Page 2: Root Cause & Traceability: Shifts & Vendors",
+      "subtitle": "Manufacturing Yield, Scrap & Quality Cockpit",
+      "description": {
+        "plain": "Isolates scrap generation contributors by work center, shift performance (Shift A, B, and C), and vendor raw material batch lots. Classifies defects into dimensional non-conformance, surface imperfections, and thermal stress causes.",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Isolates scrap generation contributors by work center, shift performance (Shift A, B, and C), and vendor raw material batch lots. Classifies defects into dimensional non-conformance, surface imperfections, and thermal stress causes."
+          }
+        ],
+        "source": "content/curated/manufacturing-yield-scrap.json",
+        "words": 31
+      },
+      "bullets": [
+        "Evaluates scrap generation across work centers to isolate failing machine tools and equipment tooling.",
+        "Analyzes shift performance to identify operational variances between Morning, Evening, and Night shifts.",
+        "Correlates finished goods quality defects with incoming vendor raw material batch lots.",
+        "Classifies defect root causes by dimensional tolerance, surface imperfection, and thermal stress."
+      ],
+      "botDialogue": "Trace scrap root causes across work centers, operating shifts, and vendor raw material lots.",
+      "botPose": "point",
+      "badge": "3 of 6",
+      "caption": "Story Page 2: Root Cause & Traceability: Shifts & Vendors.",
       "imageUrl": "/assets/apps/manufacturing-yield-scrap/c4_1.webp",
       "screenshot": "/assets/apps/manufacturing-yield-scrap/c4_1.webp",
-      "imageWidth": 1045,
-      "imageHeight": 422,
-      "botChat": [
-        "Production Order Quantity: 48.7 lakh kg."
-      ],
-      "botChatMode": "condensed"
+      "hotspots": [
+        {
+          "x": 30,
+          "y": 34,
+          "label": "Shift Scrap Analysis",
+          "tooltip": "Pinpoints scrap generation differences across operating work shifts."
+        },
+        {
+          "x": 70,
+          "y": 60,
+          "label": "Vendor Lot Traceability",
+          "tooltip": "Correlates defect spikes with specific incoming raw material supplier batches."
+        }
+      ]
     },
     {
+      "index": 3,
+      "id": "card-4",
+      "type": "live-ui",
+      "title": "S/4HANA PP & QM Datasphere Medallion Lineage",
+      "subtitle": "Manufacturing Yield, Scrap & Quality Cockpit",
+      "description": {
+        "plain": "Extracts production orders (AFKO/AFPO), goods movements (AUFM), quality inspection lots (QALS), and defect notifications (QMEL) from S/4HANA via clean core CDS views into SAP Datasphere, delivering governed data products to SAC.",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Extracts production orders (AFKO/AFPO), goods movements (AUFM), quality inspection lots (QALS), and defect notifications (QMEL) from S/4HANA via clean core CDS views into SAP Datasphere, delivering governed data products to SAC."
+          }
+        ],
+        "source": "content/curated/manufacturing-yield-scrap.json",
+        "words": 31
+      },
+      "bullets": [
+        "Direct extraction from SAP S/4HANA Production Orders (AFKO/AFPO) and Goods Movements (AUFM).",
+        "Unifies Quality Inspection Lots (QALS) and Defect Notifications (QMEL) via CDS views.",
+        "SAP Datasphere medallion architecture harmonizes production and inspection records with zero ERP drift.",
+        "Replaces weekly batch extracts with continuous analytical data products for SAP Analytics Cloud."
+      ],
+      "botDialogue": "Datasphere models S/4HANA PP work orders and QM quality lots into governed data products.",
+      "botPose": "laptop",
+      "badge": "4 of 6",
+      "caption": "S/4HANA PP & QM Datasphere Medallion Lineage.",
+      "imageUrl": "/assets/apps/manufacturing-yield-scrap/c4_1.webp",
+      "screenshot": "/assets/apps/manufacturing-yield-scrap/c4_1.webp",
+      "hotspots": [
+        {
+          "x": 32,
+          "y": 36,
+          "label": "S/4HANA PP & QM Extraction",
+          "tooltip": "Extracts AFKO, AFPO, AUFM, and QALS data using verified CDS views."
+        },
+        {
+          "x": 68,
+          "y": 64,
+          "label": "Datasphere Semantic Model",
+          "tooltip": "Harmonizes shop floor execution and quality records into governed data products."
+        }
+      ]
+    },
+    {
+      "index": 4,
       "id": "card-5",
-      "type": "workflow",
-      "title": "Slide 5",
+      "type": "live-ui",
+      "title": "Story Page 3: Production Order Traceability & Action Triage",
       "subtitle": "Manufacturing Yield, Scrap & Quality Cockpit",
       "description": {
-        "plain": "Step \u2014 Dashboard page \u2014 User action / analysis \u2014 Expected outcome.\n\n\u2013 Detect \u2014 Executive Overview \u2014 Filter by time and plant; compare yield, scrap, rework and defect impact. \u2014 Identify where performance needs attention.",
+        "plain": "Drills down from plant-level availability to individual Production Orders, batch numbers, and operation routing steps. Automatically triggers maintenance work orders for deteriorating machine tools and initiates vendor quality claims for defective lots.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Step \u2014 Dashboard page \u2014 User action / analysis \u2014 Expected outcome.",
-              "\u2013 Detect \u2014 Executive Overview \u2014 Filter by time and plant; compare yield, scrap, rework and defect impact. \u2014 Identify where performance needs attention."
-            ]
+            "type": "p",
+            "text": "Drills down from plant-level availability to individual Production Orders, batch numbers, and operation routing steps. Automatically triggers maintenance work orders for deteriorating machine tools and initiates vendor quality claims for defective lots."
           }
         ],
-        "source": "reference_docs/Manufacturing_Yield_Scrap_Quality_Cockpit_Client_Documentation-10.docx",
-        "words": 36
+        "source": "content/curated/manufacturing-yield-scrap.json",
+        "words": 32
       },
-      "badge": "Slide 5 of 6",
-      "caption": "Enterprise production workflow stage 5 for Manufacturing Yield, Scrap & Quality Cockpit.",
-      "botDialogue": "Step: Dashboard page: User action / analysis: Expected outcome.",
-      "botPose": "explain",
-      "botChat": [
-        "Step: Dashboard page: User action / analysis: Expected outcome."
+      "bullets": [
+        "Drills down from executive metrics to individual Production Orders, batch numbers, and operations.",
+        "Identifies specific machine work centers contributing to out-of-specification component batches.",
+        "Triggers automated notifications to maintenance teams when tool wear causes recurring defects.",
+        "Generates supplier quality claim records directly from correlated vendor batch defect histories."
       ],
-      "botChatMode": "condensed"
+      "botDialogue": "Drill down to specific production orders and batches to trigger corrective action workflows.",
+      "botPose": "point",
+      "badge": "5 of 6",
+      "caption": "Story Page 3: Production Order Traceability & Action Triage.",
+      "imageUrl": "/assets/apps/manufacturing-yield-scrap/c1_1.webp",
+      "screenshot": "/assets/apps/manufacturing-yield-scrap/c1_1.webp",
+      "hotspots": [
+        {
+          "x": 28,
+          "y": 35,
+          "label": "Production Order Drill-Down",
+          "tooltip": "Navigates from plant-level KPIs directly to individual order batch records."
+        },
+        {
+          "x": 72,
+          "y": 62,
+          "label": "Corrective Action Triage",
+          "tooltip": "Triggers maintenance work orders or vendor quality claims from defect logs."
+        }
+      ]
     },
     {
+      "index": 5,
       "id": "card-6",
-      "type": "workflow",
-      "title": "ROI measurement framework",
+      "type": "impact",
+      "title": "Quantified Scrap Reduction & Plant Margin ROI",
       "subtitle": "Manufacturing Yield, Scrap & Quality Cockpit",
       "description": {
-        "plain": "Dashboard observations.\n\nArea \u2014 Value shown in dashboard \u2014 Interpretation.",
+        "plain": "Delivers an 18% scrap reduction, boosts First-Pass Yield by 4.5%, and recovers over ₹2.14 lakh in annual material spend, expanding operating gross margins while maintaining 100% clean core compliance.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Dashboard observations.",
-              "Area \u2014 Value shown in dashboard \u2014 Interpretation."
-            ]
+            "type": "p",
+            "text": "Delivers an 18% scrap reduction, boosts First-Pass Yield by 4.5%, and recovers over ₹2.14 lakh in annual material spend, expanding operating gross margins while maintaining 100% clean core compliance."
           }
         ],
-        "source": "reference_docs/Manufacturing_Yield_Scrap_Quality_Cockpit_Client_Documentation-10.docx",
-        "words": 10
+        "source": "content/curated/manufacturing-yield-scrap.json",
+        "words": 29
       },
-      "badge": "Slide 6 of 6",
-      "caption": "ROI measurement framework",
-      "botDialogue": "Dashboard observations.",
-      "botPose": "beckon",
-      "botChat": [
-        "Dashboard observations."
+      "bullets": [
+        "18% Scrap Reduction: Cuts material loss by identifying and resolving shop floor defect causes.",
+        "4.5% First-Pass Yield Boost: Improves production consistency, minimizing costly secondary rework.",
+        "₹2.14L+ Material Recovered: Directly expands manufacturing gross margins across plant lines.",
+        "100% Clean Core Architecture: Seamless Datasphere integration preserving zero ERP modification."
       ],
-      "botChatMode": "condensed"
+      "botDialogue": "Reduce manufacturing scrap by 18% and boost first-pass yield with real-time SAC steering.",
+      "botPose": "present",
+      "badge": "6 of 6",
+      "caption": "Quantified Scrap Reduction & Plant Margin ROI.",
+      "imageUrl": "/assets/apps/manufacturing-yield-scrap/c1_1.webp",
+      "screenshot": "/assets/apps/manufacturing-yield-scrap/c1_1.webp",
+      "hotspots": [],
+      "metrics": [
+        {
+          "value": "18%",
+          "label": "Scrap Reduction",
+          "delta": "+18%"
+        },
+        {
+          "value": "4.5%",
+          "label": "First-Pass Yield Boost",
+          "delta": "+4.5%"
+        },
+        {
+          "value": "₹2.14L+",
+          "label": "Material Recovered",
+          "delta": "Direct Margin"
+        },
+        {
+          "value": "93.2%",
+          "label": "Production Yield",
+          "delta": "Target 95%"
+        }
+      ]
     }
   ],
   "closing": {
@@ -195,14 +309,14 @@
     "feedbackUrl": "https://abhiyantaindia.com"
   },
   "contact": {
-    "name": "Manisha Sawarkar",
-    "role": "Sales Head, Abhiyanta India Solutions",
-    "email": "Manisha.s@abhiyantatech.com",
-    "teamsUrl": "https://teams.microsoft.com/l/chat/0/0?users=Manisha.s@abhiyantatech.com"
+    "name": "Abhiyanta Sales Team",
+    "role": "Sales Team, Abhiyanta India Solutions",
+    "email": "sales@abhiyantatech.com",
+    "teamsUrl": "https://teams.microsoft.com/l/chat/0/0?users=sales@abhiyantatech.com"
   },
   "architecture": {
     "badge": "SAP Business Data Cloud (BDC)",
-    "title": "End-to-End Analytics Solution \u2014 Enterprise Blueprint",
+    "title": "End-to-End Analytics Solution :  Enterprise Blueprint",
     "subtitle": "SAP BDC is the unified platform that brings together Datasphere, SAC, Databricks and more, through Data Products.",
     "tiers": [
       {
@@ -302,6 +416,36 @@
         ]
       }
     ],
+    "topology": {
+      "boundaryNote": "Clean Core Boundary: Unifies S/4HANA PP (AFKO/AUFM) and QM (QALS/QMEL) via Datasphere Medallion views into 3 SAC Story Pages.",
+      "nodes": [
+        { "id": "ui-exec", "tier": 1, "label": "Story 1: Plant Overview", "sublabel": "48.7L kg / 93.2% Yield", "detail": "Compares Plant 1000, 2000, and 3000 throughput, First-Pass Yield, scrap (4.59%), and rework (2.25%).", "sapArtifact": "SAC Story Page 1" },
+        { "id": "ui-root", "tier": 1, "label": "Story 2: Root Cause UI", "sublabel": "Work Center & Shifts", "detail": "Pinpoints scrap across Shifts A/B/C, tooling drift, and vendor raw material batch lots.", "sapArtifact": "SAC Story Page 2" },
+        { "id": "ui-order", "tier": 1, "label": "Story 3: Order Trace", "sublabel": "Batch & Vendor Claims", "detail": "Drills down to Production Order batches and triggers maintenance orders or supplier quality claims.", "sapArtifact": "SAC Story Page 3" },
+        { "id": "bdc-bronze", "tier": 2, "label": "Datasphere Bronze", "sublabel": "PP & QM CDS Feeds", "detail": "Ingests production confirmations, goods movements, and quality inspection lots from S/4HANA.", "sapArtifact": "Datasphere Ingestion" },
+        { "id": "bdc-silver", "tier": 2, "label": "Datasphere Silver", "sublabel": "Shift & Lot Harmonizer", "detail": "Correlates order batch consumption with vendor lot quality and operator shift calendars.", "sapArtifact": "Batch Traceability View" },
+        { "id": "bdc-gold", "tier": 2, "label": "Datasphere Gold", "sublabel": "Yield Data Products", "detail": "Exposes governed yield %, scrap cost (₹2.14L), and defect rate measures to SAC.", "sapArtifact": "Yield Analytic Model" },
+        { "id": "s4-pp", "tier": 3, "label": "Production Orders", "sublabel": "AFKO / AFPO", "detail": "Planned vs actual order quantities, plant assignments, and shop-floor routing confirmations.", "sapArtifact": "PP Order CDS Views" },
+        { "id": "s4-aufm", "tier": 3, "label": "Goods Movements", "sublabel": "AUFM Scrap & Rework", "detail": "Material movement postings recording scrap quantities, rework, and usable yield output.", "sapArtifact": "AUFM Movement CDS" },
+        { "id": "s4-qm", "tier": 3, "label": "Quality Inspection Lots", "sublabel": "QALS / QMEL", "detail": "Incoming raw material batch inspections and in-process defect notifications.", "sapArtifact": "QM Inspection CDS" }
+      ],
+      "edges": [
+        { "from": "s4-pp", "to": "bdc-bronze", "protocol": "CDS Extraction" },
+        { "from": "s4-aufm", "to": "bdc-bronze", "protocol": "Movement Delta" },
+        { "from": "s4-qm", "to": "bdc-bronze", "protocol": "QM Lot Sync" },
+        { "from": "bdc-bronze", "to": "bdc-silver", "protocol": "Batch-Vendor Join" },
+        { "from": "bdc-silver", "to": "bdc-gold", "protocol": "Yield KPI Calc" },
+        { "from": "bdc-gold", "to": "ui-exec", "protocol": "SAC Live Query" },
+        { "from": "bdc-gold", "to": "ui-root", "protocol": "Shift & Lot Slice" },
+        { "from": "bdc-gold", "to": "ui-order", "protocol": "Order Traceability" }
+      ],
+      "flowSteps": [
+        { "step": 1, "title": "S/4HANA PP & QM Extraction", "summary": "CDS Views stream AFKO/AFPO orders, AUFM scrap postings, and QALS inspection lots into Datasphere Bronze.", "activeNodes": ["s4-pp", "s4-aufm", "s4-qm", "bdc-bronze"], "protocol": "CDS Views" },
+        { "step": 2, "title": "Shift & Vendor-Lot Correlation", "summary": "Silver and Gold layers harmonize finished batch scrap with shift timings and raw material vendor lots.", "activeNodes": ["bdc-bronze", "bdc-silver", "bdc-gold"], "protocol": "Datasphere Medallion" },
+        { "step": 3, "title": "Multi-Plant Executive Steering", "summary": "Story Pages 1 & 2 expose 4.59% scrap hotspots across Plants 1000-3000 and operating shifts.", "activeNodes": ["bdc-gold", "ui-exec", "ui-root"], "protocol": "SAC Live Model" },
+        { "step": 4, "title": "Production Order Action Triage", "summary": "Story Page 3 isolates defective batches to initiate tooling maintenance or supplier quality claims.", "activeNodes": ["ui-order", "bdc-gold"], "protocol": "Batch Drill-Down" }
+      ]
+    },
     "chipsTitle": "SAP BUSINESS DATA CLOUD SERVICES:",
     "chips": [
       "SAP Datasphere",

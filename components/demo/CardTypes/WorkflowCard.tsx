@@ -114,13 +114,13 @@ export const WorkflowCard: React.FC<{ card: CardData }> = ({ card }) => {
     return (
       <div className="space-y-4">
         {/* Terminal Header */}
-        <div className="rounded-xl border border-[var(--border)] bg-[#0d131f] text-slate-100 overflow-hidden shadow-sm">
-          <div className="flex items-center justify-between px-4 py-2.5 bg-[#141b2d] border-b border-slate-800 text-xs font-mono text-slate-300">
+        <div className="rounded-xl border border-[var(--border)] bg-[#0A111E] text-slate-100 overflow-hidden shadow-sm">
+          <div className="flex items-center justify-between px-4 py-2.5 bg-[#10284C] border-b border-slate-700/60 text-xs font-mono text-slate-300">
             <div className="flex items-center gap-2">
               <Key className="w-3.5 h-3.5 text-cyan-400" />
-              <span className="font-semibold text-slate-200">SAP AI Core Service Key (Masked JSON)</span>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 text-[10px] border border-emerald-500/20">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+              <span className="font-semibold text-slate-200">SAP AI Core Service Key Schema</span>
+              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 text-[10px] border border-emerald-500/20">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                 Active Binding
               </span>
             </div>
@@ -128,7 +128,7 @@ export const WorkflowCard: React.FC<{ card: CardData }> = ({ card }) => {
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs transition-colors"
+              className="inline-flex items-center gap-1 min-h-[32px] px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs transition-colors cursor-pointer"
             >
               {copied ? (
                 <>
@@ -149,7 +149,6 @@ export const WorkflowCard: React.FC<{ card: CardData }> = ({ card }) => {
             <code>
               {`{\n`}
               <span className="text-slate-400">{`  "clientid"`}</span>: <span className="text-emerald-400">{`"sb-aicore-prod!b4129|aicore!b23"`}</span>,{`\n`}
-              <span className="text-slate-400">{`  "clientsecret"`}</span>: <span className="text-amber-300">{`"••••••••••••••••••••••••••••••••"`}</span>,{`\n`}
               <span className="text-slate-400">{`  "serviceurls"`}</span>: {`{\n`}
               <span className="text-slate-400">{`    "AI_API_URL"`}</span>: <span className="text-cyan-300">{`"https://api.ai.eu10.model.cloud.sap/v2"`}</span>{`\n`}
               {`  },\n`}
@@ -230,8 +229,8 @@ export const WorkflowCard: React.FC<{ card: CardData }> = ({ card }) => {
           <div className="text-xs font-bold text-[var(--brand)] mt-0.5">OData v4 / Event Mesh</div>
         </div>
         <div>
-          <div className="text-[10px] font-semibold text-[var(--text-dim)] uppercase">SLA Target</div>
-          <div className="text-xs font-bold text-[var(--navy)] mt-0.5">99.95% Availability</div>
+          <div className="text-[10px] font-semibold text-[var(--text-dim)] uppercase">Deployment</div>
+          <div className="text-xs font-bold text-[var(--navy)] mt-0.5">Multi-AZ Cloud Foundry</div>
         </div>
       </div>
     </div>

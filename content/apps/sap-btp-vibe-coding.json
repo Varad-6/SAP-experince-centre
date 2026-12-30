@@ -1,10 +1,10 @@
 {
   "slug": "sap-btp-vibe-coding",
-  "title": "SAP BTP Vibe Coding Workshop Prerequisites",
   "pillarId": "p1",
-  "heroHeadline": "SAP BTP Vibe Coding Workshop Prerequisites \u2014 Enterprise Architecture",
-  "intro": "Enterprise solution overview for SAP BTP Vibe Coding Workshop Prerequisites.",
+  "title": "SAP BTP Vibe Coding Workshop Prerequisites",
+  "heroHeadline": "Enterprise BTP Onboarding, Global Account Entitlements & AI Setup",
   "basicIntro": "I am Aayam! I will guide you through SAP BTP Vibe Coding Workshop Prerequisites, demonstrating live production cockpits, Clean Core architecture, and verified business ROI.",
+  "intro": "Enterprise solution overview for SAP BTP Vibe Coding Workshop Prerequisites.",
   "sapComponents": [
     "SAP BTP Cloud Foundry",
     "SAP S/4HANA Cloud",
@@ -12,337 +12,311 @@
     "SAP HANA Cloud"
   ],
   "hasContent": true,
+  "briefing": {
+    "problemHeadline": "Slow Enterprise Extension Delivery & ERP Core Modification Risk",
+    "problemSummary": "Building side-by-side SAP BTP applications manually requires extensive boilerplate across CAP models, OData bindings, Fiori UIs, and Cloud Foundry entitlements, tempting teams into risky custom modifications inside the ERP core.",
+    "problemPoints": [
+      "High setup friction across VS Code tooling, model keys, and SAP metadata context slows prototyping.",
+      "Unconstrained code generation hallucinates invalid CAP schemas and OData service paths.",
+      "Manual boilerplate coding stretches Clean Core side-by-side BTP delivery timelines."
+    ],
+    "solutionHeadline": "Governed BTP Extension Workbench with SAP MCP Grounding",
+    "solutionSummary": "Abhiyanta establishes a repeatable SAP BTP development workflow combining VS Code, verified Cline setup, Model Context Protocol (MCP) servers for real SAP metadata, CAP full-stack scaffolding, Fiori Horizon UI generation, and Cloud Foundry deployment.",
+    "solutionPoints": [
+      "Grounds code generation in real SAP CAP schemas, OData v2/v4 metadata, and Fiori guidelines via MCP.",
+      "Scaffolds full-stack Node.js CAP services with SQLite/HANA persistence and responsive Fiori UIs.",
+      "Deploys Clean Core extensions directly to SAP BTP Cloud Foundry with zero core ERP drift."
+    ],
+    "botDialogue": "Welcome! Review how Abhiyanta accelerates Clean Core SAP BTP application delivery using MCP-grounded engineering."
+  },
   "cards": [
     {
+      "index": 0,
       "id": "card-1",
       "type": "live-ui",
-      "title": "Slide 1",
+      "title": "Enterprise AI Vibe Coding & Clean Core Mandate",
       "subtitle": "SAP BTP Vibe Coding Workshop Prerequisites",
       "description": {
-        "plain": "Single-command verification confirming Node.js v24, CDS-DK 9.9.6, GNU Make 4.4.1, MBT 1.2.47, and Cloud Foundry CLI v8 active on Windows 11.\n\nToolchain Parity \u2014 All 6 core developer binaries verified in one PowerShell line: node -v; cds -v; make -v; mbt -v; cf -v; cf plugins.\n\nZero Drift \u2014 Pinned extension versions (Cline 4.1.17) prevent runtime breakage during enterprise workshops.",
+        "plain": "Enables rapid side-by-side application development on SAP BTP using natural language AI prompts. Maintains strict Clean Core compliance by avoiding custom modifications inside the ERP core, establishing a fast, governed extension workbench.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Single-command verification confirming Node.js v24, CDS-DK 9.9.6, GNU Make 4.4.1, MBT 1.2.47, and Cloud Foundry CLI v8 active on Windows 11.",
-              "Toolchain Parity \u2014 All 6 core developer binaries verified in one PowerShell line: node -v; cds -v; make -v; mbt -v; cf -v; cf plugins.",
-              "Zero Drift \u2014 Pinned extension versions (Cline 4.1.17) prevent runtime breakage during enterprise workshops."
-            ]
+            "type": "p",
+            "text": "Enables rapid side-by-side application development on SAP BTP using natural language AI prompts. Maintains strict Clean Core compliance by avoiding custom modifications inside the ERP core, establishing a fast, governed extension workbench."
           }
         ],
-        "source": "reference_docs/AIS Experience Centre \u2014 SAP BTP Vibe Coding Demo Content.docx",
-        "words": 60
-      },
-      "badge": "Slide 1 of 10",
-      "caption": "Enterprise production workflow stage 1 for SAP BTP Vibe Coding Workshop Prerequisites.",
-      "botDialogue": "Single-command verification confirming Node.js v24, CDS-DK 9.9.6, GNU Make 4.4.1, MBT 1.2.47, and Cloud Foundry CLI v8 active on Windows 11.",
-      "botPose": "present",
-      "imageUrl": "/assets/apps/sap-btp-vibe-coding/c1_1.webp",
-      "screenshot": "/assets/apps/sap-btp-vibe-coding/c1_1.webp",
-      "imageWidth": 1600,
-      "imageHeight": 900,
-      "botChat": [
-        "Single-command verification confirming Node.js v24, CDS-DK 9.9.6, GNU Make 4.4.1, MBT 1.2.47, and Cloud Foundry CLI v8 active on Windows 11."
-      ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-2",
-      "type": "challenge",
-      "title": "Account, Subaccount and Region",
-      "subtitle": "SAP BTP Vibe Coding Workshop Prerequisites",
-      "description": {
-        "plain": "Enterprise or Pay-As-You-Go global account. The SAP AI Core extended plan is paid; the free plan does not include the Generative AI Hub and cannot be used for this workshop.\n\nA subaccount for the workshop (an existing one is fine).",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "Enterprise or Pay-As-You-Go global account. The SAP AI Core extended plan is paid; the free plan does not include the Generative AI Hub and cannot be used for this workshop.",
-              "A subaccount for the workshop (an existing one is fine)."
-            ]
-          }
-        ],
-        "source": "SAP BTP PREREQUISTE\\SAP_BTP_Vibe_Coding_Workshop_Prerequisites_2.docx",
-        "words": 40
-      },
-      "badge": "Slide 2 of 10",
-      "caption": "\u2022 Enterprise or Pay-As-You-Go global account. The SAP AI Core extended plan is paid; the free plan does not include the Generative AI Hub and cannot be used for this workshop. \u2022 A ...",
-      "botDialogue": "Enterprise or Pay-As-You-Go global account.",
-      "botPose": "point",
-      "botChat": [
-        "Enterprise or Pay-As-You-Go global account."
-      ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-3",
-      "type": "live-ui",
-      "title": "Entitlements to Assign",
-      "subtitle": "SAP BTP Vibe Coding Workshop Prerequisites",
-      "description": {
-        "plain": "SAP AI Core \u2014 extended \u2014 Claude models through the Generative AI Hub.\n\nStandard Clean Core compliant interface ensuring zero ERP ledger drift.",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "SAP AI Core \u2014 extended \u2014 Claude models through the Generative AI Hub.",
-              "Standard Clean Core compliant interface ensuring zero ERP ledger drift."
-            ]
-          }
-        ],
-        "source": "SAP BTP PREREQUISTE\\SAP_BTP_Vibe_Coding_Workshop_Prerequisites_2.docx",
-        "words": 23
-      },
-      "badge": "Slide 3 of 10",
-      "caption": "Slidde 4: Install Cline Extension & Disable Auto-Update in VS Code",
-      "botDialogue": "SAP AI Core: extended: Claude models through the Generative AI Hub.",
-      "botPose": "tablet",
-      "imageUrl": "/assets/apps/sap-btp-vibe-coding/c3_1.webp",
-      "screenshot": "/assets/apps/sap-btp-vibe-coding/c3_1.webp",
-      "imageWidth": 557,
-      "imageHeight": 313,
-      "botChat": [
-        "SAP AI Core: extended: Claude models through the Generative AI Hub."
-      ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-4",
-      "type": "live-ui",
-      "title": "Download & Install Node.js (v24 LTS)",
-      "subtitle": "SAP BTP Vibe Coding Workshop Prerequisites",
-      "description": {
-        "plain": "Install Cline Extension & Disable Auto-Update in VS Code.\n\nStandard Clean Core compliant interface ensuring zero ERP ledger drift.",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "Install Cline Extension & Disable Auto-Update in VS Code.",
-              "Standard Clean Core compliant interface ensuring zero ERP ledger drift."
-            ]
-          }
-        ],
-        "source": "SAP BTP PREREQUISTE\\SAP_BTP_Vibe_Coding_Workshop_Prerequisites_2.docx",
-        "words": 19
-      },
-      "badge": "Slide 4 of 10",
-      "caption": "Download & Install Node.js (v24 LTS)",
-      "botDialogue": "Install Cline Extension & Disable Auto-Update in VS Code.",
-      "botPose": "laptop",
-      "imageUrl": "/assets/apps/sap-btp-vibe-coding/c4_1.webp",
-      "screenshot": "/assets/apps/sap-btp-vibe-coding/c4_1.webp",
-      "imageWidth": 557,
-      "imageHeight": 302,
-      "botChat": [
-        "Install Cline Extension & Disable Auto-Update in VS Code."
-      ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-5",
-      "type": "live-ui",
-      "title": "Install SAP CAP Development Kit (@sap/cds-dk)",
-      "subtitle": "SAP BTP Vibe Coding Workshop Prerequisites",
-      "description": {
-        "plain": "Download & Install Node.js (v24 LTS).\n\nStandard Clean Core compliant interface ensuring zero ERP ledger drift.",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "Download & Install Node.js (v24 LTS).",
-              "Standard Clean Core compliant interface ensuring zero ERP ledger drift."
-            ]
-          }
-        ],
-        "source": "SAP BTP PREREQUISTE\\SAP_BTP_Vibe_Coding_Workshop_Prerequisites_2.docx",
-        "words": 16
-      },
-      "badge": "Slide 5 of 10",
-      "caption": "\u2022 Run the global NPM command in PowerShell: Figure 4.1: Global Installation of @sap/cds-dk via NPM \u2022 Verify installation and bindings: cds -v",
-      "botDialogue": "Download & Install Node.js (v24 LTS).",
-      "botPose": "explain",
-      "imageUrl": "/assets/apps/sap-btp-vibe-coding/c5_1.webp",
-      "screenshot": "/assets/apps/sap-btp-vibe-coding/c5_1.webp",
-      "imageWidth": 1919,
-      "imageHeight": 291,
-      "botChat": [
-        "Download & Install Node.js (v24 LTS)."
-      ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-6",
-      "type": "live-ui",
-      "title": "Install Cloud Foundry CLI (v8) & MultiApps Plugin",
-      "subtitle": "SAP BTP Vibe Coding Workshop Prerequisites",
-      "description": {
-        "plain": "Install SAP CAP Development Kit (@sap/cds-dk).\n\nRun the global NPM command in PowerShell:.\n\nnpm install -g @sap/cds-dk.",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "Install SAP CAP Development Kit (@sap/cds-dk).",
-              "Run the global NPM command in PowerShell:.",
-              "npm install -g @sap/cds-dk."
-            ]
-          }
-        ],
-        "source": "SAP BTP PREREQUISTE\\SAP_BTP_Vibe_Coding_Workshop_Prerequisites_2.docx",
-        "words": 17
-      },
-      "badge": "Slide 6 of 10",
-      "caption": "\u2022 Install Cloud Foundry CLI v8 using winget: winget install CloudFoundry.cli.v8 Figure 6.1: Installing Cloud Foundry CLI v8 (8.7.11) via Winget \u2022 Install MultiApps plugin for 'cf d...",
-      "botDialogue": "Install SAP CAP Development Kit (@sap/cds-dk).",
-      "botPose": "beckon",
-      "imageUrl": "/assets/apps/sap-btp-vibe-coding/c6_1.webp",
-      "screenshot": "/assets/apps/sap-btp-vibe-coding/c6_1.webp",
-      "imageWidth": 1919,
-      "imageHeight": 291,
-      "botChat": [
-        "Install SAP CAP Development Kit (@sap/cds-dk)."
-      ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-7",
-      "type": "live-ui",
-      "title": "Create SAP AI Core Instance with Plan 'extended'",
-      "subtitle": "SAP BTP Vibe Coding Workshop Prerequisites",
-      "description": {
-        "plain": "Install Cloud Foundry CLI (v8) & MultiApps Plugin.\n\nInstall Cloud Foundry CLI v8 using winget: winget install CloudFoundry.cli.v8.\n\nInstall MultiApps plugin for 'cf deploy': cf install-plugin multiapps -f.",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "Install Cloud Foundry CLI (v8) & MultiApps Plugin.",
-              "Install Cloud Foundry CLI v8 using winget: winget install CloudFoundry.cli.v8.",
-              "Install MultiApps plugin for 'cf deploy': cf install-plugin multiapps -f."
-            ]
-          }
-        ],
-        "source": "SAP BTP PREREQUISTE\\SAP_BTP_Vibe_Coding_Workshop_Prerequisites_2.docx",
-        "words": 28
-      },
-      "badge": "Slide 7 of 10",
-      "caption": "\u2022 In left navigation, go to Services \u2192 Service Marketplace. Search for: SAP AI Core Figure 12.1: Service Marketplace Showing SAP AI Core Tile",
-      "botDialogue": "Install Cloud Foundry CLI (v8) & MultiApps Plugin.",
-      "botPose": "present",
-      "imageUrl": "/assets/apps/sap-btp-vibe-coding/c7_1.webp",
-      "screenshot": "/assets/apps/sap-btp-vibe-coding/c7_1.webp",
-      "imageWidth": 1919,
-      "imageHeight": 1079,
-      "botChat": [
-        "Install Cloud Foundry CLI (v8) & MultiApps Plugin."
-      ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-8",
-      "type": "live-ui",
-      "title": "Click 'View Credentials' on the generated key to view the credentials JSON (used in Steps 14 to 16).",
-      "subtitle": "SAP BTP Vibe Coding Workshop Prerequisites",
-      "description": {
-        "plain": "Create SAP AI Core Instance with Plan 'extended'.\n\nIn left navigation, go to Services \u2192 Service Marketplace. Search for: SAP AI Core.",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "Create SAP AI Core Instance with Plan 'extended'.",
-              "In left navigation, go to Services \u2192 Service Marketplace. Search for: SAP AI Core."
-            ]
-          }
-        ],
-        "source": "SAP BTP PREREQUISTE\\SAP_BTP_Vibe_Coding_Workshop_Prerequisites_2.docx",
-        "words": 22
-      },
-      "badge": "Slide 8 of 10",
-      "caption": "Figure 13.3: SAP AI Core Service Key JSON (Sensitive Values Masked)",
-      "botDialogue": "Create SAP AI Core Instance with Plan 'extended'.",
-      "botPose": "point",
-      "imageUrl": "/assets/apps/sap-btp-vibe-coding/c8_1.webp",
-      "screenshot": "/assets/apps/sap-btp-vibe-coding/c8_1.webp",
-      "imageWidth": 888,
-      "imageHeight": 573,
-      "botChat": [
-        "Create SAP AI Core Instance with Plan 'extended'."
-      ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-9",
-      "type": "workflow",
-      "title": "Slide 9",
-      "subtitle": "SAP BTP Vibe Coding Workshop Prerequisites",
-      "description": {
-        "plain": "Click 'View Credentials' on the generated key to view the credentials JSON (used in Steps 14 to 16).\n\nSAP AI Core Service Key JSON (Sensitive Values Masked).",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "Click 'View Credentials' on the generated key to view the credentials JSON (used in Steps 14 to 16).",
-              "SAP AI Core Service Key JSON (Sensitive Values Masked)."
-            ]
-          }
-        ],
-        "source": "SAP BTP PREREQUISTE\\SAP_BTP_Vibe_Coding_Workshop_Prerequisites_2.docx",
-        "words": 27
-      },
-      "badge": "Slide 9 of 10",
-      "caption": "Enterprise production workflow stage 9 for SAP BTP Vibe Coding Workshop Prerequisites.",
-      "botDialogue": "Click 'View Credentials' on the generated key to view the credentials JSON (used in Steps 14 to 16).",
-      "botPose": "tablet",
-      "botChat": [
-        "Click 'View Credentials' on the generated key to view the credentials JSON (used in Steps 14 to 16)."
-      ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-10",
-      "type": "live-ui",
-      "title": "Slide 10",
-      "subtitle": "SAP BTP Vibe Coding Workshop Prerequisites",
-      "description": {
-        "plain": "Setting Field Name in Cline \u2014 What Value to Paste / Select.\n\nAPI Provider \u2014 Select 'SAP AI Core' from dropdown.\n\nAI Core Base URL \u2014 Paste the 'serviceurls.AI_API_URL' from your key.json.",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "Setting Field Name in Cline \u2014 What Value to Paste / Select.",
-              "API Provider \u2014 Select 'SAP AI Core' from dropdown.",
-              "AI Core Base URL \u2014 Paste the 'serviceurls.AI_API_URL' from your key.json."
-            ]
-          }
-        ],
-        "source": "SAP BTP PREREQUISTE\\SAP_BTP_Vibe_Coding_Workshop_Prerequisites_2.docx",
+        "source": "content/curated/sap-btp-vibe-coding.json",
         "words": 32
       },
-      "badge": "Slide 10 of 10",
-      "caption": "Enterprise production workflow stage 10 for SAP BTP Vibe Coding Workshop Prerequisites.",
-      "botDialogue": "Setting Field Name in Cline: What Value to Paste / Select.",
+      "bullets": [
+        "Modernizes SAP development through natural language AI guidance and autonomous agentic coding.",
+        "Enforces SAP Clean Core extensibility: builds side-by-side applications on SAP BTP without core ERP modifications.",
+        "Accelerates full-stack business application delivery while maintaining strict enterprise governance.",
+        "Bridges business requirements and production deployment through iterative, prompt-driven engineering."
+      ],
+      "botDialogue": "Experience rapid, clean-core application development on SAP BTP through natural language AI prompts.",
+      "botPose": "present",
+      "badge": "1 of 6",
+      "caption": "Enterprise AI Vibe Coding & Clean Core Mandate.",
+      "imageUrl": "/assets/apps/sap-btp-vibe-coding/c1_1.webp",
+      "screenshot": "/assets/apps/sap-btp-vibe-coding/c1_1.webp",
+      "hotspots": [
+        {
+          "x": 26,
+          "y": 32,
+          "label": "Clean Core Mandate",
+          "tooltip": "Side-by-side development on BTP preserving zero ERP core modification."
+        },
+        {
+          "x": 74,
+          "y": 58,
+          "label": "AI Vibe Coding",
+          "tooltip": "Natural language prompts driving full-stack application development."
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "id": "card-2",
+      "type": "live-ui",
+      "title": "Development Environment & Cline Extension Setup",
+      "subtitle": "SAP BTP Vibe Coding Workshop Prerequisites",
+      "description": {
+        "plain": "Prepares the developer workspace within Visual Studio Code. Guides developers through locating and installing the official Cline extension from the marketplace, verifying publisher authenticity, and validating local workspace permissions.",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Prepares the developer workspace within Visual Studio Code. Guides developers through locating and installing the official Cline extension from the marketplace, verifying publisher authenticity, and validating local workspace permissions."
+          }
+        ],
+        "source": "content/curated/sap-btp-vibe-coding.json",
+        "words": 29
+      },
+      "bullets": [
+        "Sets up the Visual Studio Code development environment with required SAP development toolkits.",
+        "Locates and installs the official Cline extension from the Extensions Marketplace.",
+        "Verifies publisher authenticity, security permissions, and workspace access rights.",
+        "Prepares the local development editor for seamless integration with enterprise AI model providers."
+      ],
+      "botDialogue": "Configure VS Code and install the verified Cline extension to establish the agent workbench.",
+      "botPose": "tablet",
+      "badge": "2 of 6",
+      "caption": "Development Environment & Cline Extension Setup.",
+      "imageUrl": "/assets/apps/sap-btp-vibe-coding/c2_1.webp",
+      "screenshot": "/assets/apps/sap-btp-vibe-coding/c2_1.webp",
+      "hotspots": [
+        {
+          "x": 28,
+          "y": 30,
+          "label": "VS Code Setup",
+          "tooltip": "Configuring the developer workspace for AI-assisted programming."
+        },
+        {
+          "x": 72,
+          "y": 56,
+          "label": "Cline Extension Marketplace",
+          "tooltip": "Verifying official publisher and security permissions for Cline."
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "id": "card-3",
+      "type": "live-ui",
+      "title": "AI Model Configuration & Secure Provider Integration",
+      "subtitle": "SAP BTP Vibe Coding Workshop Prerequisites",
+      "description": {
+        "plain": "Configures enterprise generative AI models including Google Gemini, Anthropic Claude, and OpenAI. Manages secure API key provisioning, context window token budgets, and specialized system prompts within strict enterprise data privacy boundaries.",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Configures enterprise generative AI models including Google Gemini, Anthropic Claude, and OpenAI. Manages secure API key provisioning, context window token budgets, and specialized system prompts within strict enterprise data privacy boundaries."
+          }
+        ],
+        "source": "content/curated/sap-btp-vibe-coding.json",
+        "words": 31
+      },
+      "bullets": [
+        "Configures enterprise generative AI models including Google Gemini, Anthropic Claude, and OpenAI.",
+        "Securely provisions API keys and environment credentials within local developer settings.",
+        "Tunes agent temperature, context window token budgets, and specialized system prompts.",
+        "Establishes enterprise security boundaries to prevent sensitive source code leakage."
+      ],
+      "botDialogue": "Configure enterprise AI models and tune system prompts with secure API key management.",
+      "botPose": "point",
+      "badge": "3 of 6",
+      "caption": "AI Model Configuration & Secure Provider Integration.",
+      "imageUrl": "/assets/apps/sap-btp-vibe-coding/c4_1.webp",
+      "screenshot": "/assets/apps/sap-btp-vibe-coding/c4_1.webp",
+      "hotspots": [
+        {
+          "x": 30,
+          "y": 34,
+          "label": "AI Model Configuration",
+          "tooltip": "Selecting and tuning Gemini, Claude, or GPT models for code generation."
+        },
+        {
+          "x": 70,
+          "y": 60,
+          "label": "Secure Credential Store",
+          "tooltip": "Managing enterprise API keys with zero hardcoded code leakage."
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "id": "card-4",
+      "type": "live-ui",
+      "title": "SAP MCP Server & Clean Core Context Grounding",
+      "subtitle": "SAP BTP Vibe Coding Workshop Prerequisites",
+      "description": {
+        "plain": "Connects Model Context Protocol (MCP) servers to supply real-time SAP metadata to autonomous agents. Grounds AI prompts in official SAP CAP schemas, OData v2/v4 definitions, and Fiori Horizon design standards to prevent syntax hallucinations.",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Connects Model Context Protocol (MCP) servers to supply real-time SAP metadata to autonomous agents. Grounds AI prompts in official SAP CAP schemas, OData v2/v4 definitions, and Fiori Horizon design standards to prevent syntax hallucinations."
+          }
+        ],
+        "source": "content/curated/sap-btp-vibe-coding.json",
+        "words": 34
+      },
+      "bullets": [
+        "Registers Model Context Protocol (MCP) servers to feed real-time SAP metadata to autonomous agents.",
+        "Grounds AI prompts in official SAP Cloud Application Programming (CAP) model definitions and CDS schemas.",
+        "Ingests S/4HANA OData service definitions (v2 and v4) for validated schema generation.",
+        "Enforces Fiori design guidelines and SAP enterprise architectural standards automatically."
+      ],
+      "botDialogue": "Ground AI agents with SAP MCP servers, CAP schemas, and validated OData service metadata.",
       "botPose": "laptop",
+      "badge": "4 of 6",
+      "caption": "SAP MCP Server & Clean Core Context Grounding.",
+      "imageUrl": "/assets/apps/sap-btp-vibe-coding/c6_1.webp",
+      "screenshot": "/assets/apps/sap-btp-vibe-coding/c6_1.webp",
+      "hotspots": [
+        {
+          "x": 32,
+          "y": 36,
+          "label": "SAP MCP Server Gate",
+          "tooltip": "Streams CAP schemas and SAP metadata directly into the AI context window."
+        },
+        {
+          "x": 68,
+          "y": 64,
+          "label": "Clean Core Conventions",
+          "tooltip": "Enforces SAP design guidelines and OData standards during code generation."
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "id": "card-5",
+      "type": "live-ui",
+      "title": "Full-Stack CAP Scaffolding & SAP Fiori UI Generation",
+      "subtitle": "SAP BTP Vibe Coding Workshop Prerequisites",
+      "description": {
+        "plain": "Autonomous agents scaffold full-stack CAP services, generating CDS entities, custom handlers, and mock datasets. Constructs responsive SAP Fiori Morning Horizon UI components with embedded SQLite persistence for prototyping and automated unit tests.",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Autonomous agents scaffold full-stack CAP services, generating CDS entities, custom handlers, and mock datasets. Constructs responsive SAP Fiori Morning Horizon UI components with embedded SQLite persistence for prototyping and automated unit tests."
+          }
+        ],
+        "source": "content/curated/sap-btp-vibe-coding.json",
+        "words": 32
+      },
+      "bullets": [
+        "Autonomous agents scaffold full-stack CAP applications: data models, service handlers, and API endpoints.",
+        "Generates responsive SAP Fiori Morning Horizon UI components with role-based navigation.",
+        "Configures embedded SQLite persistence for rapid local prototyping and HANA Cloud binding for production.",
+        "Runs automated test suites and linters to verify code quality before cloud deployment."
+      ],
+      "botDialogue": "Scaffold full-stack CAP services and generate Fiori Horizon user interfaces in minutes.",
+      "botPose": "point",
+      "badge": "5 of 6",
+      "caption": "Full-Stack CAP Scaffolding & SAP Fiori UI Generation.",
+      "imageUrl": "/assets/apps/sap-btp-vibe-coding/c8_1.webp",
+      "screenshot": "/assets/apps/sap-btp-vibe-coding/c8_1.webp",
+      "hotspots": [
+        {
+          "x": 28,
+          "y": 35,
+          "label": "CAP Scaffolding Engine",
+          "tooltip": "Generates CDS entity definitions, service handlers, and mock datasets."
+        },
+        {
+          "x": 72,
+          "y": 62,
+          "label": "Fiori UI Generation",
+          "tooltip": "Constructs responsive UI components adhering to Fiori Horizon guidelines."
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "id": "card-6",
+      "type": "impact",
+      "title": "BTP Cloud Foundry Deployment & 10x Developer ROI",
+      "subtitle": "SAP BTP Vibe Coding Workshop Prerequisites",
+      "description": {
+        "plain": "Deploys containerized Node.js and CAP services directly to SAP BTP Cloud Foundry runtime. Accelerates developer velocity by 10x, reduces boilerplate code by 85%, and delivers production-grade enterprise extensions with zero ERP core drift.",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Deploys containerized Node.js and CAP services directly to SAP BTP Cloud Foundry runtime. Accelerates developer velocity by 10x, reduces boilerplate code by 85%, and delivers production-grade enterprise extensions with zero ERP core drift."
+          }
+        ],
+        "source": "content/curated/sap-btp-vibe-coding.json",
+        "words": 33
+      },
+      "bullets": [
+        "Cloud Foundry Deployment: Deploys containerized Node.js and CAP services to SAP BTP Cloud Foundry.",
+        "10x Development Velocity: Reduces proof-of-concept and extension delivery timelines from months to days.",
+        "85% Boilerplate Reduction: Automates repetitive CDS definitions, REST endpoints, and UI configurations.",
+        "Zero ERP Core Drift: Delivers production-ready enterprise extensions with strict Clean Core compliance."
+      ],
+      "botDialogue": "Deploy to SAP BTP Cloud Foundry and achieve 10x developer velocity with zero core ERP drift.",
+      "botPose": "present",
+      "badge": "6 of 6",
+      "caption": "BTP Cloud Foundry Deployment & 10x Developer ROI.",
       "imageUrl": "/assets/apps/sap-btp-vibe-coding/c10_1.webp",
       "screenshot": "/assets/apps/sap-btp-vibe-coding/c10_1.webp",
-      "imageWidth": 1410,
-      "imageHeight": 951,
-      "botChat": [
-        "Setting Field Name in Cline: What Value to Paste / Select."
-      ],
-      "botChatMode": "condensed"
+      "hotspots": [],
+      "metrics": [
+        {
+          "value": "10x",
+          "label": "Development Velocity",
+          "delta": "+10x"
+        },
+        {
+          "value": "85%",
+          "label": "Boilerplate Cut",
+          "delta": "+85%"
+        },
+        {
+          "value": "Zero",
+          "label": "ERP Core Drift",
+          "delta": "Clean Core"
+        },
+        {
+          "value": "100%",
+          "label": "BTP Compliant",
+          "delta": "Cloud Foundry"
+        }
+      ]
     }
   ],
+  "contact": {
+    "name": "Abhiyanta Sales Team",
+    "role": "Sales Team, Abhiyanta India Solutions",
+    "email": "sales@abhiyantatech.com",
+    "teamsUrl": "https://teams.microsoft.com/l/chat/0/0?users=sales@abhiyantatech.com"
+  },
   "closing": {
     "liveDemoInfo": "Live SAP BTP Cloud Foundry tenant accessible for authenticated enterprise reviewers. Single Sign-On enabled with automated role segregation.",
     "feedbackUrl": "https://abhiyantaindia.com"
   },
-  "contact": {
-    "name": "Manisha Sawarkar",
-    "role": "Sales Head, Abhiyanta India Solutions",
-    "email": "Manisha.s@abhiyantatech.com",
-    "teamsUrl": "https://teams.microsoft.com/l/chat/0/0?users=Manisha.s@abhiyantatech.com"
-  },
   "architecture": {
     "badge": "Clean Core Architecture Certified",
-    "title": "SAP BTP Vibe Coding Workshop Prerequisites \u2014 Enterprise Blueprint",
+    "title": "SAP BTP Vibe Coding Workshop Prerequisites: Enterprise Blueprint",
     "subtitle": "Modular 3-Tier decoupled cloud topology compliant with SAP Clean Core mandate.",
     "tiers": [
       {
@@ -370,6 +344,36 @@
         "text": "Released CDS Views, standard OData v4 APIs, and touchless transaction settlement without modifying ERP standard tables."
       }
     ],
+    "topology": {
+      "boundaryNote": "Clean Core Boundary: MCP-grounded AI agents generate side-by-side CAP & Fiori apps on BTP with zero S/4HANA core modification.",
+      "nodes": [
+        { "id": "ui-vscode", "tier": 1, "label": "VS Code + Cline UI", "sublabel": "Verified Agent IDE", "detail": "Developer IDE configured with the official Cline marketplace extension and workspace trust boundaries.", "sapArtifact": "Cline Agent Extension" },
+        { "id": "ui-fiori", "tier": 1, "label": "Fiori Horizon App", "sublabel": "Generated Frontend", "detail": "Responsive SAP Fiori Elements and Morning Horizon components generated with role-based navigation.", "sapArtifact": "SAPUI5 / Fiori Elements" },
+        { "id": "ui-cockpit", "tier": 1, "label": "BTP CF App Endpoint", "sublabel": "Live Route Verification", "detail": "Deployed side-by-side extension tested directly in the SAP BTP Cloud Foundry space.", "sapArtifact": "Cloud Foundry Route" },
+        { "id": "btp-llm", "tier": 2, "label": "Enterprise AI Models", "sublabel": "Gemini / Claude / GPT", "detail": "Configured generative coding models with governed API keys, token budgets, and architectural prompts.", "sapArtifact": "Generative AI Hub" },
+        { "id": "btp-mcp", "tier": 2, "label": "SAP MCP Server", "sublabel": "Metadata Grounding", "detail": "Supplies live SAP CAP schemas, CDS syntax rules, and OData specifications to prevent hallucinated APIs.", "sapArtifact": "Model Context Protocol" },
+        { "id": "btp-cap", "tier": 2, "label": "CAP Full-Stack Scaffold", "sublabel": "CDS + SQLite / HANA", "detail": "Generates domain entity definitions, service handlers, mock datasets, and automated unit tests.", "sapArtifact": "@sap/cds Project" },
+        { "id": "s4-odata", "tier": 3, "label": "S/4HANA OData v2/v4", "sublabel": "Released APIs Only", "detail": "Standard released S/4HANA interfaces consumed cleanly without custom ABAP core modifications.", "sapArtifact": "SAP Business Accelerator Hub" },
+        { "id": "s4-btp", "tier": 3, "label": "BTP CF & XSUAA", "sublabel": "App Router Runtime", "detail": "Cloud Foundry subaccount entitlements, XSUAA authentication scopes, and managed App Router.", "sapArtifact": "MTA / XSUAA Service" },
+        { "id": "s4-test", "tier": 3, "label": "Quality & Lint Gate", "sublabel": "Automated Verification", "detail": "Executes CAP tests, TypeScript checks, and schema validation prior to cloud deployment.", "sapArtifact": "CI / Pre-Deploy Check" }
+      ],
+      "edges": [
+        { "from": "ui-vscode", "to": "btp-llm", "protocol": "Natural Language Prompt" },
+        { "from": "btp-mcp", "to": "btp-llm", "protocol": "SAP CAP / OData Context" },
+        { "from": "btp-llm", "to": "btp-cap", "protocol": "Grounded Code Gen" },
+        { "from": "s4-odata", "to": "btp-mcp", "protocol": "Service Metadata" },
+        { "from": "btp-cap", "to": "ui-fiori", "protocol": "OData V4 Binding" },
+        { "from": "btp-cap", "to": "s4-test", "protocol": "Unit Test & Lint" },
+        { "from": "s4-test", "to": "s4-btp", "protocol": "MTA / cf push" },
+        { "from": "s4-btp", "to": "ui-cockpit", "protocol": "Live HTTPS Route" }
+      ],
+      "flowSteps": [
+        { "step": 1, "title": "VS Code, Cline & Model Setup", "summary": "Developer installs the verified Cline extension and configures enterprise AI credentials inside VS Code.", "activeNodes": ["ui-vscode", "btp-llm"], "protocol": "IDE + AI Config" },
+        { "step": 2, "title": "SAP MCP Context Grounding", "summary": "MCP servers inject live CAP CDS conventions and S/4HANA OData schemas into the agent context window.", "activeNodes": ["s4-odata", "btp-mcp", "btp-llm"], "protocol": "MCP Protocol" },
+        { "step": 3, "title": "CAP & Fiori Scaffolding", "summary": "Agent builds full-stack CDS entities, Node.js handlers, SQLite seed data, and Fiori Horizon UI.", "activeNodes": ["btp-cap", "ui-fiori"], "protocol": "@sap/cds + Fiori" },
+        { "step": 4, "title": "Validation & BTP Cloud Foundry Push", "summary": "Automated tests pass and the extension deploys to SAP BTP Cloud Foundry with XSUAA security.", "activeNodes": ["s4-test", "s4-btp", "ui-cockpit"], "protocol": "cf push / XSUAA" }
+      ]
+    },
     "chipsTitle": "Provisioned SAP Cloud Services:",
     "chips": [
       "SAP BTP Cloud Foundry",

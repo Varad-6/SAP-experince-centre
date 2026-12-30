@@ -1,10 +1,10 @@
 {
   "slug": "ais-debug-studio",
-  "title": "AIS ABAP & CDS AI Debug Studio",
   "pillarId": "p1",
-  "heroHeadline": "AIS ABAP & CDS AI Debug Studio \u2014 Enterprise Architecture",
-  "intro": "Enterprise solution overview for AIS ABAP & CDS AI Debug Studio.",
+  "title": "AIS ABAP & CDS AI Debug Studio",
+  "heroHeadline": "Intelligent SAP ADT Workbench with ST22 Root-Cause Diagnosis",
   "basicIntro": "I am Aayam! I will guide you through AIS ABAP & CDS AI Debug Studio, demonstrating live production cockpits, Clean Core architecture, and verified business ROI.",
+  "intro": "Enterprise solution overview for AIS ABAP & CDS AI Debug Studio.",
   "sapComponents": [
     "SAP BTP Cloud Foundry",
     "SAP S/4HANA Cloud",
@@ -12,267 +12,311 @@
     "SAP HANA Cloud"
   ],
   "hasContent": true,
+  "briefing": {
+    "problemHeadline": "Cryptic ST22 Short Dumps & Scarce ABAP Debugging Bottlenecks",
+    "problemSummary": "Production ST22 short dumps and broken CDS view activations stall enterprise operations while support teams wait on overloaded senior ABAP specialists to trace stack logs and switch between SAP GUI and Eclipse ADT.",
+    "problemPoints": [
+      "Cryptic ST22 runtime dumps take hours to trace down to the failing program line.",
+      "CDS activation failures and bare joins slow reporting delivery across functional teams.",
+      "Constant switching between SAP GUI and ADT creates friction for everyday code fixes."
+    ],
+    "solutionHeadline": "Live ADT Dump Diagnosis, Auto-Fix Patches & Transport Governance",
+    "solutionSummary": "Abhiyanta's Debug Studio connects securely to SAP via Cloud Connector and whitelisted ADT paths to explain ST22 dumps in plain English, generate defensive ABAP patches, repair CDS DDL, and push changes under strict Transport Request control.",
+    "solutionPoints": [
+      "Explains live ST22 dumps in 3 plain-English parts: What Happened, Root Cause, and How to Fix.",
+      "Generates side-by-side ABAP code patches and creates or repairs CDS views from plain English.",
+      "Enforces a mandatory Package (DevClass) and Transport Request (TR) confirmation gate before SAP activation."
+    ],
+    "botDialogue": "Welcome! First review how Abhiyanta eliminates ST22 debugging delays while keeping strict SAP Transport governance."
+  },
   "cards": [
     {
+      "index": 0,
       "id": "card-1",
       "type": "live-ui",
-      "title": "Slide 1",
+      "title": "Cryptic ST22 Short Dumps & Developer Downtime",
       "subtitle": "AIS ABAP & CDS AI Debug Studio",
       "description": {
-        "plain": "SAP S/4HANA & ECC Development and Support Teams | ABAP Developers, CDS Developers, Basis and Functional Support Consultants.\n\nST22 short dumps are cryptic; developers dig through runtime logs just to understand a crash.",
+        "plain": "Cryptic ST22 short dumps take hours to decipher, stalling critical business operations. Pinpointing the failing line of code depends on scarce ABAP specialists, while constant context switching between SAP GUI and Eclipse ADT delays resolution.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "SAP S/4HANA & ECC Development and Support Teams | ABAP Developers, CDS Developers, Basis and Functional Support Consultants.",
-              "ST22 short dumps are cryptic; developers dig through runtime logs just to understand a crash."
-            ]
+            "type": "p",
+            "text": "Cryptic ST22 short dumps take hours to decipher, stalling critical business operations. Pinpointing the failing line of code depends on scarce ABAP specialists, while constant context switching between SAP GUI and Eclipse ADT delays resolution."
           }
         ],
-        "source": "reference_docs/ABAP_CDS_AI_Debug_Studio_AIS_Experience_Centre1.docx",
-        "words": 33
+        "source": "content/curated/ais-debug-studio.json",
+        "words": 35
       },
-      "badge": "Slide 1 of 8",
-      "caption": "Enterprise production workflow stage 1 for AIS ABAP & CDS AI Debug Studio.",
-      "botDialogue": "SAP S/4HANA & ECC Development and Support Teams | ABAP Developers, CDS Developers, Basis and Functional Support Consultants.",
+      "bullets": [
+        "Cryptic ST22 runtime dumps take hours to decipher, halting critical enterprise business processes.",
+        "Identifying the root-cause line of code requires senior ABAP specialists who are often overallocated.",
+        "CDS view activation errors and broken associations are difficult to diagnose in complex models.",
+        "Constant context switching between SAP GUI transactions and Eclipse ADT slows developer fixes."
+      ],
+      "botDialogue": "Decrypt cryptic ST22 dumps and turn runtime crashes into one-click verified fixes.",
       "botPose": "present",
+      "badge": "1 of 6",
+      "caption": "Cryptic ST22 Short Dumps & Developer Downtime.",
       "imageUrl": "/assets/apps/ais-debug-studio/c1_1.webp",
       "screenshot": "/assets/apps/ais-debug-studio/c1_1.webp",
-      "imageWidth": 1429,
-      "imageHeight": 804,
-      "botChat": [
-        "SAP S/4HANA & ECC Development and Support Teams | ABAP Developers, CDS Developers, Basis and Functional Support Consultants."
-      ],
-      "botChatMode": "condensed"
+      "hotspots": [
+        {
+          "x": 26,
+          "y": 32,
+          "label": "ST22 Dump Log",
+          "tooltip": "Cryptic ABAP runtime dump logs stalling enterprise business transactions."
+        },
+        {
+          "x": 74,
+          "y": 58,
+          "label": "Resolution Bottleneck",
+          "tooltip": "Manual line-by-line debugging delaying production system recovery."
+        }
+      ]
     },
     {
+      "index": 1,
       "id": "card-2",
-      "type": "challenge",
-      "title": "Card 1 \u2014 Use case & problem",
+      "type": "live-ui",
+      "title": "Target User Groups: 4 Specialized Developer Roles",
       "subtitle": "AIS ABAP & CDS AI Debug Studio",
       "description": {
-        "plain": "SAP S/4HANA & ECC Development and Support Teams | ABAP Developers, CDS Developers, Basis and Functional Support Consultants.\n\nST22 short dumps are cryptic; developers dig through runtime logs just to understand a crash.",
+        "plain": "Tailored specifically for 4 developer personas: ABAP Developers reviewing code diffs, CDS Developers building and repairing views from plain English, Basis Consultants analyzing system exceptions, and Functional Support deciphering crashes without ST22.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "SAP S/4HANA & ECC Development and Support Teams | ABAP Developers, CDS Developers, Basis and Functional Support Consultants.",
-              "ST22 short dumps are cryptic; developers dig through runtime logs just to understand a crash."
-            ]
+            "type": "p",
+            "text": "Tailored specifically for 4 developer personas: ABAP Developers reviewing code diffs, CDS Developers building and repairing views from plain English, Basis Consultants analyzing system exceptions, and Functional Support deciphering crashes without ST22."
           }
         ],
-        "source": "btp\\ABAP_CDS_AI_Debug_Studio_AIS_Experience_Centre1 (1)-1.docx",
-        "words": 33
+        "source": "content/curated/ais-debug-studio.json",
+        "words": 32
       },
-      "badge": "Slide 2 of 8",
-      "caption": "Card 1 \u2014 Use case & problem",
-      "botDialogue": "SAP S/4HANA & ECC Development and Support Teams | ABAP Developers, CDS Developers, Basis and Functional Support Consultants.",
-      "botPose": "point",
-      "botChat": [
-        "SAP S/4HANA & ECC Development and Support Teams | ABAP Developers, CDS Developers, Basis and Functional Support Consultants."
+      "bullets": [
+        "ABAP Developer: Reviews AI-assisted dump diagnoses, evaluates proposed code diffs, and pushes fixes.",
+        "CDS Developer: Generates, optimizes, and repairs data definitions using plain English prompts.",
+        "Basis Consultant: Investigates runtime exceptions and system performance dumps in plain language.",
+        "Functional Support: Understands crash root causes without having to navigate deep ST22 stacks."
       ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-3",
-      "type": "workflow",
-      "title": "Slide 3",
-      "subtitle": "AIS ABAP & CDS AI Debug Studio",
-      "description": {
-        "plain": "Caption \u2014 AI diagnosis cards explain what happened, root cause and fix, with a ready repair patch.\n\nCallouts (up to 3: what to point at on screen) \u2014 1. System Crash Dumps list showing dump ID, exception and program name.\n\nThree AI cards: What Happened, Root Cause (line 42) and How to Fix.",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "Caption \u2014 AI diagnosis cards explain what happened, root cause and fix, with a ready repair patch.",
-              "Callouts (up to 3: what to point at on screen) \u2014 1. System Crash Dumps list showing dump ID, exception and program name.",
-              "Three AI cards: What Happened, Root Cause (line 42) and How to Fix."
-            ]
-          }
-        ],
-        "source": "btp\\ABAP_CDS_AI_Debug_Studio_AIS_Experience_Centre1 (1)-1.docx",
-        "words": 53
-      },
-      "badge": "Slide 3 of 8",
-      "caption": "Enterprise production workflow stage 3 for AIS ABAP & CDS AI Debug Studio.",
-      "botDialogue": "Caption: AI diagnosis cards explain what happened, root cause and fix, with a ready repair patch.",
+      "botDialogue": "Built for ABAP developers, CDS modelers, Basis consultants, and functional support teams.",
       "botPose": "tablet",
-      "botChat": [
-        "Caption: AI diagnosis cards explain what happened, root cause and fix, with a ready repair patch."
-      ],
-      "botChatMode": "condensed"
+      "badge": "2 of 6",
+      "caption": "Target User Groups: 4 Specialized Developer Roles.",
+      "imageUrl": "/assets/apps/ais-debug-studio/c2_1.webp",
+      "screenshot": "/assets/apps/ais-debug-studio/c2_1.webp",
+      "hotspots": [
+        {
+          "x": 28,
+          "y": 30,
+          "label": "4 Developer Personas",
+          "tooltip": "Tailored views for ABAP, CDS, Basis, and Functional Support specialists."
+        },
+        {
+          "x": 72,
+          "y": 56,
+          "label": "Role-Based Tooling",
+          "tooltip": "Delivers relevant debugging and diagnostic actions based on user profile."
+        }
+      ]
     },
     {
+      "index": 2,
+      "id": "card-3",
+      "type": "live-ui",
+      "title": "Live ADT Dump Ingestion & Plain-English Root Cause",
+      "subtitle": "AIS ABAP & CDS AI Debug Studio",
+      "description": {
+        "plain": "Reads live ST22 runtime dumps directly via ADT and breaks down exceptions into 3 plain-English sections: What Happened (business impact), Root Cause (exact program, include, and failing line number), and How to Fix (actionable corrective change).",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Reads live ST22 runtime dumps directly via ADT and breaks down exceptions into 3 plain-English sections: What Happened (business impact), Root Cause (exact program, include, and failing line number), and How to Fix (actionable corrective change)."
+          }
+        ],
+        "source": "content/curated/ais-debug-studio.json",
+        "words": 36
+      },
+      "bullets": [
+        "Ingests live ST22 runtime dumps directly from SAP systems via authorized ADT services.",
+        "What Happened: Translates cryptic system dump codes into concise, clear business explanations.",
+        "Root Cause: Pinpoints the exact program, include, and failing line number causing the crash.",
+        "How to Fix: Formulates an immediate, step-by-step corrective code modification proposal."
+      ],
+      "botDialogue": "Pick any runtime dump and let AI explain what happened, the root cause, and how to fix it.",
+      "botPose": "point",
+      "badge": "3 of 6",
+      "caption": "Live ADT Dump Ingestion & Plain-English Root Cause.",
+      "imageUrl": "/assets/apps/ais-debug-studio/c3_1.webp",
+      "screenshot": "/assets/apps/ais-debug-studio/c3_1.webp",
+      "hotspots": [
+        {
+          "x": 30,
+          "y": 34,
+          "label": "Live ADT Dump Ingestion",
+          "tooltip": "Direct extraction of ST22 dumps from SAP via secure ADT connections."
+        },
+        {
+          "x": 70,
+          "y": 60,
+          "label": "3-Part AI Diagnosis",
+          "tooltip": "Breaks down the exception into What Happened, Root Cause, and How to Fix."
+        }
+      ]
+    },
+    {
+      "index": 3,
       "id": "card-4",
       "type": "live-ui",
-      "title": "ST22 Short Dumps Workbench",
+      "title": "1-Click AI Code Repair Patch & Diff Inspection",
       "subtitle": "AIS ABAP & CDS AI Debug Studio",
       "description": {
-        "plain": "Caption: ST22 workbench listing system crash dumps with exception, program and timestamp.\n\nStandard Clean Core compliant interface ensuring zero ERP ledger drift.",
+        "plain": "Generates syntactically verified ABAP repair patches with the 1-Click AI Auto-Fix action. Displays a side-by-side visual diff introducing defensive patterns such as zero-division checks and null validations, with options to copy or push live.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Caption: ST22 workbench listing system crash dumps with exception, program and timestamp.",
-              "Standard Clean Core compliant interface ensuring zero ERP ledger drift."
-            ]
+            "type": "p",
+            "text": "Generates syntactically verified ABAP repair patches with the 1-Click AI Auto-Fix action. Displays a side-by-side visual diff introducing defensive patterns such as zero-division checks and null validations, with options to copy or push live."
           }
         ],
-        "source": "btp\\ABAP_CDS_AI_Debug_Studio_AIS_Experience_Centre1 (1)-1.docx",
-        "words": 22
+        "source": "content/curated/ais-debug-studio.json",
+        "words": 34
       },
-      "badge": "Slide 4 of 8",
-      "caption": "Caption: ST22 workbench listing system crash dumps with exception, program and timestamp.",
-      "botDialogue": "Caption: ST22 workbench listing system crash dumps with exception, program and timestamp.",
+      "bullets": [
+        "Generates syntactically verified ABAP repair patches with the 1-Click AI Auto-Fix action.",
+        "Displays a clean visual diff comparing the original failing code against the proposed solution.",
+        "Implements defensive coding patterns such as zero-division checks and null reference validations.",
+        "Provides options to copy the patch buffer or immediately initiate live SAP system application."
+      ],
+      "botDialogue": "Inspect side-by-side code diffs and generate defensive repair patches in one click.",
       "botPose": "laptop",
+      "badge": "4 of 6",
+      "caption": "1-Click AI Code Repair Patch & Diff Inspection.",
       "imageUrl": "/assets/apps/ais-debug-studio/c4_1.webp",
       "screenshot": "/assets/apps/ais-debug-studio/c4_1.webp",
-      "imageWidth": 1920,
-      "imageHeight": 1080,
-      "botChat": [
-        "Caption: ST22 workbench listing system crash dumps with exception, program and timestamp."
-      ],
-      "botChatMode": "condensed"
+      "hotspots": [
+        {
+          "x": 32,
+          "y": 36,
+          "label": "1-Click AI Auto-Fix",
+          "tooltip": "Generates defensive code repair patches resolving identified root causes."
+        },
+        {
+          "x": 68,
+          "y": 64,
+          "label": "Side-by-Side Diff",
+          "tooltip": "Inspects modified code lines before applying changes to development packages."
+        }
+      ]
     },
     {
+      "index": 4,
       "id": "card-5",
       "type": "live-ui",
-      "title": "AI Dump Diagnosis",
+      "title": "Package Gate, Transport Request (TR) & Code Push",
       "subtitle": "AIS ABAP & CDS AI Debug Studio",
       "description": {
-        "plain": "Caption: AI diagnosis cards explain what happened, root cause and how to fix.\n\nStandard Clean Core compliant interface ensuring zero ERP ledger drift.",
+        "plain": "Enforces strict enterprise governance through a mandatory confirmation gate before changes reach SAP. Captures target development packages (DevClass) and Transport Requests (TR), pushing and activating verified fixes live via ADT.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Caption: AI diagnosis cards explain what happened, root cause and how to fix.",
-              "Standard Clean Core compliant interface ensuring zero ERP ledger drift."
-            ]
+            "type": "p",
+            "text": "Enforces strict enterprise governance through a mandatory confirmation gate before changes reach SAP. Captures target development packages (DevClass) and Transport Requests (TR), pushing and activating verified fixes live via ADT."
           }
         ],
-        "source": "btp\\ABAP_CDS_AI_Debug_Studio_AIS_Experience_Centre1 (1)-1.docx",
-        "words": 23
+        "source": "content/curated/ais-debug-studio.json",
+        "words": 30
       },
-      "badge": "Slide 5 of 8",
-      "caption": "Caption: AI diagnosis cards explain what happened, root cause and how to fix.",
-      "botDialogue": "Caption: AI diagnosis cards explain what happened, root cause and how to fix.",
-      "botPose": "explain",
+      "bullets": [
+        "Enforces a mandatory Confirm SAP Code Push security dialog before any change reaches SAP.",
+        "Captures and validates the target development package (DevClass) and Transport Request (TR).",
+        "Pushes and activates corrected ABAP source code live in the SAP development system.",
+        "Keeps developers in complete control of changes while maintaining strict transport governance."
+      ],
+      "botDialogue": "Confirm target packages and transport requests before pushing verified code to SAP.",
+      "botPose": "point",
+      "badge": "5 of 6",
+      "caption": "Package Gate, Transport Request (TR) & Code Push.",
       "imageUrl": "/assets/apps/ais-debug-studio/c5_1.webp",
       "screenshot": "/assets/apps/ais-debug-studio/c5_1.webp",
-      "imageWidth": 1920,
-      "imageHeight": 1080,
-      "botChat": [
-        "Caption: AI diagnosis cards explain what happened, root cause and how to fix."
-      ],
-      "botChatMode": "condensed"
+      "hotspots": [
+        {
+          "x": 28,
+          "y": 35,
+          "label": "Transport Request Gate",
+          "tooltip": "Binds every code change to an active Transport Request for full audit control."
+        },
+        {
+          "x": 72,
+          "y": 62,
+          "label": "Live SAP Activation",
+          "tooltip": "Activates corrected code directly in SAP development systems via ADT."
+        }
+      ]
     },
     {
+      "index": 5,
       "id": "card-6",
-      "type": "live-ui",
-      "title": "Confirm SAP Code Push",
+      "type": "impact",
+      "title": "Natural Language CDS Studio & Developer Productivity ROI",
       "subtitle": "AIS ABAP & CDS AI Debug Studio",
       "description": {
-        "plain": "Caption: Confirm SAP Code Push dialog capturing target package and transport request.\n\nStandard Clean Core compliant interface ensuring zero ERP ledger drift.",
+        "plain": "Converts plain English prompts into verified CDS DDL, diagnoses activation errors, and creates development packages via ADT. Slashes bug resolution time by 60% while maintaining 100% Clean Core compliance on SAP BTP.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Caption: Confirm SAP Code Push dialog capturing target package and transport request.",
-              "Standard Clean Core compliant interface ensuring zero ERP ledger drift."
-            ]
+            "type": "p",
+            "text": "Converts plain English prompts into verified CDS DDL, diagnoses activation errors, and creates development packages via ADT. Slashes bug resolution time by 60% while maintaining 100% Clean Core compliance on SAP BTP."
           }
         ],
-        "source": "btp\\ABAP_CDS_AI_Debug_Studio_AIS_Experience_Centre1 (1)-1.docx",
-        "words": 22
+        "source": "content/curated/ais-debug-studio.json",
+        "words": 32
       },
-      "badge": "Slide 6 of 8",
-      "caption": "Caption: Confirm SAP Code Push dialog capturing target package and transport request.",
-      "botDialogue": "Caption: Confirm SAP Code Push dialog capturing target package and transport request.",
-      "botPose": "beckon",
-      "imageUrl": "/assets/apps/ais-debug-studio/c6_1.webp",
-      "screenshot": "/assets/apps/ais-debug-studio/c6_1.webp",
-      "imageWidth": 1920,
-      "imageHeight": 1080,
-      "botChat": [
-        "Caption: Confirm SAP Code Push dialog capturing target package and transport request."
+      "bullets": [
+        "Natural Language to CDS: Converts plain English requirements into production-ready CDS DDL definitions.",
+        "CDS Activation Auto-Repair: Diagnoses syntax failures, missing keys, and bare joins with instant fixes.",
+        "Live Package Creation: Generates SAP development packages via ADT without opening SAP GUI.",
+        "60% Faster Bug Resolution: Slashes time spent investigating dumps and applying verified code fixes."
       ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-7",
-      "type": "live-ui",
-      "title": "CDS Diagnostics & Auto-Repair",
-      "subtitle": "AIS ABAP & CDS AI Debug Studio",
-      "description": {
-        "plain": "Caption: CDS Diagnostics detecting activation errors and returning a repaired DDL definition.\n\nStandard Clean Core compliant interface ensuring zero ERP ledger drift.",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "Caption: CDS Diagnostics detecting activation errors and returning a repaired DDL definition.",
-              "Standard Clean Core compliant interface ensuring zero ERP ledger drift."
-            ]
-          }
-        ],
-        "source": "btp\\ABAP_CDS_AI_Debug_Studio_AIS_Experience_Centre1 (1)-1.docx",
-        "words": 22
-      },
-      "badge": "Slide 7 of 8",
-      "caption": "Caption: CDS Diagnostics detecting activation errors and returning a repaired DDL definition.",
-      "botDialogue": "Caption: CDS Diagnostics detecting activation errors and returning a repaired DDL definition.",
+      "botDialogue": "Generate CDS views from plain English and resolve enterprise bugs 60% faster.",
       "botPose": "present",
+      "badge": "6 of 6",
+      "caption": "Natural Language CDS Studio & Developer Productivity ROI.",
       "imageUrl": "/assets/apps/ais-debug-studio/c7_1.webp",
       "screenshot": "/assets/apps/ais-debug-studio/c7_1.webp",
-      "imageWidth": 1920,
-      "imageHeight": 1080,
-      "botChat": [
-        "Caption: CDS Diagnostics detecting activation errors and returning a repaired DDL definition."
-      ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-8",
-      "type": "workflow",
-      "title": "Key features",
-      "subtitle": "AIS ABAP & CDS AI Debug Studio",
-      "description": {
-        "plain": "ABAP Code Explorer | Fetches active ABAP source from SAP via ADT with an AI logic summary, plus copy and .abap download. | abapdebug_c4_1.png.\n\nGenerative CDS View Builder | Turns a plain-English prompt into CDS DDL with joins and associations, optional Fiori OData exposure and live activation. | abapdebug_c4_2.png.\n\nCDS Diagnostics & Auto-Repair | Diagnoses activation failures such as a missing key or bare join and returns repaired DDL ready to push to SAP. | abapdebug_c4_3.png.",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "ABAP Code Explorer | Fetches active ABAP source from SAP via ADT with an AI logic summary, plus copy and .abap download. | abapdebug_c4_1.png.",
-              "Generative CDS View Builder | Turns a plain-English prompt into CDS DDL with joins and associations, optional Fiori OData exposure and live activation. | abapdebug_c4_2.png.",
-              "CDS Diagnostics & Auto-Repair | Diagnoses activation failures such as a missing key or bare join and returns repaired DDL ready to push to SAP. | abapdebug_c4_3.png."
-            ]
-          }
-        ],
-        "source": "btp\\ABAP_CDS_AI_Debug_Studio_AIS_Experience_Centre1 (1)-1.docx",
-        "words": 76
-      },
-      "badge": "Slide 8 of 8",
-      "caption": "Key features",
-      "botDialogue": "ABAP Code Explorer | Fetches active ABAP source from SAP via ADT with an AI logic summary, plus copy and .abap download.",
-      "botPose": "point",
-      "botChat": [
-        "ABAP Code Explorer | Fetches active ABAP source from SAP via ADT with an AI logic summary, plus copy and .abap download."
-      ],
-      "botChatMode": "condensed"
+      "hotspots": [],
+      "metrics": [
+        {
+          "value": "60%",
+          "label": "Faster Bug Fixes",
+          "delta": "+60%"
+        },
+        {
+          "value": "Plain-English",
+          "label": "Dump Diagnosis",
+          "delta": "3-Part XAI"
+        },
+        {
+          "value": "1-Click",
+          "label": "AI Code Patch",
+          "delta": "Defensive"
+        },
+        {
+          "value": "100%",
+          "label": "Clean Core Compliant",
+          "delta": "ADT Tunnel"
+        }
+      ]
     }
   ],
+  "contact": {
+    "name": "Abhiyanta Sales Team",
+    "role": "Sales Team, Abhiyanta India Solutions",
+    "email": "sales@abhiyantatech.com",
+    "teamsUrl": "https://teams.microsoft.com/l/chat/0/0?users=sales@abhiyantatech.com"
+  },
   "closing": {
     "liveDemoInfo": "Live SAP BTP Cloud Foundry tenant accessible for authenticated enterprise reviewers. Single Sign-On enabled with automated role segregation.",
     "feedbackUrl": "https://abhiyantaindia.com"
   },
-  "contact": {
-    "name": "Manisha Sawarkar",
-    "role": "Sales Head, Abhiyanta India Solutions",
-    "email": "Manisha.s@abhiyantatech.com",
-    "teamsUrl": "https://teams.microsoft.com/l/chat/0/0?users=Manisha.s@abhiyantatech.com"
-  },
   "architecture": {
     "badge": "Clean Core Architecture Certified",
-    "title": "AIS ABAP & CDS AI Debug Studio \u2014 Enterprise Blueprint",
+    "title": "AIS ABAP & CDS AI Debug Studio: Enterprise Blueprint",
     "subtitle": "Modular 3-Tier decoupled cloud topology compliant with SAP Clean Core mandate.",
     "tiers": [
       {
@@ -300,6 +344,37 @@
         "text": "Released CDS Views, standard OData v4 APIs, and touchless transaction settlement without modifying ERP standard tables."
       }
     ],
+    "topology": {
+      "boundaryNote": "Clean Core Boundary: BTP agent reaches S/4HANA only through SAP Cloud Connector over whitelisted ADT paths and Transport gates.",
+      "nodes": [
+        { "id": "ui-dump", "tier": 1, "label": "ST22 Dump & Fix UI", "sublabel": "4 Support Personas", "detail": "Presents What Happened, Root Cause, and How to Fix alongside side-by-side ABAP repair diffs.", "sapArtifact": "Developer Studio UI" },
+        { "id": "ui-cds", "tier": 1, "label": "NL-to-CDS Workbench", "sublabel": "Auto-Repair & Packages", "detail": "Turns plain-English prompts into CDS DDL, repairs activation errors, and creates DevClass packages.", "sapArtifact": "CDS Prompt Studio" },
+        { "id": "ui-gate", "tier": 1, "label": "Transport Confirm Gate", "sublabel": "Package & TR Lock", "detail": "Mandatory developer confirmation modal requiring target DevClass and Transport Request before activation.", "sapArtifact": "TR Confirmation Dialog" },
+        { "id": "btp-api", "tier": 2, "label": "Python FastAPI Agent", "sublabel": "BTP Cloud Foundry", "detail": "Orchestrates ADT source retrieval, AI dump diagnosis, defensive zero-check patch synthesis, and DDL parsing.", "sapArtifact": "BTP CF Python Runtime" },
+        { "id": "btp-ai", "tier": 2, "label": "SAP AI Core Reasoning", "sublabel": "Plain-English Analysis", "detail": "Translates stack frames into human diagnostics and generates syntactically valid ABAP/CDS repair patches.", "sapArtifact": "Generative AI Hub" },
+        { "id": "btp-scc", "tier": 2, "label": "Destination & SCC", "sublabel": "Cloud Connector Tunnel", "detail": "Holds credentials securely in BTP Destination Service and restricts traffic to whitelisted ADT endpoints.", "sapArtifact": "SAP Cloud Connector" },
+        { "id": "s4-st22", "tier": 3, "label": "Live ST22 & Source", "sublabel": "Whitelisted ADT APIs", "detail": "Reads runtime dump logs and active ABAP program source via secure ABAP Development Tools REST calls.", "sapArtifact": "/sap/bc/adt/runtime/dumps" },
+        { "id": "s4-cds", "tier": 3, "label": "CDS & DevClass Repo", "sublabel": "Live DDL Activation", "detail": "Creates SAP development packages and activates validated CDS views with optional OData exposure.", "sapArtifact": "/sap/bc/adt/ddic/ddl" },
+        { "id": "s4-tr", "tier": 3, "label": "Transport Organizer", "sublabel": "CTS Governance", "detail": "Records all pushed ABAP fixes and CDS definitions under controlled Transport Requests.", "sapArtifact": "/sap/bc/adt/cts/transports" }
+      ],
+      "edges": [
+        { "from": "s4-st22", "to": "btp-scc", "protocol": "Whitelisted ADT" },
+        { "from": "btp-scc", "to": "btp-api", "protocol": "RFC / HTTPS Tunnel" },
+        { "from": "btp-api", "to": "btp-ai", "protocol": "Dump Stack Context" },
+        { "from": "btp-ai", "to": "ui-dump", "protocol": "3-Part XAI + Diff" },
+        { "from": "ui-cds", "to": "btp-ai", "protocol": "Plain-English Prompt" },
+        { "from": "ui-dump", "to": "ui-gate", "protocol": "Approve Repair Patch" },
+        { "from": "ui-gate", "to": "btp-scc", "protocol": "Package + TR Lock" },
+        { "from": "btp-scc", "to": "s4-cds", "protocol": "Activate via ADT" },
+        { "from": "btp-scc", "to": "s4-tr", "protocol": "CTS Bind" }
+      ],
+      "flowSteps": [
+        { "step": 1, "title": "Secure ST22 Ingestion via ADT", "summary": "FastAPI agent pulls live ST22 runtime dumps from S/4HANA through SAP Cloud Connector and Destination Service.", "activeNodes": ["s4-st22", "btp-scc", "btp-api"], "protocol": "Whitelisted ADT" },
+        { "step": 2, "title": "Plain-English Root Cause & Auto-Fix", "summary": "AI explains What Happened and Root Cause, then generates a 1-click defensive patch with side-by-side diff.", "activeNodes": ["btp-api", "btp-ai", "ui-dump"], "protocol": "SAP AI Core" },
+        { "step": 3, "title": "NL-to-CDS & Package Builder", "summary": "CDS developers generate or auto-repair views and provision DevClass packages without switching to SAP GUI.", "activeNodes": ["ui-cds", "btp-ai", "s4-cds"], "protocol": "ADT DDL API" },
+        { "step": 4, "title": "Confirmed Transport Push", "summary": "Developer confirms target Package and Transport Request before activating verified code in SAP.", "activeNodes": ["ui-gate", "btp-scc", "s4-tr"], "protocol": "CTS Transport Gate" }
+      ]
+    },
     "chipsTitle": "Provisioned SAP Cloud Services:",
     "chips": [
       "SAP BTP Cloud Foundry",

@@ -1,16 +1,53 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { CardSchema } from '@/lib/schema';
 import { z } from 'zod';
-import { Maximize2, X, ImageOff } from 'lucide-react';
+import {
+  Maximize2,
+  X,
+  ImageOff,
+  ZoomIn,
+  ZoomOut,
+} from 'lucide-react';
 
 type CardData = z.infer<typeof CardSchema>;
 
+/**
+ * Extracts clean bullet items from card data (bullets array, description blocks, or plain text)
+ */
+function getCardBullets(card: CardData): string[] {
+  if (card.bullets && Array.isArray(card.bullets) && card.bullets.length > 0) {
+    return card.bullets;
+  }
+  if (card.description && typeof card.description === 'object' && card.description.blocks) {
+    const items: string[] = [];
+    card.description.blocks.forEach((b) => {
+      if (b.items && Array.isArray(b.items)) {
+        items.push(...b.items);
+      }
+    });
+    if (items.length > 0) return items;
+  }
+  if (card.description) {
+    const plain = typeof card.description === 'string' ? card.description : card.description.plain;
+    if (plain) {
+      return plain
+        .split('\n\n')
+        .map((s) => s.trim())
+        .filter(Boolean);
+    }
+  }
+  return [];
+}
+
 export const LiveUiCard: React.FC<{ card: CardData }> = ({ card }) => {
-  const [activeHotspot, setActiveHotspot] = useState<number>(0);
   const [isZoomOpen, setIsZoomOpen] = useState<boolean>(false);
+  const [isHoverZoomEnabled, setIsHoverZoomEnabled] = useState<boolean>(false);
+  const [isHovered, setIsHovered] = useState<boolean>(false);
+  const [mousePos, setMousePos] = useState<{ x: number; y: number }>({ x: 50, y: 50 });
   const [isDebug, setIsDebug] = useState<boolean>(false);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -19,20 +56,54 @@ export const LiveUiCard: React.FC<{ card: CardData }> = ({ card }) => {
     }
   }, []);
 
-  // Close zoom modal on Escape key
+  // Close lightbox on Escape key or toggle off zoom
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setIsZoomOpen(false);
+      if (e.key === 'Escape') {
+        if (isZoomOpen) {
+          setIsZoomOpen(false);
+        } else if (isHoverZoomEnabled) {
+          setIsHoverZoomEnabled(false);
+          setIsHovered(false);
+        }
+      }
     };
-    if (isZoomOpen) {
-      window.addEventListener('keydown', handleKeyDown);
-      return () => window.removeEventListener('keydown', handleKeyDown);
-    }
-  }, [isZoomOpen]);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isZoomOpen, isHoverZoomEnabled]);
 
-  const hotspots = card.hotspots || [];
+  // Reset hover state on card change
+  useEffect(() => {
+    setIsHovered(false);
+    setMousePos({ x: 50, y: 50 });
+  }, [card]);
+
+  const handleMouseMove = useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      if (!isHoverZoomEnabled || !containerRef.current) return;
+      const rect = containerRef.current.getBoundingClientRect();
+      const x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+      const y = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+      setMousePos({ x, y });
+    },
+    [isHoverZoomEnabled]
+  );
+
+  const handleTouchMove = useCallback(
+    (e: React.TouchEvent<HTMLDivElement>) => {
+      if (!isHoverZoomEnabled || !containerRef.current || e.touches.length === 0) return;
+      const rect = containerRef.current.getBoundingClientRect();
+      const touch = e.touches[0];
+      const x = Math.max(0, Math.min(100, ((touch.clientX - rect.left) / rect.width) * 100));
+      const y = Math.max(0, Math.min(100, ((touch.clientY - rect.top) / rect.height) * 100));
+      setMousePos({ x, y });
+    },
+    [isHoverZoomEnabled]
+  );
+
   const screenshot = card.screenshot || card.imageUrl || null;
-  const currentHs = hotspots[activeHotspot] || hotspots[0];
+  const bullets = getCardBullets(card);
+  const shouldZoom = isHoverZoomEnabled && isHovered;
 
   // If no screenshot exists
   if (!screenshot) {
@@ -46,7 +117,6 @@ export const LiveUiCard: React.FC<{ card: CardData }> = ({ card }) => {
         </div>
       );
     }
-    // Full width description when no image
     return (
       <div className="space-y-4 py-4">
         {card.description && (
@@ -59,100 +129,137 @@ export const LiveUiCard: React.FC<{ card: CardData }> = ({ card }) => {
   }
 
   return (
-    <div className="space-y-3 w-full">
-      {/* UI Screenshot Canvas with Hotspots and Zoom Action */}
-      <div className="relative rounded-xl overflow-hidden border border-[var(--border)] bg-slate-950/5 shadow-sm group">
-        <div className="relative w-full flex items-center justify-center max-h-[min(48vh,420px)] overflow-hidden bg-black/5">
-          <img
-            src={screenshot}
-            alt={card.title}
-            className="w-full h-auto max-h-[min(48vh,420px)] object-contain block mx-auto select-none"
-            loading="eager"
-          />
+    <div className="flex-1 flex flex-col justify-between w-full h-full min-h-0 max-h-full space-y-2">
+      {/* Interactive Toolbar Header */}
+      <div className="shrink-0 flex items-center justify-between gap-2 flex-wrap">
+        <button
+          type="button"
+          onClick={() => {
+            setIsHoverZoomEnabled((prev) => {
+              const next = !prev;
+              if (!next) {
+                setIsHovered(false);
+                setMousePos({ x: 50, y: 50 });
+              }
+              return next;
+            });
+          }}
+          aria-pressed={isHoverZoomEnabled}
+          aria-label={isHoverZoomEnabled ? 'Disable zoom lens' : 'Enable zoom lens'}
+          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all shadow-xs cursor-pointer min-h-[38px] ${
+            isHoverZoomEnabled
+              ? 'bg-[var(--navy)] text-white shadow-sm ring-2 ring-[var(--brand)]/50'
+              : 'bg-[var(--surface)] text-[var(--navy)] border border-[var(--border)] hover:bg-[var(--surface-2)] hover:border-[var(--brand)]'
+          }`}
+        >
+          {isHoverZoomEnabled ? (
+            <ZoomOut className="w-3.5 h-3.5 text-cyan-400" />
+          ) : (
+            <ZoomIn className="w-3.5 h-3.5 text-[var(--brand)]" />
+          )}
+          <span>{isHoverZoomEnabled ? 'Zoom Lens Active' : 'Touch / Hover to Zoom'}</span>
+        </button>
 
-          {/* Expand Lightbox Button */}
+        {/* State Helper Hint */}
+        <div className="text-[11px] font-medium text-[var(--text-dim)]">
+          {isHoverZoomEnabled ? (
+            <span className="inline-flex items-center gap-1 text-[var(--brand-600)] font-semibold">
+              <ZoomIn className="w-3 h-3 text-[var(--brand)]" />
+              Drag cursor/touch to inspect
+            </span>
+          ) : (
+            <span className="text-[var(--text-dim)]">
+              Click &ldquo;Zoom&rdquo; or tap image to expand
+            </span>
+          )}
+        </div>
+      </div>
+
+      {/* UI Screenshot Canvas with Interactive Mouse-Tracking Zoom — Constrained strictly to fit slide box */}
+      <div className="relative flex-1 w-full h-full min-h-0 max-h-full rounded-xl overflow-hidden border border-[var(--border)] bg-[#F8FAFC] dark:bg-[#0A111E] shadow-xs select-none group flex items-center justify-center p-1 sm:p-2">
+        {/* Viewport Canvas */}
+        <div
+          ref={containerRef}
+          onMouseEnter={() => {
+            if (isHoverZoomEnabled) setIsHovered(true);
+          }}
+          onMouseLeave={() => {
+            setIsHovered(false);
+            setMousePos({ x: 50, y: 50 });
+          }}
+          onMouseMove={handleMouseMove}
+          onTouchStart={() => {
+            if (isHoverZoomEnabled) setIsHovered(true);
+          }}
+          onTouchEnd={() => {
+            setIsHovered(false);
+            setMousePos({ x: 50, y: 50 });
+          }}
+          onTouchMove={handleTouchMove}
+          onClick={() => {
+            if (!isHoverZoomEnabled) setIsZoomOpen(true);
+          }}
+          className={`relative w-full h-full min-h-0 max-h-full flex items-center justify-center overflow-hidden bg-white dark:bg-[#0A111E] rounded-lg ${
+            isHoverZoomEnabled ? 'cursor-crosshair' : 'cursor-pointer'
+          }`}
+        >
+          {/* Zoomable & Pannable Scene Wrapper */}
+          <div
+            className="relative w-full h-full min-h-0 max-h-full flex items-center justify-center pointer-events-none"
+            style={{
+              transformOrigin: `${mousePos.x}% ${mousePos.y}%`,
+              transform: shouldZoom ? 'scale(2.4)' : 'scale(1)',
+              transition: shouldZoom
+                ? 'transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1), transform-origin 60ms linear'
+                : 'transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1), transform-origin 320ms cubic-bezier(0.2, 0.8, 0.2, 1)',
+              willChange: 'transform, transform-origin',
+            }}
+          >
+            <img
+              src={screenshot}
+              alt={card.title}
+              className="max-w-full max-h-full w-auto h-auto object-contain block mx-auto select-none rounded-md shadow-2xs"
+              style={{
+                maxHeight: '100%',
+                maxWidth: '100%',
+                objectFit: 'contain',
+                imageRendering: '-webkit-optimize-contrast',
+              }}
+              loading="eager"
+            />
+          </div>
+
+          {/* Floating Magnifier Info Overlay */}
+          {isHoverZoomEnabled && (
+            <div className="absolute bottom-2.5 left-2.5 z-30 flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/80 text-white backdrop-blur-xs text-[11px] font-medium shadow-md pointer-events-none transition-opacity duration-200">
+              {shouldZoom ? (
+                <>
+                  <ZoomIn className="w-3.5 h-3.5 text-cyan-400" />
+                  <span className="font-mono text-cyan-200">2.4× High-Fidelity Lens</span>
+                </>
+              ) : (
+                <>
+                  <ZoomIn className="w-3.5 h-3.5 text-white/80" />
+                  <span>Drag over image to inspect</span>
+                </>
+              )}
+            </div>
+          )}
+
+          {/* Fullscreen Expand Lightbox Button */}
           <button
             type="button"
-            onClick={() => setIsZoomOpen(true)}
+            onClick={(e) => {
+              e.stopPropagation();
+              setIsZoomOpen(true);
+            }}
             aria-label="Expand screenshot fullscreen"
             className="absolute top-2.5 right-2.5 z-30 p-1.5 rounded-lg bg-black/60 text-white hover:bg-black/80 backdrop-blur-xs transition-opacity shadow-sm cursor-pointer"
           >
             <Maximize2 className="w-4 h-4" />
           </button>
-
-          {/* Interactive Arrow Cursor targeting active callout */}
-          {currentHs && (
-            <div
-              className="absolute z-30 pointer-events-none transition-all duration-300 ease-out"
-              style={{
-                left: `${currentHs.x}%`,
-                top: `${currentHs.y}%`,
-                transform: 'translate(8px, 8px)',
-              }}
-            >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="#0070F2"
-                stroke="#FFFFFF"
-                strokeWidth="1.5"
-                className="drop-shadow-md animate-bounce"
-              >
-                <path d="M3 3l7 18 3-7 7-3L3 3z" />
-              </svg>
-            </div>
-          )}
-
-          {/* Numbered Circle Hotspot Callouts */}
-          {hotspots.map((hs, i) => (
-            <div
-              key={i}
-              style={{ left: `${hs.x}%`, top: `${hs.y}%` }}
-              className="absolute -translate-x-1/2 -translate-y-1/2 z-20"
-            >
-              <button
-                type="button"
-                onClick={() => setActiveHotspot(i)}
-                aria-label={`View callout ${i + 1}: ${hs.label}`}
-                className={`flex items-center justify-center w-6 h-6 rounded-full cursor-pointer font-bold text-xs transition-all duration-150 ${
-                  activeHotspot === i
-                    ? 'bg-[var(--navy)] text-white shadow-md scale-110 ring-2 ring-[var(--brand)]'
-                    : 'bg-[var(--brand)] text-white hover:bg-[var(--brand-600)] hover:scale-105'
-                }`}
-              >
-                <span>{i + 1}</span>
-              </button>
-            </div>
-          ))}
         </div>
       </div>
-
-      {/* Description / Caption / Hotspot Inspector */}
-      {currentHs ? (
-        <div className="p-3.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] flex items-start gap-3">
-          <div className="w-6 h-6 rounded-full bg-[var(--brand)] text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
-            {activeHotspot + 1}
-          </div>
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center justify-between gap-2 mb-0.5">
-              <h5 className="text-xs sm:text-sm font-bold text-[var(--navy)] truncate">
-                {currentHs.label}
-              </h5>
-              <span className="text-[10px] text-[var(--text-dim)] font-mono shrink-0">
-                Callout {activeHotspot + 1} of {hotspots.length}
-              </span>
-            </div>
-            <p className="text-xs text-[var(--text-dim)] leading-relaxed">
-              {currentHs.tooltip}
-            </p>
-          </div>
-        </div>
-      ) : card.description ? (
-        <p className="text-xs text-[var(--text-dim)] leading-relaxed line-clamp-2 px-1">
-          {typeof card.description === 'string' ? card.description : card.description.plain}
-        </p>
-      ) : null}
 
       {/* Fullscreen Lightbox Modal */}
       {isZoomOpen && (
@@ -178,6 +285,7 @@ export const LiveUiCard: React.FC<{ card: CardData }> = ({ card }) => {
               src={screenshot}
               alt={card.title}
               className="max-w-full max-h-[88vh] object-contain rounded-lg shadow-2xl"
+              style={{ imageRendering: '-webkit-optimize-contrast' }}
             />
           </div>
         </div>

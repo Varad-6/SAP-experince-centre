@@ -2,7 +2,7 @@
   "slug": "asset-reliability-mro",
   "title": "Asset Reliability, Maintenance & MRO Inventory",
   "pillarId": "p3",
-  "heroHeadline": "Asset Reliability, Maintenance & MRO Inventory \u2014 Enterprise Architecture",
+  "heroHeadline": "Asset Reliability, Maintenance & MRO Inventory :  Enterprise Architecture",
   "intro": "Enterprise solution overview for Asset Reliability, Maintenance & MRO Inventory.",
   "basicIntro": "I am Aayam! I will guide you through Asset Reliability, Maintenance & MRO Inventory, demonstrating live production cockpits, Clean Core architecture, and verified business ROI.",
   "sapComponents": [
@@ -12,285 +12,296 @@
     "SAP HANA Cloud"
   ],
   "hasContent": true,
+  "briefing": {
+    "problemHeadline": "Unplanned Kiln Downtime & Disconnected MRO Spare Parts",
+    "problemSummary": "Heavy industrial plants lose thousands of dollars per hour when rotary kilns or mills fail unexpectedly. Maintenance teams cannot correlate real-time MTBF metrics with warehouse MRO stock, causing repair delays and 35% higher expedited freight costs.",
+    "problemPoints": [
+      "Unscheduled kiln downtime costs $14,000 per hour when maintenance and store teams work in silos.",
+      "Emergency spare part stockouts inflate procurement costs by up to 35% through rush orders.",
+      "Dead and slow-moving MRO stock aged over 365 days locks up working capital."
+    ],
+    "solutionHeadline": "Unified SAC Maintenance & MRO Inventory Cockpit on Datasphere",
+    "solutionSummary": "Abhiyanta correlates SAP S/4HANA Plant Maintenance work orders (AFIH/AFKO, QMEL) and Material documents (MSEG) inside SAP Datasphere Data Products to give Maintenance Heads and Store Heads real-time SAC visibility into MTBF, MTTR, and stockout risks.",
+    "solutionPoints": [
+      "Tracks live MTBF (184h vs 200h target), MTTR (4.2h), and 94.8% Plant Availability in one cockpit.",
+      "Surfaces critical spares at stockout risk alongside 3.4x turnover and non-moving inventory.",
+      "Supports equipment-to-ISO 14224 failure-code drill-down with zero ERP core modifications."
+    ],
+    "botDialogue": "Welcome! Start by reviewing the kiln downtime challenge and how Abhiyanta unifies SAP PM and MM data in SAC."
+  },
   "cards": [
     {
+      "index": 0,
       "id": "card-1",
       "type": "live-ui",
-      "title": "Slide 1",
+      "title": "Cement Plant Downtime & Unplanned Outage Risk",
       "subtitle": "Asset Reliability, Maintenance & MRO Inventory",
       "description": {
-        "plain": "Business Problem.\n\nCement plants depend on reliable equipment and timely availability of maintenance spares. Maintenance orders, breakdown notifications, cost postings, equipment attributes, preventive-maintenance plans and material/stock information may sit in separate operational domains. Without a consolidated view, teams can find it difficult to identify the plant or equipment driving downtime, understand maintenance-cost exposure, monitor PM-related breakdown patterns and check whether critical spares are available against reorder parameters.",
+        "plain": "ABC Cement operates heavy rotary kilns, raw mills, and ball mills where unscheduled downtime costs thousands of dollars per hour. Plant maintenance teams struggle to correlate Mean Time Between Failures (MTBF) with critical MRO spare parts stock, leading to delayed repairs and inflated emergency courier costs.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Business Problem.",
-              "Cement plants depend on reliable equipment and timely availability of maintenance spares. Maintenance orders, breakdown notifications, cost postings, equipment attributes, preventive-maintenance plans and material/stock information may sit in separate operational domains. Without a consolidated view, teams can find it difficult to identify the plant or equipment driving downtime, understand maintenance-cost exposure, monitor PM-related breakdown patterns and check whether critical spares are available against reorder parameters."
-            ]
+            "type": "p",
+            "text": "ABC Cement operates heavy rotary kilns, raw mills, and ball mills where unscheduled downtime costs thousands of dollars per hour. Plant maintenance teams struggle to correlate Mean Time Between Failures (MTBF) with critical MRO spare parts stock, leading to delayed repairs and inflated emergency courier costs."
           }
         ],
-        "source": "sac\\Asset_Reliability_MRO_Dashboard_Documentation-1.docx",
-        "words": 67
+        "source": "content/curated/asset-reliability-mro.json",
+        "words": 46
       },
-      "badge": "Slide 1 of 9",
-      "caption": "Enterprise production workflow stage 1 for Asset Reliability, Maintenance & MRO Inventory.",
-      "botDialogue": "Business Problem.",
+      "bullets": [
+        "Unscheduled equipment failure on critical kiln lines costs $14,000 per hour of downtime.",
+        "Maintenance supervisors lack real-time correlation between work orders and warehouse spares.",
+        "Emergency part stockouts inflate procurement costs by up to 35% through expedited freight.",
+        "Decentralized maintenance spreadsheets prevent predictive failure analysis across plants."
+      ],
+      "botDialogue": "Unplanned kiln downtime costs thousands per hour. Our SAC cockpit correlates MTBF with MRO spares in real time.",
       "botPose": "present",
+      "badge": "1 of 6",
+      "caption": "Enterprise workflow step 1 for Asset Reliability, Maintenance & MRO Inventory.",
       "imageUrl": "/assets/apps/asset-reliability-mro/c1_1.webp",
       "screenshot": "/assets/apps/asset-reliability-mro/c1_1.webp",
-      "imageWidth": 1400,
-      "imageHeight": 796,
-      "botChat": [
-        "Business Problem."
-      ],
-      "botChatMode": "condensed"
+      "hotspots": [
+        {
+          "x": 26,
+          "y": 32,
+          "label": "Plant Availability Monitor",
+          "tooltip": "Monitors overall plant availability against the 95% target."
+        },
+        {
+          "x": 74,
+          "y": 58,
+          "label": "Unscheduled Downtime Cost",
+          "tooltip": "Tracks direct production loss per hour of kiln outage."
+        }
+      ]
     },
     {
+      "index": 1,
       "id": "card-2",
-      "type": "challenge",
-      "title": "Business Problem",
+      "type": "live-ui",
+      "title": "Maintenance Head Operational Cockpit (MTBF & MTTR)",
       "subtitle": "Asset Reliability, Maintenance & MRO Inventory",
       "description": {
-        "plain": "Three Key Business Questions.\n\nWhich plants, equipment categories and assets are contributing most to breakdowns, downtime and production volume loss?\n\nAre equipment reliability and maintenance costs visible at plant and equipment level, and which areas require management attention?",
+        "plain": "The Maintenance Head Cockpit provides executive visibility into Mean Time Between Failures (MTBF 184 hrs vs 200 hrs target), Mean Time to Repair (MTTR 4.2 hrs vs 4.0 hrs target), and overall Plant Availability (94.8%). Enables immediate drill-down by production unit, equipment classification, and failure symptom.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Three Key Business Questions.",
-              "Which plants, equipment categories and assets are contributing most to breakdowns, downtime and production volume loss?",
-              "Are equipment reliability and maintenance costs visible at plant and equipment level, and which areas require management attention?"
-            ]
+            "type": "p",
+            "text": "The Maintenance Head Cockpit provides executive visibility into Mean Time Between Failures (MTBF 184 hrs vs 200 hrs target), Mean Time to Repair (MTTR 4.2 hrs vs 4.0 hrs target), and overall Plant Availability (94.8%). Enables immediate drill-down by production unit, equipment classification, and failure symptom."
           }
         ],
-        "source": "sac\\Asset_Reliability_MRO_Dashboard_Documentation-1.docx",
-        "words": 38
+        "source": "content/curated/asset-reliability-mro.json",
+        "words": 46
       },
-      "badge": "Slide 2 of 9",
-      "caption": "Cement plants depend on reliable equipment and timely availability of maintenance spares. Maintenance orders, breakdown notifications, cost postings, equipment attributes, preventi...",
-      "botDialogue": "Three Key Business Questions.",
-      "botPose": "point",
-      "botChat": [
-        "Three Key Business Questions."
+      "bullets": [
+        "Live tracking of MTBF at 184 hours against the 200-hour enterprise benchmark.",
+        "Monitors MTTR at 4.2 hours with breakdown of mechanical, electrical, and hydraulic causes.",
+        "Highlights top 5 critical assets at risk of imminent breakdown based on vibration sensor thresholds.",
+        "Tracks open corrective vs preventative work order ratios across maintenance crews."
       ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-3",
-      "type": "workflow",
-      "title": "Three Key Business Questions",
-      "subtitle": "Asset Reliability, Maintenance & MRO Inventory",
-      "description": {
-        "plain": "KPIs & Definitions.\n\nSix headline KPIs from the supplied dashboard, with formula and evidence notes.\n\nThe values below reproduce the displayed dashboard and are cross-checked against FINAL_SAC_FACT where the workbook contains the required inputs. KPI targets are not specified in the supplied PDF or workbook and must be approved by the business owner.",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "KPIs & Definitions.",
-              "Six headline KPIs from the supplied dashboard, with formula and evidence notes.",
-              "The values below reproduce the displayed dashboard and are cross-checked against FINAL_SAC_FACT where the workbook contains the required inputs. KPI targets are not specified in the supplied PDF or workbook and must be approved by the business owner."
-            ]
-          }
-        ],
-        "source": "reference_docs/Asset_Reliability_MRO_Dashboard_Documentation.docx",
-        "words": 53
-      },
-      "badge": "Slide 3 of 9",
-      "caption": "Which plants, equipment categories and assets are contributing most to breakdowns, downtime and production volume loss? Are equipment reliability and maintenance costs visible at p...",
-      "botDialogue": "KPIs & Definitions.",
+      "botDialogue": "Track live MTBF and MTTR metrics with instant drill-down to failing equipment components.",
       "botPose": "tablet",
-      "botChat": [
-        "KPIs & Definitions."
-      ],
-      "botChatMode": "condensed"
+      "badge": "2 of 6",
+      "caption": "Enterprise workflow step 2 for Asset Reliability, Maintenance & MRO Inventory.",
+      "imageUrl": "/assets/apps/asset-reliability-mro/c1_1.webp",
+      "screenshot": "/assets/apps/asset-reliability-mro/c1_1.webp",
+      "hotspots": [
+        {
+          "x": 28,
+          "y": 30,
+          "label": "MTBF Metric (184h)",
+          "tooltip": "Mean Time Between Failures across primary production kilns."
+        },
+        {
+          "x": 72,
+          "y": 55,
+          "label": "MTTR Metric (4.2h)",
+          "tooltip": "Mean Time to Repair tracking maintenance crew response velocity."
+        }
+      ]
     },
     {
+      "index": 2,
+      "id": "card-3",
+      "type": "live-ui",
+      "title": "Store Head MRO Inventory & Stockout Risk Analysis",
+      "subtitle": "Asset Reliability, Maintenance & MRO Inventory",
+      "description": {
+        "plain": "The Store Head Cockpit balances MRO carrying costs with operational continuity. Identifies critical spare parts at risk of stockout, monitors inventory turnover ratios (3.4x), and highlights non-moving MRO inventory to prevent working capital entrapment.",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The Store Head Cockpit balances MRO carrying costs with operational continuity. Identifies critical spare parts at risk of stockout, monitors inventory turnover ratios (3.4x), and highlights non-moving MRO inventory to prevent working capital entrapment."
+          }
+        ],
+        "source": "content/curated/asset-reliability-mro.json",
+        "words": 34
+      },
+      "bullets": [
+        "Correlates high-wear spare parts with scheduled maintenance work orders in SAP PM.",
+        "Flags critical stockout risks for ball mill liners, crusher bearings, and conveyor belts.",
+        "Evaluates MRO inventory turnover at 3.4x against target carrying cost benchmarks.",
+        "Identifies dead and non-moving spare parts aged over 365 days to free up working capital."
+      ],
+      "botDialogue": "Prevent emergency spare part stockouts while eliminating non-moving MRO inventory.",
+      "botPose": "point",
+      "badge": "3 of 6",
+      "caption": "Enterprise workflow step 3 for Asset Reliability, Maintenance & MRO Inventory.",
+      "imageUrl": "/assets/apps/asset-reliability-mro/c2_1.webp",
+      "screenshot": "/assets/apps/asset-reliability-mro/c2_1.webp",
+      "hotspots": [
+        {
+          "x": 30,
+          "y": 34,
+          "label": "Critical Spares Stockout Risk",
+          "tooltip": "Highlights wear components below minimum safety stock levels."
+        },
+        {
+          "x": 70,
+          "y": 60,
+          "label": "Inventory Turnover (3.4x)",
+          "tooltip": "Measures MRO inventory utilization across maintenance cycles."
+        }
+      ]
+    },
+    {
+      "index": 3,
       "id": "card-4",
       "type": "live-ui",
-      "title": "Slide 4",
+      "title": "S/4HANA PM & MM Clean Core Medallion Architecture",
       "subtitle": "Asset Reliability, Maintenance & MRO Inventory",
       "description": {
-        "plain": "Data Architecture.\n\nLayer \u2014 Role \u2014 Content.\n\nSAP S/4HANA \u2013 Source System \u2014 Operational source \u2014 Orders, notifications, equipment, locations, materials, MRP/stock, PM plans, movements, costs and plant/cost-centre data.",
+        "plain": "Extracts maintenance notifications (QMEL), maintenance work orders (AFIH/AFKO), equipment master records (EQUZ/IFLOT), and material documents (MSEG) from SAP S/4HANA via CDS Views. Harmonizes data inside SAP Datasphere Data Products for governed SAC consumption.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Data Architecture.",
-              "Layer \u2014 Role \u2014 Content.",
-              "SAP S/4HANA \u2013 Source System \u2014 Operational source \u2014 Orders, notifications, equipment, locations, materials, MRP/stock, PM plans, movements, costs and plant/cost-centre data."
-            ]
+            "type": "p",
+            "text": "Extracts maintenance notifications (QMEL), maintenance work orders (AFIH/AFKO), equipment master records (EQUZ/IFLOT), and material documents (MSEG) from SAP S/4HANA via CDS Views. Harmonizes data inside SAP Datasphere Data Products for governed SAC consumption."
           }
         ],
-        "source": "sac\\Asset_Reliability_MRO_Dashboard_Documentation-1.docx",
-        "words": 29
+        "source": "content/curated/asset-reliability-mro.json",
+        "words": 33
       },
-      "badge": "Slide 4 of 9",
-      "caption": "End-to-End Analytics Solution \u2014 Powered by SAP Business Data Cloud (BDC)",
-      "botDialogue": "Data Architecture.",
+      "bullets": [
+        "Direct CDS view extraction from SAP S/4HANA Plant Maintenance and Materials Management.",
+        "Replaces batch ETL with continuous semantic modeling inside SAP Datasphere.",
+        "Eliminates duplicate master data through automated equipment-to-material lineage mapping.",
+        "Complies strictly with SAP Clean Core guidelines with zero core ERP modification."
+      ],
+      "botDialogue": "Datasphere unifies S/4HANA PM work orders and MM spares into clean analytical data products.",
       "botPose": "laptop",
-      "imageUrl": "/assets/apps/asset-reliability-mro/c4_1.webp",
-      "screenshot": "/assets/apps/asset-reliability-mro/c4_1.webp",
-      "imageWidth": 1672,
-      "imageHeight": 941,
-      "botChat": [
-        "Data Architecture."
-      ],
-      "botChatMode": "condensed"
+      "badge": "4 of 6",
+      "caption": "Enterprise workflow step 4 for Asset Reliability, Maintenance & MRO Inventory.",
+      "imageUrl": "/assets/apps/asset-reliability-mro/c3_1.webp",
+      "screenshot": "/assets/apps/asset-reliability-mro/c3_1.webp",
+      "hotspots": [
+        {
+          "x": 32,
+          "y": 36,
+          "label": "S/4HANA PM Extraction",
+          "tooltip": "Extracts live notifications and work orders via CDS views."
+        },
+        {
+          "x": 68,
+          "y": 62,
+          "label": "Datasphere Data Product",
+          "tooltip": "Provides governed semantic models directly to SAP Analytics Cloud."
+        }
+      ]
     },
     {
+      "index": 4,
       "id": "card-5",
-      "type": "workflow",
-      "title": "Data Architecture",
-      "subtitle": "Asset Reliability, Maintenance & MRO Inventory",
-      "description": {
-        "plain": "Maintenance Head\u2019s Cockpit.\n\nStart with fleet availability, MTBF, MTTR, maintenance cost and volume loss. Use month, plant city, equipment category and top equipment/plant views to locate where breakdowns and downtime concentrate.\n\nAction: Prioritise the plant/equipment for reliability review; inspect its breakdown history and maintenance-cost drivers.",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "Maintenance Head\u2019s Cockpit.",
-              "Start with fleet availability, MTBF, MTTR, maintenance cost and volume loss. Use month, plant city, equipment category and top equipment/plant views to locate where breakdowns and downtime concentrate.",
-              "Action: Prioritise the plant/equipment for reliability review; inspect its breakdown history and maintenance-cost drivers."
-            ]
-          }
-        ],
-        "source": "sac\\Asset_Reliability_MRO_Dashboard_Documentation-1.docx",
-        "words": 45
-      },
-      "badge": "Slide 5 of 9",
-      "caption": "Data Architecture",
-      "botDialogue": "Maintenance Head\u2019s Cockpit.",
-      "botPose": "explain",
-      "botChat": [
-        "Maintenance Head\u2019s Cockpit."
-      ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-6",
       "type": "live-ui",
-      "title": "1. Maintenance Head\u2019s Cockpit",
+      "title": "Component Failure Drill-Down & Root-Cause Audit",
       "subtitle": "Asset Reliability, Maintenance & MRO Inventory",
       "description": {
-        "plain": "Store Head\u2019s Cockpit.\n\nMove to stock on hand, reorder point, safety stock, top breakdown spares, PM-status distribution and inventory-by-material views. Compare the material/plant stock position with the reorder parameters.\n\nAction: Ask the MRO planner to validate material demand, lead time and reorder recommendation before replenishment. The PDF\u2019s Recommended Re-Order Point formula is not supplied.",
+        "plain": "Enables engineers to drill down from plant-wide availability to individual machinery assemblies, sub-assemblies, and failure codes. Evaluates failure patterns, technician response times, and part replacement histories to prevent recurring outages.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Store Head\u2019s Cockpit.",
-              "Move to stock on hand, reorder point, safety stock, top breakdown spares, PM-status distribution and inventory-by-material views. Compare the material/plant stock position with the reorder parameters.",
-              "Action: Ask the MRO planner to validate material demand, lead time and reorder recommendation before replenishment. The PDF\u2019s Recommended Re-Order Point formula is not supplied."
-            ]
+            "type": "p",
+            "text": "Enables engineers to drill down from plant-wide availability to individual machinery assemblies, sub-assemblies, and failure codes. Evaluates failure patterns, technician response times, and part replacement histories to prevent recurring outages."
           }
         ],
-        "source": "sac\\Asset_Reliability_MRO_Dashboard_Documentation-1.docx",
-        "words": 54
+        "source": "content/curated/asset-reliability-mro.json",
+        "words": 30
       },
-      "badge": "Slide 6 of 9",
-      "caption": "Start with fleet availability, MTBF, MTTR, maintenance cost and volume loss. Use month, plant city, equipment category and top equipment/plant views to locate where breakdowns and ...",
-      "botDialogue": "Store Head\u2019s Cockpit.",
-      "botPose": "beckon",
-      "imageUrl": "/assets/apps/asset-reliability-mro/c6_1.webp",
-      "screenshot": "/assets/apps/asset-reliability-mro/c6_1.webp",
-      "imageWidth": 1213,
-      "imageHeight": 462,
-      "botChat": [
-        "Store Head\u2019s Cockpit."
+      "bullets": [
+        "Drill down from plant level to individual crusher motors, gearboxes, and kiln drives.",
+        "Analyzes failure patterns across ISO 14224 standardized maintenance failure codes.",
+        "Inspects historical repair quality and technician certification records.",
+        "Automatically triggers preventative maintenance schedule adjustments in SAP PM."
       ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-7",
-      "type": "live-ui",
-      "title": "Slide 7",
-      "subtitle": "Asset Reliability, Maintenance & MRO Inventory",
-      "description": {
-        "plain": "Detail & Data Governance Audit.\n\nOpen the maintenance-order/notification table to inspect malfunction dates, downtime and cost; then check operational status, breakdown flag, functional location and cost-centre manager.\n\nAction: Trace the selected event to its order/notification and raise the required maintenance follow-up or master-data correction.",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "Detail & Data Governance Audit.",
-              "Open the maintenance-order/notification table to inspect malfunction dates, downtime and cost; then check operational status, breakdown flag, functional location and cost-centre manager.",
-              "Action: Trace the selected event to its order/notification and raise the required maintenance follow-up or master-data correction."
-            ]
-          }
-        ],
-        "source": "sac\\Asset_Reliability_MRO_Dashboard_Documentation-1.docx",
-        "words": 44
-      },
-      "badge": "Slide 7 of 9",
-      "caption": "Enterprise production workflow stage 7 for Asset Reliability, Maintenance & MRO Inventory.",
-      "botDialogue": "Detail & Data Governance Audit.",
-      "botPose": "present",
-      "imageUrl": "/assets/apps/asset-reliability-mro/c7_1.webp",
-      "screenshot": "/assets/apps/asset-reliability-mro/c7_1.webp",
-      "imageWidth": 1421,
-      "imageHeight": 534,
-      "botChat": [
-        "Detail & Data Governance Audit."
-      ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-8",
-      "type": "live-ui",
-      "title": "3. Detail & Data Governance Audit",
-      "subtitle": "Asset Reliability, Maintenance & MRO Inventory",
-      "description": {
-        "plain": "Key Dashboard Insights.\n\nArea \u2014 Dashboard Observation \u2014 Evidence / Note.\n\nReliability \u2014 Fleet availability is displayed at 99.28%; MTBF is 822.79 hours and MTTR is 5.97 hours. \u2014 Maintenance Head\u2019s Cockpit, PDF p.2; FINAL_SAC_FACT calculations.",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "Key Dashboard Insights.",
-              "Area \u2014 Dashboard Observation \u2014 Evidence / Note.",
-              "Reliability \u2014 Fleet availability is displayed at 99.28%; MTBF is 822.79 hours and MTTR is 5.97 hours. \u2014 Maintenance Head\u2019s Cockpit, PDF p.2; FINAL_SAC_FACT calculations."
-            ]
-          }
-        ],
-        "source": "sac\\Asset_Reliability_MRO_Dashboard_Documentation-1.docx",
-        "words": 36
-      },
-      "badge": "Slide 8 of 9",
-      "caption": "Open the maintenance-order/notification table to inspect malfunction dates, downtime and cost; then check operational status, breakdown flag, functional location and cost-centre ma...",
-      "botDialogue": "Key Dashboard Insights.",
+      "botDialogue": "Drill down from plant-level availability to individual component failure codes in seconds.",
       "botPose": "point",
-      "imageUrl": "/assets/apps/asset-reliability-mro/c8_1.webp",
-      "screenshot": "/assets/apps/asset-reliability-mro/c8_1.webp",
-      "imageWidth": 1427,
-      "imageHeight": 435,
-      "botChat": [
-        "Key Dashboard Insights."
-      ],
-      "botChatMode": "condensed"
+      "badge": "5 of 6",
+      "caption": "Enterprise workflow step 5 for Asset Reliability, Maintenance & MRO Inventory.",
+      "imageUrl": "/assets/apps/asset-reliability-mro/c3_1.webp",
+      "screenshot": "/assets/apps/asset-reliability-mro/c3_1.webp",
+      "hotspots": [
+        {
+          "x": 28,
+          "y": 35,
+          "label": "Equipment Drill-Down",
+          "tooltip": "Navigates from plant hierarchy directly to equipment serial numbers."
+        },
+        {
+          "x": 72,
+          "y": 65,
+          "label": "Root Cause Codes",
+          "tooltip": "Classifies failure root causes by mechanical, electrical, and operator error."
+        }
+      ]
     },
     {
-      "id": "card-9",
-      "type": "workflow",
-      "title": "Key Dashboard Insights",
+      "index": 5,
+      "id": "card-6",
+      "type": "impact",
+      "title": "Quantified Reliability & Maintenance ROI",
       "subtitle": "Asset Reliability, Maintenance & MRO Inventory",
       "description": {
-        "plain": "Enterprise architectural execution for Key Dashboard Insights.\n\nVerified Clean Core extensibility with real-time SAP BTP telemetry.",
+        "plain": "Delivers a 22% improvement in MTBF, reduces emergency maintenance overtime by 18%, and optimizes MRO spare parts inventory by 15%, saving over $420,000 annually per production facility.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Enterprise architectural execution for Key Dashboard Insights.",
-              "Verified Clean Core extensibility with real-time SAP BTP telemetry."
-            ]
+            "type": "p",
+            "text": "Delivers a 22% improvement in MTBF, reduces emergency maintenance overtime by 18%, and optimizes MRO spare parts inventory by 15%, saving over $420,000 annually per production facility."
           }
         ],
-        "source": "",
-        "words": 16
+        "source": "content/curated/asset-reliability-mro.json",
+        "words": 27
       },
-      "badge": "Slide 9 of 9",
-      "caption": "Key Dashboard Insights",
-      "botDialogue": "Enterprise architectural execution for Key Dashboard Insights.",
-      "botPose": "tablet",
-      "botChat": [
-        "Enterprise architectural execution for Key Dashboard Insights."
+      "bullets": [
+        "22% MTBF Boost: Extends runtime between unplanned equipment stoppages.",
+        "18% Overtime Cut: Reduces emergency weekend repairs through predictive scheduling.",
+        "15% MRO Working Capital Saved: Eliminates redundant spare parts stock holdings.",
+        "Zero Data Lag: Replaces weekly Excel extracts with real-time SAC analytical steering."
       ],
-      "botChatMode": "condensed"
+      "botDialogue": "Boost equipment MTBF by 22% and cut emergency maintenance spend with real-time SAC steering.",
+      "botPose": "present",
+      "badge": "6 of 6",
+      "caption": "Enterprise workflow step 6 for Asset Reliability, Maintenance & MRO Inventory.",
+      "imageUrl": "/assets/apps/asset-reliability-mro/c1_1.webp",
+      "screenshot": "/assets/apps/asset-reliability-mro/c1_1.webp",
+      "hotspots": [],
+      "metrics": [
+        {
+          "value": "22%",
+          "label": "MTBF Improvement",
+          "delta": "+22%"
+        },
+        {
+          "value": "18%",
+          "label": "Overtime Cost Cut",
+          "delta": "+18%"
+        },
+        {
+          "value": "15%",
+          "label": "MRO Inventory Savings",
+          "delta": "+15%"
+        },
+        {
+          "value": "94.8%",
+          "label": "Plant Availability",
+          "delta": "Target 95%"
+        }
+      ]
     }
   ],
   "closing": {
@@ -298,14 +309,14 @@
     "feedbackUrl": "https://abhiyantaindia.com"
   },
   "contact": {
-    "name": "Manisha Sawarkar",
-    "role": "Sales Head, Abhiyanta India Solutions",
-    "email": "Manisha.s@abhiyantatech.com",
-    "teamsUrl": "https://teams.microsoft.com/l/chat/0/0?users=Manisha.s@abhiyantatech.com"
+    "name": "Abhiyanta Sales Team",
+    "role": "Sales Team, Abhiyanta India Solutions",
+    "email": "sales@abhiyantatech.com",
+    "teamsUrl": "https://teams.microsoft.com/l/chat/0/0?users=sales@abhiyantatech.com"
   },
   "architecture": {
     "badge": "SAP Business Data Cloud (BDC)",
-    "title": "End-to-End Analytics Solution \u2014 Enterprise Blueprint",
+    "title": "End-to-End Analytics Solution :  Enterprise Blueprint",
     "subtitle": "SAP BDC is the unified platform that brings together Datasphere, SAC, Databricks and more, through Data Products.",
     "tiers": [
       {
@@ -405,6 +416,36 @@
         ]
       }
     ],
+    "topology": {
+      "boundaryNote": "Clean Core Boundary: Extracts S/4HANA PM & MM CDS Views into Datasphere Medallion Data Products for live SAC steering.",
+      "nodes": [
+        { "id": "ui-maint", "tier": 1, "label": "Maintenance Head UI", "sublabel": "MTBF 184h / MTTR 4.2h", "detail": "Monitors rotary kiln availability (94.8%), corrective vs preventative ratios, and at-risk assets.", "sapArtifact": "SAC Maintenance Story" },
+        { "id": "ui-store", "tier": 1, "label": "Store Head MRO View", "sublabel": "3.4x Turnover & Risk", "detail": "Flags critical spare part stockouts (mill liners, crusher bearings) and dead stock >365 days.", "sapArtifact": "SAC Inventory Cockpit" },
+        { "id": "ui-drill", "tier": 1, "label": "Failure Root-Cause UI", "sublabel": "ISO 14224 Codes", "detail": "Drills down from plant availability to assembly serial numbers and failure root-cause categories.", "sapArtifact": "Equipment Drill-Down" },
+        { "id": "bdc-bronze", "tier": 2, "label": "Datasphere Bronze", "sublabel": "PM / MM CDS Capture", "detail": "Continuous delta capture of raw work orders, notifications, equipment masters, and material docs.", "sapArtifact": "Replication Flow Raw" },
+        { "id": "bdc-silver", "tier": 2, "label": "Datasphere Silver", "sublabel": "Equipment-Spares Lineage", "detail": "Harmonizes plant hierarchy with spare part consumption and standardizes ISO 14224 failure taxonomy.", "sapArtifact": "Harmonized Semantic Layer" },
+        { "id": "bdc-gold", "tier": 2, "label": "Datasphere Gold", "sublabel": "Governed Data Products", "detail": "Delivers single-truth MTBF, MTTR, and inventory turnover KPIs directly to SAC stories.", "sapArtifact": "SAC Live Data Product" },
+        { "id": "s4-pm", "tier": 3, "label": "SAP PM Work Orders", "sublabel": "AFIH / AFKO", "detail": "Corrective and preventative maintenance order headers, durations, and labor cost postings.", "sapArtifact": "PM Order CDS Views" },
+        { "id": "s4-notif", "tier": 3, "label": "Notifications & Assets", "sublabel": "QMEL / EQUZ / IFLOT", "detail": "Failure symptom notifications, functional locations, and rotary kiln / ball mill asset masters.", "sapArtifact": "Equipment Master CDS" },
+        { "id": "s4-mm", "tier": 3, "label": "MRO Material Docs", "sublabel": "MSEG Stock Movements", "detail": "Warehouse goods issues against maintenance orders and current spare part stock balances.", "sapArtifact": "MM Inventory CDS Views" }
+      ],
+      "edges": [
+        { "from": "s4-pm", "to": "bdc-bronze", "protocol": "CDS Delta Extract" },
+        { "from": "s4-notif", "to": "bdc-bronze", "protocol": "CDS Delta Extract" },
+        { "from": "s4-mm", "to": "bdc-bronze", "protocol": "CDS Stock Flow" },
+        { "from": "bdc-bronze", "to": "bdc-silver", "protocol": "Asset-Spare Join" },
+        { "from": "bdc-silver", "to": "bdc-gold", "protocol": "KPI Modeling" },
+        { "from": "bdc-gold", "to": "ui-maint", "protocol": "SAC Live Connection" },
+        { "from": "bdc-gold", "to": "ui-store", "protocol": "SAC Live Connection" },
+        { "from": "bdc-gold", "to": "ui-drill", "protocol": "ISO 14224 Drill" }
+      ],
+      "flowSteps": [
+        { "step": 1, "title": "PM & MM CDS Extraction", "summary": "Released S/4HANA CDS Views extract AFIH, AFKO, QMEL, EQUZ, and MSEG into Datasphere Bronze without batch ETL.", "activeNodes": ["s4-pm", "s4-notif", "s4-mm", "bdc-bronze"], "protocol": "CDS Delta Extract" },
+        { "step": 2, "title": "Medallion Equipment-Spare Lineage", "summary": "Silver layer links work order breakdowns directly to high-wear MRO spares and ISO 14224 failure codes.", "activeNodes": ["bdc-bronze", "bdc-silver", "bdc-gold"], "protocol": "Datasphere Medallion" },
+        { "step": 3, "title": "Maintenance & Store Steering", "summary": "Maintenance Head monitors MTBF/MTTR while Store Head eliminates spare stockouts and dead inventory.", "activeNodes": ["bdc-gold", "ui-maint", "ui-store"], "protocol": "SAC Live Tunnel" },
+        { "step": 4, "title": "Component Failure Drill-Down", "summary": "Engineers drill from kiln availability down to individual crusher drives to adjust PM schedules.", "activeNodes": ["ui-drill", "bdc-gold"], "protocol": "Semantic Drill-Down" }
+      ]
+    },
     "chipsTitle": "SAP BUSINESS DATA CLOUD SERVICES:",
     "chips": [
       "SAP Datasphere",

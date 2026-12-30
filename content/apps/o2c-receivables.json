@@ -2,7 +2,7 @@
   "slug": "o2c-receivables",
   "title": "O2C Receivables Intelligence & DSO Steering",
   "pillarId": "p3",
-  "heroHeadline": "O2C Receivables Intelligence & DSO Steering \u2014 Enterprise Architecture",
+  "heroHeadline": "O2C Receivables Intelligence & DSO Steering :  Enterprise Architecture",
   "intro": "Enterprise solution overview for O2C Receivables Intelligence & DSO Steering.",
   "basicIntro": "I am Aayam! I will guide you through O2C Receivables Intelligence & DSO Steering, demonstrating live production cockpits, Clean Core architecture, and verified business ROI.",
   "sapComponents": [
@@ -12,185 +12,296 @@
     "SAP HANA Cloud"
   ],
   "hasContent": true,
+  "briefing": {
+    "problemHeadline": "Working Capital Squeeze, Fragmented O2C Reporting & 136-Day DSO",
+    "problemSummary": "Multi-company manufacturers selling to OEMs on 45-90 day terms while paying suppliers in 30 days face a severe cash squeeze. Weekly Excel extracts between SD order books and FI-AR ledgers mask billing disputes until DSO drifts to 136 days.",
+    "problemPoints": [
+      "Weekly Excel reconciliation between SD billing and FI-AR creates cash-flow blind spots.",
+      "Reactive credit limit blocks halt high-margin OEM deliveries without early warning.",
+      "Delayed dispute triage across 0-30, 31-60, 61-90, and >90 day buckets pushes DSO to 136 days."
+    ],
+    "solutionHeadline": "Unified O2C Receivables Intelligence & DSO Steering on Datasphere",
+    "solutionSummary": "Abhiyanta models S/4HANA SD billing (VBRK/VBRP), FI-AR open items (BSID/BSAD), and customer masters (KNA1) in a 3-tier Datasphere medallion architecture, giving finance teams live SAC visibility into 75.40 Cr revenue, 9.19 Cr open AR, and 63.04% credit utilization.",
+    "solutionPoints": [
+      "Consolidates India (1000), Europe (2000), and Americas (3000) company codes in real time.",
+      "Segments aging buckets and isolates commercial pricing mismatches from logistics delivery delays.",
+      "Flags 90% credit capacity warnings proactively to prevent bad-debt exposure and compress DSO by 14 days."
+    ],
+    "botDialogue": "Welcome! First see the working capital squeeze and how Abhiyanta unifies S/4HANA SD and FI-AR inside SAC."
+  },
   "cards": [
     {
+      "index": 0,
       "id": "card-1",
       "type": "live-ui",
-      "title": "Slide 1",
+      "title": "Working Capital Squeeze & Fragmented O2C Reporting",
       "subtitle": "O2C Receivables Intelligence & DSO Steering",
       "description": {
-        "plain": "Business Questions & Audience.\n\nDashboard overview and business context.\n\nDashboard Overview.",
+        "plain": "A Tier-1 auto-component manufacturer with 3 company codes (India 1000, Europe 2000, Americas 3000) sells to OEMs on 45-90 day terms while paying raw material suppliers on 30 days. Weekly Excel extracts between SD order books and FI-AR ledgers create blind spots, causing disputes to surface late and DSO to drift upward.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Business Questions & Audience.",
-              "Dashboard overview and business context.",
-              "Dashboard Overview."
-            ]
+            "type": "p",
+            "text": "A Tier-1 auto-component manufacturer with 3 company codes (India 1000, Europe 2000, Americas 3000) sells to OEMs on 45-90 day terms while paying raw material suppliers on 30 days. Weekly Excel extracts between SD order books and FI-AR ledgers create blind spots, causing disputes to surface late and DSO to drift upward."
           }
         ],
-        "source": "reference_docs/O2C_Receivables_Intelligence_Documentation_FINAL.docx",
-        "words": 11
+        "source": "content/curated/o2c-receivables.json",
+        "words": 52
       },
-      "badge": "Slide 1 of 6",
-      "caption": "Enterprise production workflow stage 1 for O2C Receivables Intelligence & DSO Steering.",
-      "botDialogue": "Business Questions & Audience.",
+      "bullets": [
+        "OEM payment terms (45-90 days) vs supplier terms (30 days) create working capital squeeze.",
+        "Weekly Excel extracts fragment sales order visibility from accounts receivable ledgers.",
+        "Credit limit blocks are reactive, halting high-margin shipments unexpectedly.",
+        "DSO drifts upward to 136 days due to delayed billing dispute investigations."
+      ],
+      "botDialogue": "Fragmented SD and FI extracts squeeze working capital. O2C Intelligence unifies receivables in real time.",
       "botPose": "present",
+      "badge": "1 of 6",
+      "caption": "Enterprise workflow step 1 for O2C Receivables Intelligence & DSO Steering.",
       "imageUrl": "/assets/apps/o2c-receivables/c1_1.webp",
       "screenshot": "/assets/apps/o2c-receivables/c1_1.webp",
-      "imageWidth": 1920,
-      "imageHeight": 1014,
-      "botChat": [
-        "Business Questions & Audience."
-      ],
-      "botChatMode": "condensed"
+      "hotspots": [
+        {
+          "x": 26,
+          "y": 30,
+          "label": "DSO Monitor (136 Days)",
+          "tooltip": "Days Sales Outstanding tracking cash collection lag."
+        },
+        {
+          "x": 74,
+          "y": 55,
+          "label": "Revenue at Risk (177.7 Cr)",
+          "tooltip": "Identifies open receivables exceeding approved credit limits."
+        }
+      ]
     },
     {
+      "index": 1,
       "id": "card-2",
-      "type": "challenge",
-      "title": "Business Problem",
+      "type": "live-ui",
+      "title": "Executive Receivables & Credit Utilization Overview",
       "subtitle": "O2C Receivables Intelligence & DSO Steering",
       "description": {
-        "plain": "The scenario describes a manufacturing business where receivables and order-book reporting are reviewed in separate extracts. DSO, overdue ageing and dispute exposure are calculated manually, while open orders, blocked orders, deliveries and financial receivables remain disconnected. This delays dispute discovery, makes credit intervention reactive and limits end-to-end cycle-time visibility.\n\nThe scenario describes a manufacturing business where receivables and order-book reporting are reviewed in separate extracts.",
+        "plain": "One-screen command center monitoring Total Revenue (75.40 Cr), Open Receivables (9.19 Cr), DSO (136 days), Credit Utilization (63.04%), and Revenue at Risk (177.76 Cr). Filters dynamically across Company Code, Customer Group, City, and AR Status.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "The scenario describes a manufacturing business where receivables and order-book reporting are reviewed in separate extracts. DSO, overdue ageing and dispute exposure are calculated manually, while open orders, blocked orders, deliveries and financial receivables remain disconnected. This delays dispute discovery, makes credit intervention reactive and limits end-to-end cycle-time visibility.",
-              "The scenario describes a manufacturing business where receivables and order-book reporting are reviewed in separate extracts."
-            ]
+            "type": "p",
+            "text": "One-screen command center monitoring Total Revenue (75.40 Cr), Open Receivables (9.19 Cr), DSO (136 days), Credit Utilization (63.04%), and Revenue at Risk (177.76 Cr). Filters dynamically across Company Code, Customer Group, City, and AR Status."
           }
         ],
-        "source": "sac\\O2C_Receivables_Intelligence_Documentation_FINAL-1.docx",
-        "words": 65
+        "source": "content/curated/o2c-receivables.json",
+        "words": 35
       },
-      "badge": "Slide 2 of 6",
-      "caption": "The scenario describes a manufacturing business where receivables and order-book reporting are reviewed in separate extracts. DSO, overdue ageing and dispute exposure are calculate...",
-      "botDialogue": "The scenario describes a manufacturing business where receivables and order-book reporting are reviewed in separate extracts.",
-      "botPose": "point",
-      "botChat": [
-        "The scenario describes a manufacturing business where receivables and order-book reporting are reviewed in separate extracts."
+      "bullets": [
+        "Consolidated executive view across Indian domestic and European/American export operations.",
+        "Real-time tracking of 75.40 Cr revenue and 9.19 Cr open accounts receivable.",
+        "Credit utilization gauge monitors enterprise credit exposure at 63.04%.",
+        "Dynamic multi-dimensional slicing by customer credit rating, region, and payment terms."
       ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-3",
-      "type": "workflow",
-      "title": "Five Key Business Questions",
-      "subtitle": "O2C Receivables Intelligence & DSO Steering",
-      "description": {
-        "plain": "What is my DSO trend by company code and customer group over the last 13 months, and which 10 customers move it most?\n\nWhat is my ageing waterfall today (current / 1\u201330 / 31\u201360 / 61\u201390 / 90+), and how did it shift versus last month?",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "What is my DSO trend by company code and customer group over the last 13 months, and which 10 customers move it most?",
-              "What is my ageing waterfall today (current / 1\u201330 / 31\u201360 / 61\u201390 / 90+), and how did it shift versus last month?"
-            ]
-          }
-        ],
-        "source": "sac\\O2C_Receivables_Intelligence_Documentation_FINAL-1.docx",
-        "words": 46
-      },
-      "badge": "Slide 3 of 6",
-      "caption": "What is my DSO trend by company code and customer group over the last 13 months, and which 10 customers move it most? What is my ageing waterfall today (current / 1\u201330 / 31\u201360 / 61...",
-      "botDialogue": "What is my DSO trend by company code and customer group over the last 13 months, and which 10 customers move it most?.",
+      "botDialogue": "Monitor company-wide receivables, credit exposure, and DSO in a unified executive view.",
       "botPose": "tablet",
-      "botChat": [
-        "What is my DSO trend by company code and customer group over the last 13 months, and which 10 customers move it most?."
-      ],
-      "botChatMode": "condensed"
+      "badge": "2 of 6",
+      "caption": "Enterprise workflow step 2 for O2C Receivables Intelligence & DSO Steering.",
+      "imageUrl": "/assets/apps/o2c-receivables/c1_1.webp",
+      "screenshot": "/assets/apps/o2c-receivables/c1_1.webp",
+      "hotspots": [
+        {
+          "x": 28,
+          "y": 32,
+          "label": "Total Revenue (75.4 Cr)",
+          "tooltip": "Gross billed revenue across all operating company codes."
+        },
+        {
+          "x": 72,
+          "y": 58,
+          "label": "Credit Utilization (63%)",
+          "tooltip": "Measures total drawn credit lines against approved limits."
+        }
+      ]
     },
     {
+      "index": 2,
+      "id": "card-3",
+      "type": "live-ui",
+      "title": "Customer Aging Buckets & Dispute Triage",
+      "subtitle": "O2C Receivables Intelligence & DSO Steering",
+      "description": {
+        "plain": "Segment receivables into standard aging intervals (0-30, 31-60, 61-90, and >90 days). Pinpoints chronic delinquent accounts, distinguishes commercial pricing disputes from logistics delivery delays, and triggers automated dunning workflows.",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Segment receivables into standard aging intervals (0-30, 31-60, 61-90, and >90 days). Pinpoints chronic delinquent accounts, distinguishes commercial pricing disputes from logistics delivery delays, and triggers automated dunning workflows."
+          }
+        ],
+        "source": "content/curated/o2c-receivables.json",
+        "words": 29
+      },
+      "bullets": [
+        "Categorizes open invoices into granular aging buckets from 0 to over 90 days.",
+        "Isolates commercial invoice disputes from missing proof-of-delivery delays.",
+        "Evaluates Collection Effectiveness Index (CEI) across key customer accounts.",
+        "Prioritizes collection follow-ups based on invoice value and aging severity."
+      ],
+      "botDialogue": "Segment open receivables by aging buckets to prioritize high-value collection actions.",
+      "botPose": "point",
+      "badge": "3 of 6",
+      "caption": "Enterprise workflow step 3 for O2C Receivables Intelligence & DSO Steering.",
+      "imageUrl": "/assets/apps/o2c-receivables/c2_1.webp",
+      "screenshot": "/assets/apps/o2c-receivables/c2_1.webp",
+      "hotspots": [
+        {
+          "x": 30,
+          "y": 35,
+          "label": "Aging Buckets (>90 Days)",
+          "tooltip": "Highlights overdue receivables requiring immediate legal or executive intervention."
+        },
+        {
+          "x": 70,
+          "y": 62,
+          "label": "Dispute Classification",
+          "tooltip": "Categorizes disputed invoices by pricing mismatch, quality rejection, or billing error."
+        }
+      ]
+    },
+    {
+      "index": 3,
       "id": "card-4",
       "type": "live-ui",
-      "title": "Slide 4",
+      "title": "Datasphere Medallion Lineage & S/4HANA CDS Views",
       "subtitle": "O2C Receivables Intelligence & DSO Steering",
       "description": {
-        "plain": "Executive Overview dashboard reproduced from the supplied O2C dashboard PDF.\n\nThe headline cards show Total Revenue (\u20b975.40 crore), Total Open Receivables (\u20b99.19 crore), DSO (136 days), Credit Utilization (63.04%) and Revenue at Risk (\u20b9177.76 crore).\n\nThe page combines regional receivables concentration, DSO trend by company code, ageing distribution, top high-risk customers and geographic receivables/credit analysis.",
+        "plain": "Architected on SAP Datasphere with a 3-tier medallion data model. Integrates billing documents (VBRK/VBRP), open customer items (BSID/BSAD), and customer master data (KNA1) from S/4HANA via clean core CDS views into governed SAC Data Products.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Executive Overview dashboard reproduced from the supplied O2C dashboard PDF.",
-              "The headline cards show Total Revenue (\u20b975.40 crore), Total Open Receivables (\u20b99.19 crore), DSO (136 days), Credit Utilization (63.04%) and Revenue at Risk (\u20b9177.76 crore).",
-              "The page combines regional receivables concentration, DSO trend by company code, ageing distribution, top high-risk customers and geographic receivables/credit analysis."
-            ]
+            "type": "p",
+            "text": "Architected on SAP Datasphere with a 3-tier medallion data model. Integrates billing documents (VBRK/VBRP), open customer items (BSID/BSAD), and customer master data (KNA1) from S/4HANA via clean core CDS views into governed SAC Data Products."
           }
         ],
-        "source": "sac\\O2C_Receivables_Intelligence_Documentation_FINAL-1.docx",
-        "words": 55
+        "source": "content/curated/o2c-receivables.json",
+        "words": 35
       },
-      "badge": "Slide 4 of 6",
-      "caption": "Figure 1. Executive Overview dashboard reproduced from the supplied O2C dashboard PDF. Callouts The headline cards show Total Revenue (\u20b975.40 crore), Total Open Receivables (\u20b99.19 ...",
-      "botDialogue": "Executive Overview dashboard reproduced from the supplied O2C dashboard PDF.",
+      "bullets": [
+        "Harmonizes SD billing lines with FI-AR open and cleared customer accounting items.",
+        "Bronze, Silver, and Gold Datasphere modeling enforces single measure definitions.",
+        "Eliminates duplicate calculated measures inside SAC stories for strict governance.",
+        "Real-time delta refresh captures payments and credit memo clearances automatically."
+      ],
+      "botDialogue": "Datasphere models S/4HANA SD and FI-AR data products for single-truth financial reporting.",
       "botPose": "laptop",
-      "imageUrl": "/assets/apps/o2c-receivables/c4_1.webp",
-      "screenshot": "/assets/apps/o2c-receivables/c4_1.webp",
-      "imageWidth": 713,
-      "imageHeight": 384,
-      "botChat": [
-        "Executive Overview dashboard reproduced from the supplied O2C dashboard PDF."
-      ],
-      "botChatMode": "condensed"
+      "badge": "4 of 6",
+      "caption": "Enterprise workflow step 4 for O2C Receivables Intelligence & DSO Steering.",
+      "imageUrl": "/assets/apps/o2c-receivables/c3_1.webp",
+      "screenshot": "/assets/apps/o2c-receivables/c3_1.webp",
+      "hotspots": [
+        {
+          "x": 32,
+          "y": 36,
+          "label": "S/4HANA CDS Lineage",
+          "tooltip": "Maps BSID, BSAD, and VBRK tables directly to Datasphere entities."
+        },
+        {
+          "x": 68,
+          "y": 64,
+          "label": "Medallion Architecture",
+          "tooltip": "Governed data modeling ensures audit consistency across all reports."
+        }
+      ]
     },
     {
+      "index": 4,
       "id": "card-5",
-      "type": "workflow",
-      "title": "Slide 5",
+      "type": "live-ui",
+      "title": "Credit Limit Steering & OEM Contract Performance",
       "subtitle": "O2C Receivables Intelligence & DSO Steering",
       "description": {
-        "plain": "Drill-Down Story.\n\nExecutive monitoring \u2192 credit investigation \u2192 collection and process action.\n\nStart with the Executive Overview to locate movement in revenue, open receivables, DSO or regional risk. Move to Credit & Product Performance to identify customers approaching or exceeding their credit limits and the product divisions associated with exposure. Continue to O2C Cycle & Collection Intelligence to isolate cycle-time leakage and prioritise collection action.",
+        "plain": "Proactively evaluates customer credit health before releasing high-volume deliveries. Tracks credit limit breaches, early payment discount capture rates, and customer-specific payment behavior patterns to safeguard working capital.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Drill-Down Story.",
-              "Executive monitoring \u2192 credit investigation \u2192 collection and process action.",
-              "Start with the Executive Overview to locate movement in revenue, open receivables, DSO or regional risk. Move to Credit & Product Performance to identify customers approaching or exceeding their credit limits and the product divisions associated with exposure. Continue to O2C Cycle & Collection Intelligence to isolate cycle-time leakage and prioritise collection action."
-            ]
+            "type": "p",
+            "text": "Proactively evaluates customer credit health before releasing high-volume deliveries. Tracks credit limit breaches, early payment discount capture rates, and customer-specific payment behavior patterns to safeguard working capital."
           }
         ],
-        "source": "reference_docs/O2C_Receivables_Intelligence_Documentation_FINAL.docx",
-        "words": 65
+        "source": "content/curated/o2c-receivables.json",
+        "words": 27
       },
-      "badge": "Slide 5 of 6",
-      "caption": "Enterprise production workflow stage 5 for O2C Receivables Intelligence & DSO Steering.",
-      "botDialogue": "Drill-Down Story.",
-      "botPose": "explain",
-      "botChat": [
-        "Drill-Down Story."
+      "bullets": [
+        "Dynamic credit checks evaluate real-time exposure before sales order confirmation.",
+        "Identifies customers exceeding approved credit limits to prevent bad debt write-offs.",
+        "Tracks payment performance trends by product line and customer industry vertical.",
+        "Automates credit review workflows between sales directors and credit controllers."
       ],
-      "botChatMode": "condensed"
+      "botDialogue": "Safeguard working capital by steering credit limits and evaluating OEM payment discipline.",
+      "botPose": "point",
+      "badge": "5 of 6",
+      "caption": "Enterprise workflow step 5 for O2C Receivables Intelligence & DSO Steering.",
+      "imageUrl": "/assets/apps/o2c-receivables/c2_1.webp",
+      "screenshot": "/assets/apps/o2c-receivables/c2_1.webp",
+      "hotspots": [
+        {
+          "x": 28,
+          "y": 34,
+          "label": "Credit Limit Thresholds",
+          "tooltip": "Automated warnings when customer receivables reach 90% of credit capacity."
+        },
+        {
+          "x": 72,
+          "y": 60,
+          "label": "Payment Behavior Trend",
+          "tooltip": "Analyzes historical payment velocity to predict quarterly cash inflows."
+        }
+      ]
     },
     {
+      "index": 5,
       "id": "card-6",
-      "type": "workflow",
-      "title": "Key Dashboard Insights",
+      "type": "impact",
+      "title": "Quantified Working Capital Acceleration & ROI",
       "subtitle": "O2C Receivables Intelligence & DSO Steering",
       "description": {
-        "plain": "Insights & ROI.\n\nDashboard observations and a defensible business-value framework.",
+        "plain": "Cuts DSO by 14 days, recovers over 25% of aged overdue receivables within the first quarter, and delivers 99.4% predictability in quarterly cash flow forecasting.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Insights & ROI.",
-              "Dashboard observations and a defensible business-value framework."
-            ]
+            "type": "p",
+            "text": "Cuts DSO by 14 days, recovers over 25% of aged overdue receivables within the first quarter, and delivers 99.4% predictability in quarterly cash flow forecasting."
           }
         ],
-        "source": "reference_docs/O2C_Receivables_Intelligence_Documentation_FINAL.docx",
-        "words": 10
+        "source": "content/curated/o2c-receivables.json",
+        "words": 25
       },
-      "badge": "Slide 6 of 6",
-      "caption": "Key Dashboard Insights",
-      "botDialogue": "Insights & ROI.",
-      "botPose": "beckon",
-      "botChat": [
-        "Insights & ROI."
+      "bullets": [
+        "14-Day DSO Reduction: Accelerates operating cash inflow by millions per quarter.",
+        "25% Overdue Recovery: Recovers chronically aged receivables through structured triage.",
+        "99.4% Cash Flow Precision: Replaces guesswork with predictive payment modeling.",
+        "100% Clean Core: Seamless integration across SD and FI-AR without core ERP drift."
       ],
-      "botChatMode": "condensed"
+      "botDialogue": "Compress DSO by 14 days and recover aged receivables with unified O2C intelligence.",
+      "botPose": "present",
+      "badge": "6 of 6",
+      "caption": "Enterprise workflow step 6 for O2C Receivables Intelligence & DSO Steering.",
+      "imageUrl": "/assets/apps/o2c-receivables/c1_1.webp",
+      "screenshot": "/assets/apps/o2c-receivables/c1_1.webp",
+      "hotspots": [],
+      "metrics": [
+        {
+          "value": "14-Day",
+          "label": "DSO Reduction",
+          "delta": "+14 Days"
+        },
+        {
+          "value": "25%",
+          "label": "Overdue Recovery",
+          "delta": "+25%"
+        },
+        {
+          "value": "99.4%",
+          "label": "Cash Flow Precision",
+          "delta": "Predictive"
+        },
+        {
+          "value": "63%",
+          "label": "Credit Utilization",
+          "delta": "Controlled"
+        }
+      ]
     }
   ],
   "closing": {
@@ -198,14 +309,14 @@
     "feedbackUrl": "https://abhiyantaindia.com"
   },
   "contact": {
-    "name": "Manisha Sawarkar",
-    "role": "Sales Head, Abhiyanta India Solutions",
-    "email": "Manisha.s@abhiyantatech.com",
-    "teamsUrl": "https://teams.microsoft.com/l/chat/0/0?users=Manisha.s@abhiyantatech.com"
+    "name": "Abhiyanta Sales Team",
+    "role": "Sales Team, Abhiyanta India Solutions",
+    "email": "sales@abhiyantatech.com",
+    "teamsUrl": "https://teams.microsoft.com/l/chat/0/0?users=sales@abhiyantatech.com"
   },
   "architecture": {
     "badge": "SAP Business Data Cloud (BDC)",
-    "title": "End-to-End Analytics Solution \u2014 Enterprise Blueprint",
+    "title": "End-to-End Analytics Solution :  Enterprise Blueprint",
     "subtitle": "SAP BDC is the unified platform that brings together Datasphere, SAC, Databricks and more, through Data Products.",
     "tiers": [
       {
@@ -305,6 +416,36 @@
         ]
       }
     ],
+    "topology": {
+      "boundaryNote": "Clean Core Boundary: Models S/4HANA SD billing (VBRK/VBRP) and FI-AR (BSID/BSAD) in a 3-tier Datasphere medallion for SAC.",
+      "nodes": [
+        { "id": "ui-exec", "tier": 1, "label": "Executive AR Cockpit", "sublabel": "75.40 Cr / 136d DSO", "detail": "Monitors Revenue (75.40 Cr), Open AR (9.19 Cr), DSO (136d), and Revenue at Risk across 3 company codes.", "sapArtifact": "SAC Receivables Story" },
+        { "id": "ui-aging", "tier": 1, "label": "Aging & Dispute UI", "sublabel": "0-30 to >90d Buckets", "detail": "Isolates commercial pricing disputes from logistics delivery delays and tracks Collection Effectiveness.", "sapArtifact": "AR Aging Breakdown" },
+        { "id": "ui-credit", "tier": 1, "label": "Credit Limit Steering", "sublabel": "63.04% Utilization", "detail": "Flags OEMs breaching 90% credit capacity before sales order release to prevent bad-debt write-offs.", "sapArtifact": "Credit Exposure View" },
+        { "id": "bdc-bronze", "tier": 2, "label": "Datasphere Bronze", "sublabel": "SD & FI-AR Replication", "detail": "Real-time delta capture of billing documents, open/cleared customer items, and credit memos.", "sapArtifact": "CDS Delta Flows" },
+        { "id": "bdc-silver", "tier": 2, "label": "Datasphere Silver", "sublabel": "Multi-CoCd Harmonizer", "detail": "Aligns India (1000), Europe (2000), and Americas (3000) currencies and customer credit profiles.", "sapArtifact": "Cross-Entity Join" },
+        { "id": "bdc-gold", "tier": 2, "label": "Datasphere Gold", "sublabel": "Single-Truth AR Product", "detail": "Governs DSO, CEI, and aging bucket calculations centrally so zero duplicate formulas exist in SAC.", "sapArtifact": "Governed AR Analytic Model" },
+        { "id": "s4-sd", "tier": 3, "label": "SD Billing Documents", "sublabel": "VBRK / VBRP", "detail": "Invoice headers, pricing conditions, and OEM shipment billing schedules from SAP SD.", "sapArtifact": "Billing CDS Views" },
+        { "id": "s4-fi", "tier": 3, "label": "FI-AR Open & Cleared", "sublabel": "BSID / BSAD", "detail": "Customer accounting line items, due dates, payment clearings, and disputed invoice flags.", "sapArtifact": "AR Line Item CDS" },
+        { "id": "s4-kna1", "tier": 3, "label": "Customer & Credit Master", "sublabel": "KNA1 / UKMBP", "detail": "Approved credit limits, OEM payment terms (45-90 days), and customer risk classifications.", "sapArtifact": "Customer Master CDS" }
+      ],
+      "edges": [
+        { "from": "s4-sd", "to": "bdc-bronze", "protocol": "SD Delta CDS" },
+        { "from": "s4-fi", "to": "bdc-bronze", "protocol": "FI-AR Delta CDS" },
+        { "from": "s4-kna1", "to": "bdc-bronze", "protocol": "Master Sync" },
+        { "from": "bdc-bronze", "to": "bdc-silver", "protocol": "CoCd Harmonization" },
+        { "from": "bdc-silver", "to": "bdc-gold", "protocol": "Single KPI Formulas" },
+        { "from": "bdc-gold", "to": "ui-exec", "protocol": "SAC Live Tunnel" },
+        { "from": "bdc-gold", "to": "ui-aging", "protocol": "Aging & CEI Query" },
+        { "from": "bdc-gold", "to": "ui-credit", "protocol": "90% Threshold Alert" }
+      ],
+      "flowSteps": [
+        { "step": 1, "title": "SD & FI-AR Clean Core Capture", "summary": "Datasphere Bronze captures VBRK/VBRP billing, BSID/BSAD open items, and KNA1 credit masters via CDS views.", "activeNodes": ["s4-sd", "s4-fi", "s4-kna1", "bdc-bronze"], "protocol": "CDS Delta" },
+        { "step": 2, "title": "Multi-Company Code Modeling", "summary": "Silver & Gold layers harmonize Company Codes 1000, 2000, and 3000 into governed DSO and CEI measures.", "activeNodes": ["bdc-bronze", "bdc-silver", "bdc-gold"], "protocol": "Medallion Model" },
+        { "step": 3, "title": "Aging Bucket & Dispute Triage", "summary": "Finance teams slice open AR across 0-30, 31-60, 61-90, and >90 day buckets to recover overdue cash.", "activeNodes": ["bdc-gold", "ui-exec", "ui-aging"], "protocol": "SAC Live Query" },
+        { "step": 4, "title": "Proactive Credit Capacity Guard", "summary": "Credit controllers receive 90% utilization warnings before blocking high-margin OEM deliveries.", "activeNodes": ["ui-credit", "bdc-gold"], "protocol": "Credit Steering" }
+      ]
+    },
     "chipsTitle": "SAP BUSINESS DATA CLOUD SERVICES:",
     "chips": [
       "SAP Datasphere",

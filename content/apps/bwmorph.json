@@ -1,0 +1,361 @@
+{
+  "slug": "bwmorph",
+  "title": "BWMorph Migration Accelerator",
+  "pillarId": "p2",
+  "heroHeadline": "BWMorph Migration Accelerator: SAP BW Modernization to SAP Datasphere",
+  "intro": "Automated migration accelerator that discovers SAP BW objects and dependencies in read-only mode, traces end-to-end lineage from DataSources to BEx Queries, and generates validated SAP Datasphere CSN v2.0 and Pure SELECT SQL packages.",
+  "basicIntro": "I am Aayam! I will guide you through the BWMorph Migration Accelerator, showing how it transforms manual SAP BW-to-Datasphere rewrites into a guided 5-step pipeline with full lineage visibility and pre-import CSN v2.0 quality gates.",
+  "sapComponents": [
+    "SAP BW / BW4HANA Metadata",
+    "SAP Datasphere",
+    "ADSO & DataSources",
+    "CompositeProviders (#CUBE)",
+    "BEx Queries (Analytic Model)",
+    "CSN v2.0 & Pure SELECT SQL"
+  ],
+  "hasContent": true,
+  "briefing": {
+    "problemHeadline": "Manual SAP BW Modernization, Disconnected Reports & Hidden Dependencies",
+    "problemSummary": "Organizations rely on SAP BW for critical financial rules, procurement KPIs, and complex transformations. Moving those models to SAP Datasphere by hand requires months of specialist rebuilding, risks breaking downstream dashboards from hidden dependencies, and can force costly system upgrades before assessment.",
+    "problemPoints": [
+      "Months of manual rebuilding across custom KPIs, filters, transformations, and data models.",
+      "Moving reporting structures without underlying data lineage creates broken dependencies and rework.",
+      "Rigid native migration prerequisites can require costly landscape upgrades before assessment."
+    ],
+    "solutionHeadline": "Read-Only 5-Step BW-to-Datasphere Conversion & Pre-Import Validation",
+    "solutionSummary": "Abhiyanta's BWMorph connects to SAP BW metadata in read-only mode (live sync or portable .zip / BWMT XML / Eclipse HANA Dump SQL with zero row data fetched), traces complete source-to-query lineage, and emits validated Datasphere CSN v2.0 packages.",
+    "solutionPoints": [
+      "End-to-end lineage maps DataSources, InfoSources, InfoObjects, ADSOs, transformations, CompositeProviders, and BEx Queries.",
+      "Preserves key figures, calculated formulas, hierarchies, and drilldown structures into Datasphere Analytic Models.",
+      "Pre-import quality gates validate CSN v2.0 envelopes, namespaces, structured CQN ASTs, and business keys before import."
+    ],
+    "botDialogue": "Welcome! Review why manual BW-to-Datasphere rewrites stall projects and how BWMorph automates discovery, lineage, conversion, and validation."
+  },
+  "cards": [
+    {
+      "index": 0,
+      "id": "card-1",
+      "type": "live-ui",
+      "title": "Step 1: Live SAP BW Explorer & End-to-End Lineage Flow",
+      "subtitle": "Read-Only Discovery & Scenario Mapping",
+      "description": {
+        "plain": "BWMorph discovers and organizes BW objects across InfoAreas in strict read-only mode (live SAP metadata sync or offline .zip, BWMT XML, and Eclipse HANA Dump SQL with zero row data fetched). Selecting root query ZBW_Q001 (Purchase Query) traces the complete 8-node scenario chain from EKPO_ITEM DataSource through transformations, ZBW_POIT ADSO, and ZCP_EKPO CompositeProvider down to 36 mapped fields.",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "BWMorph discovers and organizes BW objects across InfoAreas in strict read-only mode (live SAP metadata sync or offline .zip, BWMT XML, and Eclipse HANA Dump SQL with zero row data fetched). Selecting root query ZBW_Q001 (Purchase Query) traces the complete 8-node scenario chain from EKPO_ITEM DataSource through transformations, ZBW_POIT ADSO, and ZCP_EKPO CompositeProvider down to 36 mapped fields."
+          }
+        ],
+        "source": "Data/BWMORPH 2.pdf",
+        "words": 62
+      },
+      "bullets": [
+        "Zero Live-System Disruption: Syncs BW metadata read-only with zero transactional row data fetched.",
+        "101 Synced BW Objects: Filter and inspect DataSources, InfoSources, InfoObjects, ADSOs, CompositeProviders, and BEx Queries.",
+        "End-to-End 8-Node Chain: Traces EKPO_ITEM through RSTRAN transformations, ZBW_POIT, UNION ALL, ZCP_EKPO, to ZBW_Q001.",
+        "Portable Export & Diagrams: Export interactive SVG lineage graphs, complete 36-field column maps, and scenario .zip archives."
+      ],
+      "botDialogue": "Step 1 maps the full source-to-report BW dependency chain without pulling any live production row data.",
+      "botPose": "present",
+      "badge": "1 of 5",
+      "caption": "Step 1: Live SAP BW Explorer discovering ZBW_Q001 and its 8-node end-to-end lineage flow.",
+      "imageUrl": "/assets/apps/bwmorph/1.png",
+      "screenshot": "/assets/apps/bwmorph/1.png",
+      "hotspots": [
+        {
+          "x": 14,
+          "y": 60,
+          "label": "Live SAP BW Explorer",
+          "tooltip": "Filter 101 synced BW objects by type and inspect active object properties such as InfoArea ZAIS_BW."
+        },
+        {
+          "x": 63,
+          "y": 90,
+          "label": "8-Node Interactive Lineage",
+          "tooltip": "Visual flow from EKPO_ITEM DataSource through ZINFO_EKPO, ZBW_POIT ADSO, and ZCP_EKPO to BEx Query ZBW_Q001."
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "id": "card-2",
+      "type": "live-ui",
+      "title": "Step 2: Base Storage Layer, InfoObjects & ADSO Local Tables",
+      "subtitle": "Configurable Physical Table Mapping",
+      "description": {
+        "plain": "Configure the foundational Datasphere Local Tables derived from BW DataSources, InfoObjects, and ADSOs. For ZBW_POIT (Purchase line item), engineers control BW tier exports across Inbound Queue (/BIC/AZBW_POIT1), Primary Active Data (/BIC/AZBW_POIT2), and Change Log Audit (/BIC/AZBW_POIT3), while column renames and exclusions automatically propagate to downstream views and analytic models.",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Configure the foundational Datasphere Local Tables derived from BW DataSources, InfoObjects, and ADSOs. For ZBW_POIT (Purchase line item), engineers control BW tier exports across Inbound Queue (/BIC/AZBW_POIT1), Primary Active Data (/BIC/AZBW_POIT2), and Change Log Audit (/BIC/AZBW_POIT3), while column renames and exclusions automatically propagate to downstream views and analytic models."
+          }
+        ],
+        "source": "Data/BWMORPH 2.pdf",
+        "words": 54
+      },
+      "bullets": [
+        "Selective BW Tier Export: Promote *2 Active Data (#FACT) while skipping *1 Inbound Queue or toggling *3 Change Log audit.",
+        "Automatic Downstream Propagation: Column renames and field exclusions carry directly into Steps 3, 4, and 5.",
+        "Business Semantics Preserved: Retains SAP data types (NUMC, INT2, CHAR), field lengths, decimals, and primary key flags."
+      ],
+      "botDialogue": "Step 2 converts BW ADSOs and InfoObjects into clean Datasphere Local Tables with automatic downstream propagation.",
+      "botPose": "point",
+      "badge": "2 of 5",
+      "caption": "Step 2: Configuring ADSO ZBW_POIT tiers and Datasphere Local Table column mappings.",
+      "imageUrl": "/assets/apps/bwmorph/2.png",
+      "screenshot": "/assets/apps/bwmorph/2.png",
+      "hotspots": [
+        {
+          "x": 80,
+          "y": 54,
+          "label": "BW Tier Selector",
+          "tooltip": "Select between Inbound Queue (*1), Primary Active Data (*2 #FACT), and Change Log (*3) physical tables."
+        },
+        {
+          "x": 55,
+          "y": 80,
+          "label": "Field & Key Schema",
+          "tooltip": "Review EBELN, EBELP, MATNR, BUKRS, WERKS, and LGORT columns with target types and key definitions."
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "id": "card-3",
+      "type": "live-ui",
+      "title": "Step 3: Transformations & CompositeProvider Virtual #CUBE Views",
+      "subtitle": "Structured CQN View Generation",
+      "description": {
+        "plain": "Transform feeding BW RSTRAN transformations and CompositeProviders such as ZCP_EKPO (Purchase CP) into Datasphere Data Builder Fact Views (#CUBE). Engineers can specify a target Datasphere Space namespace, toggle External HANA View behavior, and emit a Consolidated CQN View backed by pure SELECT SQL with preserved source aliases and business labels.",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Transform feeding BW RSTRAN transformations and CompositeProviders such as ZCP_EKPO (Purchase CP) into Datasphere Data Builder Fact Views (#CUBE). Engineers can specify a target Datasphere Space namespace, toggle External HANA View behavior, and emit a Consolidated CQN View backed by pure SELECT SQL with preserved source aliases and business labels."
+          }
+        ],
+        "source": "Data/BWMORPH 2.pdf",
+        "words": 56
+      },
+      "bullets": [
+        "Consolidated CQN Output: Compiles CompositeProvider ZCP_EKPO and 2 feeding RSTRAN transformations into a #CUBE CQN entity.",
+        "Target Space Control: Bind artifacts cleanly to an Active Space import or custom Datasphere Space namespace.",
+        "Pure SELECT SQL Traceability: Maps source columns, labels, data types, keys, and join source aliases transparently."
+      ],
+      "botDialogue": "Step 3 consolidates multi-layer transformations and CompositeProviders into native Datasphere #CUBE CQN views.",
+      "botPose": "present",
+      "badge": "3 of 5",
+      "caption": "Step 3: Transforming CompositeProvider ZCP_EKPO and RSTRAN logic into a Datasphere #CUBE view.",
+      "imageUrl": "/assets/apps/bwmorph/3.png",
+      "screenshot": "/assets/apps/bwmorph/3.png",
+      "hotspots": [
+        {
+          "x": 47,
+          "y": 60,
+          "label": "CQN Export Mode",
+          "tooltip": "Consolidated CQN View compiles the #CUBE entity and feeding RSTRAN logic into pure SELECT SQL."
+        },
+        {
+          "x": 63,
+          "y": 80,
+          "label": "Projected #CUBE Schema",
+          "tooltip": "Review included dimensions, keys, and source aliases before Analytic Model generation."
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "id": "card-4",
+      "type": "live-ui",
+      "title": "Step 4: Consumption Layer & BEx Analytic Model Conversion",
+      "subtitle": "100% OLAP Readiness Assessment",
+      "description": {
+        "plain": "Convert BEx Queries such as ZBW_Q001 (Purchase Query) directly into SAP Datasphere Analytic Models (kind: analyticModel). BWMorph assesses OLAP Readiness (100% on ZBW_Q001), tracks auto-converted rows and free characteristics, preserves base key figures, translates calculated key figures and formulas such as POAMOUNT (MENGE * 10), and separates drilldown rows and filters for review.",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Convert BEx Queries such as ZBW_Q001 (Purchase Query) directly into SAP Datasphere Analytic Models (kind: analyticModel). BWMorph assesses OLAP Readiness (100% on ZBW_Q001), tracks auto-converted rows and free characteristics, preserves base key figures, translates calculated key figures and formulas such as POAMOUNT (MENGE * 10), and separates drilldown rows and filters for review."
+          }
+        ],
+        "source": "Data/BWMORPH 2.pdf",
+        "words": 57
+      },
+      "bullets": [
+        "BEx Query Readiness Scorecard: Quantifies OLAP Readiness (100% on ZBW_Q001) and flags items needing manual review.",
+        "Key Figure & CKF Translation: Converts base key figures (MENGE, ROWCOUNT) alongside calculated formulas (POAMOUNT = MENGE * 10).",
+        "Preserved Navigation Layout: Carries forward drilldown rows (7 rows), variables, and filters directly into the Analytic Model."
+      ],
+      "botDialogue": "Step 4 turns BEx Queries into native Datasphere Analytic Models while preserving calculated key figures and OLAP rules.",
+      "botPose": "point",
+      "badge": "4 of 5",
+      "caption": "Step 4: BEx Query ZBW_Q001 converted to Datasphere Analytic Model with 100% OLAP Readiness.",
+      "imageUrl": "/assets/apps/bwmorph/4.png",
+      "screenshot": "/assets/apps/bwmorph/4.png",
+      "hotspots": [
+        {
+          "x": 38,
+          "y": 40,
+          "label": "OLAP Readiness Scorecard",
+          "tooltip": "Displays 100% OLAP Readiness and auto-conversion status for rows, base key figures, and formulas."
+        },
+        {
+          "x": 62,
+          "y": 78,
+          "label": "Measures & CKF Formulas",
+          "tooltip": "Inspect base measures (MENGE, ROWCOUNT) and converted calculated key figures (POAMOUNT = MENGE * 10)."
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "id": "card-5",
+      "type": "live-ui",
+      "title": "Step 5: Unified Pre-Import Quality Gates & CSN v2.0 Package Delivery",
+      "subtitle": "Validated Datasphere Bundle & Business Value",
+      "description": {
+        "plain": "Before any Datasphere import runs, BWMorph validates all 10 self-contained entities across strict Unified Pre-Import Quality Gates: CSN v2.0 Envelope compliance, Clean Active Space naming (no reserved SAP_* namespace), structured CQN Query ASTs, and natural business keys with zero surrogate SID propagation. Teams download complete .zip packages, CSN v2.0 JSON, Multi-Tier SQL, and Analytic Model CLI scripts ready for Data Builder.",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Before any Datasphere import runs, BWMorph validates all 10 self-contained entities across strict Unified Pre-Import Quality Gates: CSN v2.0 Envelope compliance, Clean Active Space naming (no reserved SAP_* namespace), structured CQN Query ASTs, and natural business keys with zero surrogate SID propagation. Teams download complete .zip packages, CSN v2.0 JSON, Multi-Tier SQL, and Analytic Model CLI scripts ready for Data Builder."
+          }
+        ],
+        "source": "Data/BWMORPH 2.pdf",
+        "words": 64
+      },
+      "bullets": [
+        "Faster Time-to-Cloud: Automated 5-step pipeline reduces manual scoping and model reconstruction effort.",
+        "Pre-Import Quality Gates: Verifies CSN v2.0 schema, namespace safety, structured CQN AST, and zero SID leakage.",
+        "Turnkey Datasphere Import: Single bundle packages Local Tables, #CUBE Views, Analytic Models, SQL scripts, and CLI definitions.",
+        "Confident Governance: Teams gain repeatable visual lineage, readiness scorecards, and zero live BW disruption."
+      ],
+      "botDialogue": "Every pre-import gate passes automatically before export, delivering ready-to-deploy CSN v2.0 packages for Datasphere.",
+      "botPose": "celebrate",
+      "badge": "5 of 5",
+      "caption": "Step 5: All Pre-Import Quality Gates passed with downloadable CSN v2.0 JSON, Pure SELECT SQL, and .zip packages.",
+      "imageUrl": "/assets/apps/bwmorph/5.png",
+      "screenshot": "/assets/apps/bwmorph/5.png",
+      "hotspots": [
+        {
+          "x": 45,
+          "y": 65,
+          "label": "Pre-Import Quality Gates",
+          "tooltip": "Automated PASS checks for CSN v2.0 envelope, namespace cleanliness, CQN AST, and zero SID propagation."
+        },
+        {
+          "x": 77,
+          "y": 68,
+          "label": "CSN v2.0 & SQL Inspector",
+          "tooltip": "Inspect CSN v2.0 CQN JSON, Pure SELECT SQL, Multi-Tier CTE SQLs, and Analytic Model CLI definitions."
+        }
+      ],
+      "metrics": [
+        {
+          "value": "5-Step",
+          "label": "Automated Pipeline",
+          "delta": "Discover to Deploy"
+        },
+        {
+          "value": "100%",
+          "label": "OLAP Readiness",
+          "delta": "ZBW_Q001 Verified"
+        },
+        {
+          "value": "Zero",
+          "label": "Live BW Disruption",
+          "delta": "Read-Only Metadata"
+        },
+        {
+          "value": "CSN v2.0",
+          "label": "Validated Bundles",
+          "delta": "4 Pre-Import Gates"
+        }
+      ]
+    }
+  ],
+  "closing": {
+    "liveDemoInfo": "Live SAP BTP Cloud Foundry tenant accessible for authenticated enterprise reviewers. Single Sign-On enabled with automated role segregation.",
+    "feedbackUrl": "https://abhiyantaindia.com"
+  },
+  "contact": {
+    "name": "Abhiyanta Sales Team",
+    "role": "Sales Team, Abhiyanta India Solutions",
+    "email": "sales@abhiyantatech.com",
+    "teamsUrl": "https://teams.microsoft.com/l/chat/0/0?users=sales@abhiyantatech.com"
+  },
+  "architecture": {
+    "badge": "SAP Clean Core & Datasphere Certified",
+    "title": "BWMorph Migration Accelerator: SAP BW to SAP Datasphere Pipeline",
+    "subtitle": "Read-only BW metadata discovery and automated 5-step CSN v2.0 transformation engine converting ADSOs, transformations, CompositeProviders, and BEx Queries for SAP Datasphere.",
+    "tiers": [
+      {
+        "tier": 1,
+        "name": "Tier 1: SAP BW Explorer & 5-Step Migration Workbench",
+        "tag": "Guided Workbench",
+        "tint": "white",
+        "icon": "Layers",
+        "text": "Interactive 5-step migration cockpit covering BW object discovery & lineage visualization, ADSO tier/field mapping, CompositeProvider #CUBE view configuration, BEx Analytic Model readiness scoring, and CSN v2.0 package validation."
+      },
+      {
+        "tier": 2,
+        "name": "Tier 2: BWMorph Conversion & Pre-Import Validation Engine (SAP BTP)",
+        "tag": "Metadata & CSN Compiler",
+        "tint": "blue",
+        "icon": "Cpu",
+        "text": "Stateless metadata extraction and transformation services parsing live BW InfoAreas or offline .zip / BWMT XML / Eclipse HANA SQL dumps, compiling structured CQN ASTs, translating BEx CKFs/formulas, and enforcing 4 pre-import quality gates."
+      },
+      {
+        "tier": 3,
+        "name": "Tier 3: SAP BW Landscape (Read-Only) & SAP Datasphere Target",
+        "tag": "Source & Cloud Target",
+        "tint": "white",
+        "icon": "Database",
+        "text": "Zero-row-fetch read-only connectivity to SAP BW DataSources, InfoObjects, ADSOs (/BIC/AZBW_*), RSTRAN transformations, CompositeProviders (#CUBE), and BEx Queries, generating self-contained CSN v2.0 bundles for SAP Datasphere Data Builder."
+      }
+    ],
+    "topology": {
+      "boundaryNote": "Clean Core Boundary: Reads SAP BW object metadata in read-only mode (zero row data fetched) and deploys validated CSN v2.0 packages to SAP Datasphere.",
+      "nodes": [
+        { "id": "ui-explorer", "tier": 1, "label": "Live BW Explorer UI", "sublabel": "Lineage & SVG Graph", "detail": "Discovers synced InfoArea objects, visualizes 8-node end-to-end chains, and maps source-to-query columns.", "sapArtifact": "Step 1 Workbench" },
+        { "id": "ui-mapper", "tier": 1, "label": "ADSO & View Mapper", "sublabel": "Steps 2-4 Config", "detail": "Controls ADSO tier exports (*1/*2/*3), target space namespaces, CQN view modes, and BEx key figure mappings.", "sapArtifact": "Step 2-4 Cockpit" },
+        { "id": "ui-gates", "tier": 1, "label": "Quality Gate & CSN UI", "sublabel": "Pre-Import Checks", "detail": "Displays 4 PASS quality gates alongside downloadable .zip bundles, CSN v2.0 JSON, Pure SELECT SQL, and CLI specs.", "sapArtifact": "Step 5 Package Delivery" },
+        { "id": "btp-sync", "tier": 2, "label": "BW Metadata Sync", "sublabel": "Read-Only + Offline .zip", "detail": "Fetches BW metadata read-only or parses BWMT XML and Eclipse HANA Dump SQL with zero transactional row extraction.", "sapArtifact": "Zero-Row Extractor" },
+        { "id": "btp-csn", "tier": 2, "label": "CSN 2.0 & CQN Compiler", "sublabel": "Pure SELECT SQL", "detail": "Generates Datasphere Local Tables, #CUBE entities, structured CQN ASTs, and removes surrogate SID propagation.", "sapArtifact": "CSN v2.0 Compiler" },
+        { "id": "btp-olap", "tier": 2, "label": "BEx Analytic Converter", "sublabel": "OLAP Readiness + CKF", "detail": "Scores OLAP readiness, converts base and calculated key figures, and runs pre-import namespace and schema gates.", "sapArtifact": "analyticModel Engine" },
+        { "id": "bw-storage", "tier": 3, "label": "BW Sources & ADSOs", "sublabel": "RSDS / 0UNIT / ADSO", "detail": "Source SAP BW DataSources (EKPO_ITEM), InfoSources (ZINFO_EKPO), InfoObjects, and ADSO active fact tables.", "sapArtifact": "EKPO_ITEM / ZBW_POIT" },
+        { "id": "bw-logic", "tier": 3, "label": "BW Views & BEx Queries", "sublabel": "RSTRAN / #CUBE / QRY", "detail": "Feeding ABAP/SQL transformations, CompositeProviders (ZCP_EKPO), and BEx reporting queries (ZBW_Q001).", "sapArtifact": "ZCP_EKPO / ZBW_Q001" },
+        { "id": "dsp-bundle", "tier": 3, "label": "Datasphere CSN Bundle", "sublabel": "Tables, #CUBE & Models", "detail": "Validated Datasphere-ready package imported via Data Builder CSN/JSON File upload or Datasphere CLI.", "sapArtifact": "Complete CSN + .zip" }
+      ],
+      "edges": [
+        { "from": "bw-storage", "to": "btp-sync", "protocol": "Read-Only Metadata" },
+        { "from": "bw-logic", "to": "btp-sync", "protocol": "XML / Metadata Read" },
+        { "from": "btp-sync", "to": "ui-explorer", "protocol": "8-Node Lineage Graph" },
+        { "from": "ui-mapper", "to": "btp-csn", "protocol": "Tier & Column Rules" },
+        { "from": "ui-mapper", "to": "btp-olap", "protocol": "BEx Measure Mapping" },
+        { "from": "btp-csn", "to": "ui-gates", "protocol": "CSN v2.0 + Pure SQL" },
+        { "from": "btp-olap", "to": "ui-gates", "protocol": "OLAP Readiness Gate" },
+        { "from": "ui-gates", "to": "dsp-bundle", "protocol": "Validated .zip Import" }
+      ],
+      "flowSteps": [
+        { "step": 1, "title": "Discover & Trace Lineage", "summary": "BW Metadata Sync inspects InfoAreas read-only (zero row data) and builds the interactive 8-node lineage graph.", "activeNodes": ["bw-storage", "bw-logic", "btp-sync", "ui-explorer"], "protocol": "Read-Only Metadata" },
+        { "step": 2, "title": "Map ADSOs & #CUBE Views", "summary": "Engineers configure ADSO *2 Active Fact exports and CompositeProvider Consolidated CQN View rules.", "activeNodes": ["ui-mapper", "btp-csn"], "protocol": "CQN View Config" },
+        { "step": 3, "title": "Convert BEx Analytic Model", "summary": "BEx Analytic Converter checks OLAP readiness (100%) and translates base measures and CKF formulas.", "activeNodes": ["ui-mapper", "btp-olap"], "protocol": "analyticModel Spec" },
+        { "step": 4, "title": "Validate Gates & Export CSN", "summary": "Pre-import quality gates verify CSN v2.0 envelope, namespaces, and CQN ASTs before exporting the Datasphere bundle.", "activeNodes": ["btp-csn", "btp-olap", "ui-gates", "dsp-bundle"], "protocol": "CSN v2.0 Bundle" }
+      ]
+    },
+    "chipsTitle": "BWMorph Conversion & Governance Capabilities:",
+    "chips": [
+      "Read-Only BW Metadata Sync",
+      "End-to-End 8-Node Lineage",
+      "ADSO Tier & Column Mapping",
+      "CompositeProvider #CUBE CQN",
+      "BEx Query Analytic Models",
+      "Unified Pre-Import Quality Gates"
+    ],
+    "benefitsTitle": "SAP BW Modernization Value:",
+    "benefits": [
+      "Faster Time-to-Cloud with automated scoping, lineage, and CSN v2.0 generation.",
+      "Zero Live-System Disruption via read-only metadata discovery and offline import modes.",
+      "Preserved Business Logic across transformations, hierarchies, key figures, and CKFs."
+    ]
+  }
+}

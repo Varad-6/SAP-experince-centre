@@ -128,17 +128,65 @@ export const TierSchema = z.object({
   lifecycle: z.array(TierLifecycleStepSchema).optional(),
 });
 
+export const TopologyNodeSchema = z.object({
+  id: z.string(),
+  tier: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+  label: z.string(),
+  sublabel: z.string(),
+  detail: z.string(),
+  sapArtifact: z.string().optional(),
+});
+
+export const TopologyEdgeSchema = z.object({
+  from: z.string(),
+  to: z.string(),
+  protocol: z.string(),
+});
+
+export const TopologyFlowStepSchema = z.object({
+  step: z.number(),
+  title: z.string(),
+  summary: z.string(),
+  activeNodes: z.array(z.string()),
+  protocol: z.string().optional(),
+});
+
+export const ArchitectureTopologySchema = z.object({
+  boundaryNote: z.string(),
+  nodes: z.array(TopologyNodeSchema).min(3).max(12),
+  edges: z.array(TopologyEdgeSchema).min(2),
+  flowSteps: z.array(TopologyFlowStepSchema).min(2).max(5).optional(),
+});
+
 export const ArchitectureSchema = z.object({
   badge: z.string(),
   title: z.string(),
   subtitle: z.string(),
   summary: z.string().optional(),
   tiers: z.array(TierSchema),
+  topology: ArchitectureTopologySchema.optional(),
   chipsTitle: z.string().optional(),
   chips: z.array(z.string()).optional(),
   diagram: z.string().optional(),
   benefitsTitle: z.string().optional(),
   benefits: z.array(z.string()).optional(),
+});
+
+export const VideoDemoSchema = z.object({
+  url: z.string(),
+  title: z.string().optional(),
+  poster: z.string().optional(),
+  duration: z.string().optional(),
+});
+
+export const DemoBriefingSchema = z.object({
+  problemHeadline: z.string(),
+  problemSummary: z.string(),
+  problemPoints: z.array(z.string()).min(1),
+  solutionHeadline: z.string(),
+  solutionSummary: z.string(),
+  solutionPoints: z.array(z.string()).min(1),
+  botDialogue: z.string(),
 });
 
 export const AppContentSchema = z.object({
@@ -150,10 +198,12 @@ export const AppContentSchema = z.object({
   basicIntro: z.string().optional(),
   sapComponents: z.array(z.string()),
   hasContent: z.boolean().default(true),
+  briefing: DemoBriefingSchema.optional(),
   cards: z.array(CardSchema).min(1).max(24),
   contact: ContactSchema.optional(),
   closing: ClosingSchema.optional(),
   architecture: ArchitectureSchema.optional(),
+  videoDemo: VideoDemoSchema.optional(),
 });
 
 export const PillarSchema = z.object({
@@ -176,6 +226,9 @@ export const SolutionSummarySchema = z.object({
   roiMetric: z.string(),
   featured: z.boolean().default(false),
   hasFullDemo: z.boolean().default(false),
+  videoUrl: z.string().optional(),
+  videoTitle: z.string().optional(),
+  videoDuration: z.string().optional(),
 });
 
 export const SiteSchema = z.object({
@@ -195,6 +248,11 @@ export const SiteSchema = z.object({
   }),
 });
 
+export type DemoBriefingData = z.infer<typeof DemoBriefingSchema>;
+export type TopologyNodeData = z.infer<typeof TopologyNodeSchema>;
+export type TopologyEdgeData = z.infer<typeof TopologyEdgeSchema>;
+export type TopologyFlowStepData = z.infer<typeof TopologyFlowStepSchema>;
+export type ArchitectureTopologyData = z.infer<typeof ArchitectureTopologySchema>;
 export type ArchitectureData = z.infer<typeof ArchitectureSchema>;
 export type TierData = z.infer<typeof TierSchema>;
 export type TierItemData = z.infer<typeof TierItemSchema>;

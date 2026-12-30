@@ -67,7 +67,7 @@ export function createProceduralPlaceholder(label: string, color = '#0070F2'): s
     <circle cx="105" cy="60" r="5" fill="#3DDC97"/>
     <rect x="40" y="100" width="720" height="300" rx="12" fill="rgba(16,42,92,0.35)" stroke="${color}" stroke-opacity="0.4"/>
     <text x="400" y="240" font-family="sans-serif" font-size="20" font-weight="bold" fill="#EAF2FF" text-anchor="middle">${label.toUpperCase()}</text>
-    <text x="400" y="270" font-family="sans-serif" font-size="14" fill="#9FB3D1" text-anchor="middle">AIS SAP Experience Centre — Clean Core Simulation</text>
+    <text x="400" y="270" font-family="sans-serif" font-size="14" fill="#9FB3D1" text-anchor="middle">AIS SAP Experience Centre: Clean Core Simulation</text>
   </svg>`;
 
   if (typeof window !== 'undefined') {

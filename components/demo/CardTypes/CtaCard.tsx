@@ -45,7 +45,7 @@ export const CtaCard: React.FC<{ card: CardData; slug: string }> = ({ card, slug
             return (
               <Link
                 key={i}
-                href="/prerequisites"
+                href="/pillars"
                 className="btn btn-secondary inline-flex items-center gap-2 cursor-pointer"
               >
                 <FileText className="w-4 h-4" />
@@ -56,7 +56,7 @@ export const CtaCard: React.FC<{ card: CardData; slug: string }> = ({ card, slug
             return (
               <Link
                 key={i}
-                href="/architecture"
+                href="/pillars"
                 className="btn btn-secondary inline-flex items-center gap-2 cursor-pointer"
               >
                 <span>{act.label}</span>

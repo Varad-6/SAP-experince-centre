@@ -11,7 +11,6 @@ import {
   Clock, 
   X, 
   CheckCircle2, 
-  Sparkles,
   ExternalLink
 } from 'lucide-react';
 

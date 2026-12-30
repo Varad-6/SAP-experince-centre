@@ -1,10 +1,10 @@
 {
   "slug": "product-cost-simulator",
-  "title": "Product Cost Simulator & Multi-Tier BOM Explosion",
   "pillarId": "p1",
-  "heroHeadline": "Product Cost Simulator & Multi-Tier BOM Explosion \u2014 Enterprise Architecture",
-  "intro": "Enterprise solution overview for Product Cost Simulator & Multi-Tier BOM Explosion.",
+  "title": "Product Cost Simulator & Multi-Tier BOM Explosion",
+  "heroHeadline": "Dynamic Multi-Tier BOM Variance Simulation & Gross Margin Sensitivity",
   "basicIntro": "I am Aayam! I will guide you through Product Cost Simulator & Multi-Tier BOM Explosion, demonstrating live production cockpits, Clean Core architecture, and verified business ROI.",
+  "intro": "Enterprise solution overview for Product Cost Simulator & Multi-Tier BOM Explosion.",
   "sapComponents": [
     "SAP BTP Cloud Foundry",
     "SAP S/4HANA Cloud",
@@ -12,267 +12,311 @@
     "SAP HANA Cloud"
   ],
   "hasContent": true,
+  "briefing": {
+    "problemHeadline": "Slow Manual Tender Costing & Margin Leakage Across Complex BOMs",
+    "problemSummary": "Pre-sales and manufacturing engineering teams spend weeks manually extracting discrete manufacturing RFP clauses and recalculating multi-tier Bills of Materials in spreadsheets, risking calculation drift and unpriced machine or energy overheads.",
+    "problemPoints": [
+      "Manual RFP clause extraction across engineering and commercial PDFs delays bid qualification.",
+      "Spreadsheet-based BOM and machine routing calculations introduce formula errors and margin erosion.",
+      "Disconnected S/4HANA inventory checks leave bids exposed to unverified component lead-time shortages."
+    ],
+    "solutionHeadline": "Deterministic 6-Bucket COGM Engine & Proposal Generation",
+    "solutionSummary": "Abhiyanta's Product Cost Simulator extracts verified RFP requirements, grounds multi-tier BOM explosions in S/4HANA master data, computes deterministic 6-bucket COGM in Python, and exports Word proposals with full approval trails.",
+    "solutionPoints": [
+      "Extracts RFP scope, SAP modules, and delivery dates with source-quote verification badges.",
+      "Executes zero-drift Python formulas across 6 COGM buckets: Material, Labor, Machine, Energy, Quality, and Packaging.",
+      "Checks batch Net ATP stock availability and exports client-ready Word proposals and internal rate cards."
+    ],
+    "botDialogue": "Welcome! First see how Abhiyanta turns weeks of spreadsheet BOM tender costing into an auditable minutes-long workflow."
+  },
   "cards": [
     {
+      "index": 0,
       "id": "card-1",
       "type": "live-ui",
-      "title": "Card 1: Application Login & Persona Selector",
+      "title": "Manufacturing RFP Intake, Feasibility & 4 Roles",
       "subtitle": "Product Cost Simulator & Multi-Tier BOM Explosion",
       "description": {
-        "plain": "Application Login & Persona Selector.\n\nCaption: Sign-in portal with 1-click persona profiles for Presales, Delivery, Finance, and Enterprise Admin roles.",
+        "plain": "Opens a unified manufacturing costing workspace with 1-click profiles for Presales, Delivery, Finance, and Administration. Centralizes discrete manufacturing RFPs, customer specifications, payment terms, and delivery penalties to kickstart pre-bid qualification.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Application Login & Persona Selector.",
-              "Caption: Sign-in portal with 1-click persona profiles for Presales, Delivery, Finance, and Enterprise Admin roles."
-            ]
+            "type": "p",
+            "text": "Opens a unified manufacturing costing workspace with 1-click profiles for Presales, Delivery, Finance, and Administration. Centralizes discrete manufacturing RFPs, customer specifications, payment terms, and delivery penalties to kickstart pre-bid qualification."
           }
         ],
-        "source": "btp\\Product_Cost_Simulator_AIS_Experience_Centre1-1.docx",
-        "words": 20
+        "source": "content/curated/product-cost-simulator.json",
+        "words": 30
       },
-      "badge": "Slide 1 of 8",
-      "caption": "Caption: Sign-in portal with 1-click persona profiles for Presales, Delivery, Finance, and Enterprise Admin roles.",
-      "botDialogue": "Application Login & Persona Selector.",
+      "bullets": [
+        "1-Click demo workspace profiles for Presales, Delivery, Finance, and Executive Admin roles.",
+        "Centralizes incoming discrete manufacturing RFPs, commercial specifications, and delivery terms.",
+        "Keyword scan scans RFP text to identify required SAP functional modules (PP, MM, QM, CO).",
+        "Starts the end-to-end costing sequence from tender ingestion to commercial quotation."
+      ],
+      "botDialogue": "Sign in to turn complex manufacturing tender costing into a minutes-long guided workflow.",
       "botPose": "present",
+      "badge": "1 of 6",
+      "caption": "Manufacturing RFP Intake, Feasibility & 4 Roles.",
       "imageUrl": "/assets/apps/product-cost-simulator/c1_1.webp",
       "screenshot": "/assets/apps/product-cost-simulator/c1_1.webp",
-      "imageWidth": 1920,
-      "imageHeight": 1080,
-      "botChat": [
-        "Application Login & Persona Selector."
-      ],
-      "botChatMode": "condensed"
+      "hotspots": [
+        {
+          "x": 26,
+          "y": 32,
+          "label": "4 Role Profiles",
+          "tooltip": "Role-based access for Presales, Delivery, Finance, and Administration."
+        },
+        {
+          "x": 74,
+          "y": 58,
+          "label": "Tender Intake Hub",
+          "tooltip": "Manages incoming RFPs, customer specifications, and tender deadlines."
+        }
+      ]
     },
     {
+      "index": 1,
       "id": "card-2",
-      "type": "challenge",
-      "title": "Slide 2",
+      "type": "live-ui",
+      "title": "AI RFP Intelligence Brief & Scope Sizing",
       "subtitle": "Product Cost Simulator & Multi-Tier BOM Explosion",
       "description": {
-        "plain": "Multi-week quotation latency: Cross-functional teams spend 10\u201318 days manually consolidating multi-level BOMs, outdated purchase info records, and work center rates.\n\nVolatile commodity & FX risk blindness: Unanticipated price shifts in steel, copper, energy tariffs, and foreign exchange erode projected tender margins by 8\u201315% post-award.\n\nRigid ERP costing structures: Core SAP S/4HANA CK11N/CK40N costing runs are static, require released master data, and cannot run dynamic pre-deal \"what-if\" simulations without risking productive costing data integrity.",
+        "plain": "Extracts technical clauses from uploaded PDF and DOCX specifications into a structured intelligence brief. Groups facts by project scope, system landscapes, and milestones, displaying exact-match badges linking extracted facts directly to source document clauses.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Multi-week quotation latency: Cross-functional teams spend 10\u201318 days manually consolidating multi-level BOMs, outdated purchase info records, and work center rates.",
-              "Volatile commodity & FX risk blindness: Unanticipated price shifts in steel, copper, energy tariffs, and foreign exchange erode projected tender margins by 8\u201315% post-award.",
-              "Rigid ERP costing structures: Core SAP S/4HANA CK11N/CK40N costing runs are static, require released master data, and cannot run dynamic pre-deal \"what-if\" simulations without risking productive costing data integrity."
-            ]
+            "type": "p",
+            "text": "Extracts technical clauses from uploaded PDF and DOCX specifications into a structured intelligence brief. Groups facts by project scope, system landscapes, and milestones, displaying exact-match badges linking extracted facts directly to source document clauses."
           }
         ],
-        "source": "btp\\Product_Cost_Simulator_AIS_Experience_Centre1-1.docx",
-        "words": 73
+        "source": "content/curated/product-cost-simulator.json",
+        "words": 34
       },
-      "badge": "Slide 2 of 8",
-      "caption": "Enterprise production workflow stage 2 for Product Cost Simulator & Multi-Tier BOM Explosion.",
-      "botDialogue": "Multi-week quotation latency: Cross-functional teams spend 10\u201318 days manually consolidating multi-level BOMs, outdated purchase info records, and work center rates.",
-      "botPose": "point",
-      "botChat": [
-        "Multi-week quotation latency: Cross-functional teams spend 10\u201318 days manually consolidating multi-level BOMs, outdated purchase info records, and work center rates."
+      "bullets": [
+        "Extracts key tender requirements from uploaded PDF and DOCX manufacturing specifications.",
+        "Groups intelligence by project scope, system landscapes, critical delivery dates, and penalty clauses.",
+        "Highlights exact-match badges linking extracted facts directly to source document clauses.",
+        "Converts verified tender specifications into a structured commercial draft proposal with 1 click."
       ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-3",
-      "type": "workflow",
-      "title": "Card 7 \u2014 Prerequisites & next step",
-      "subtitle": "Product Cost Simulator & Multi-Tier BOM Explosion",
-      "description": {
-        "plain": "BTP services + entitlements \u2014 SAP BTP Cloud Foundry Runtime (1\u20132 GB memory), SAP BTP Destination Service (Standard), SAP Authorization & Trust Management (XSUAA), SAP Cloud Connector (for on-prem S/4HANA), SAP AI Core (Phase 2 predictive tender pricing).\n\nS/4HANA config / authorizations \u2014 SAP S/4HANA 1909+ (Cloud or On-Premise); Communication Arrangements for BOM (SAP_COM_0002), Routing (SAP_COM_0028), Product Master (SAP_COM_0008), PIR (SAP_COM_0053), Sales Quotation (SAP_COM_0079); Read access to CO-PC and MM valuation views.",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "BTP services + entitlements \u2014 SAP BTP Cloud Foundry Runtime (1\u20132 GB memory), SAP BTP Destination Service (Standard), SAP Authorization & Trust Management (XSUAA), SAP Cloud Connector (for on-prem S/4HANA), SAP AI Core (Phase 2 predictive tender pricing).",
-              "S/4HANA config / authorizations \u2014 SAP S/4HANA 1909+ (Cloud or On-Premise); Communication Arrangements for BOM (SAP_COM_0002), Routing (SAP_COM_0028), Product Master (SAP_COM_0008), PIR (SAP_COM_0053), Sales Quotation (SAP_COM_0079); Read access to CO-PC and MM valuation views."
-            ]
-          }
-        ],
-        "source": "btp\\Product_Cost_Simulator_AIS_Experience_Centre1-1.docx",
-        "words": 72
-      },
-      "badge": "Slide 3 of 8",
-      "caption": "Card 7 \u2014 Prerequisites & next step",
-      "botDialogue": "BTP services + entitlements: SAP BTP Cloud Foundry Runtime (1\u20132 GB memory), SAP BTP Destination Service (Standard), SAP Authorization & Trust Management.",
+      "botDialogue": "AI extracts verified commercial requirements and delivery timelines directly from tender documents.",
       "botPose": "tablet",
-      "botChat": [
-        "BTP services + entitlements: SAP BTP Cloud Foundry Runtime (1\u20132 GB memory), SAP BTP Destination Service (Standard), SAP Authorization & Trust Management."
-      ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-4",
-      "type": "live-ui",
-      "title": "Card 2: Executive Tender Command Center",
-      "subtitle": "Product Cost Simulator & Multi-Tier BOM Explosion",
-      "description": {
-        "plain": "Executive Tender Command Center.\n\nCaption: Executive command center displaying active tender proposals, cost sequences, and AI tool links.",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "Executive Tender Command Center.",
-              "Caption: Executive command center displaying active tender proposals, cost sequences, and AI tool links."
-            ]
-          }
-        ],
-        "source": "btp\\Product_Cost_Simulator_AIS_Experience_Centre1-1.docx",
-        "words": 18
-      },
-      "badge": "Slide 4 of 8",
-      "caption": "Caption: Executive command center displaying active tender proposals, cost sequences, and AI tool links.",
-      "botDialogue": "Executive Tender Command Center.",
-      "botPose": "laptop",
-      "imageUrl": "/assets/apps/product-cost-simulator/c4_1.webp",
-      "screenshot": "/assets/apps/product-cost-simulator/c4_1.webp",
-      "imageWidth": 1920,
-      "imageHeight": 1080,
-      "botChat": [
-        "Executive Tender Command Center."
-      ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-5",
-      "type": "live-ui",
-      "title": "Card 4 (Feature 1): Bill of Materials (BOM) & Parts Explosion",
-      "subtitle": "Product Cost Simulator & Multi-Tier BOM Explosion",
-      "description": {
-        "plain": "Caption: Multi-level Bill of Materials explosion showing part numbers, quantities, unit prices, and extended costs.\n\nStandard Clean Core compliant interface ensuring zero ERP ledger drift.",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "Caption: Multi-level Bill of Materials explosion showing part numbers, quantities, unit prices, and extended costs.",
-              "Standard Clean Core compliant interface ensuring zero ERP ledger drift."
-            ]
-          }
-        ],
-        "source": "btp\\Product_Cost_Simulator_AIS_Experience_Centre1-1.docx",
-        "words": 25
-      },
-      "badge": "Slide 5 of 8",
-      "caption": "Caption: Multi-level Bill of Materials explosion showing part numbers, quantities, unit prices, and extended costs.",
-      "botDialogue": "Caption: Multi-level Bill of Materials explosion showing part numbers, quantities, unit prices, and extended costs.",
-      "botPose": "explain",
+      "badge": "2 of 6",
+      "caption": "AI RFP Intelligence Brief & Scope Sizing.",
       "imageUrl": "/assets/apps/product-cost-simulator/c5_1.webp",
       "screenshot": "/assets/apps/product-cost-simulator/c5_1.webp",
-      "imageWidth": 1920,
-      "imageHeight": 1080,
-      "botChat": [
-        "Caption: Multi-level Bill of Materials explosion showing part numbers, quantities, unit prices, and extended costs."
-      ],
-      "botChatMode": "condensed"
+      "hotspots": [
+        {
+          "x": 28,
+          "y": 30,
+          "label": "Structured Extraction",
+          "tooltip": "Groups tender requirements by scope, technical systems, and timeline."
+        },
+        {
+          "x": 72,
+          "y": 55,
+          "label": "Source Verification Badges",
+          "tooltip": "Exact-match badges link extracted requirements directly to source text."
+        }
+      ]
     },
     {
-      "id": "card-6",
+      "index": 2,
+      "id": "card-3",
       "type": "live-ui",
-      "title": "Card 6: AI Market Cost Benchmark & Variance",
+      "title": "S/4HANA Master Data Grounding & Multi-Tier BOM Explosion",
       "subtitle": "Product Cost Simulator & Multi-Tier BOM Explosion",
       "description": {
-        "plain": "AI Market Cost Benchmark & Variance.\n\nCaption: AI-powered market pricing benchmark comparing internal cost estimates against global commodity indices.",
+        "plain": "Grounds tender proposals in live SAP S/4HANA master data across plants, BOMs, and work centers. Pre-configured for 5 production products (5G Phone, EV Battery, Turbine, Crankshaft, Switchgear) with full multi-tier component explosion and scrap allowances.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "AI Market Cost Benchmark & Variance.",
-              "Caption: AI-powered market pricing benchmark comparing internal cost estimates against global commodity indices."
-            ]
+            "type": "p",
+            "text": "Grounds tender proposals in live SAP S/4HANA master data across plants, BOMs, and work centers. Pre-configured for 5 production products (5G Phone, EV Battery, Turbine, Crankshaft, Switchgear) with full multi-tier component explosion and scrap allowances."
           }
         ],
-        "source": "btp\\Product_Cost_Simulator_AIS_Experience_Centre1-1.docx",
-        "words": 19
+        "source": "content/curated/product-cost-simulator.json",
+        "words": 35
       },
-      "badge": "Slide 6 of 8",
-      "caption": "Caption: AI-powered market pricing benchmark comparing internal cost estimates against global commodity indices.",
-      "botDialogue": "AI Market Cost Benchmark & Variance.",
-      "botPose": "beckon",
-      "imageUrl": "/assets/apps/product-cost-simulator/c6_1.webp",
-      "screenshot": "/assets/apps/product-cost-simulator/c6_1.webp",
-      "imageWidth": 1920,
-      "imageHeight": 1080,
-      "botChat": [
-        "AI Market Cost Benchmark & Variance."
+      "bullets": [
+        "Grounds tender proposals in live SAP S/4HANA master data: plant, BOM, and work center records.",
+        "Pre-configured models for 5 production products: 5G Phone, EV Battery, Turbine, Crankshaft, Switchgear.",
+        "Explodes multi-tier assembly structures with component quantities, unit costs, and scrap allowances.",
+        "Inspects machine and labor routings across setup times, run minutes, and kilowatt-hour energy rates."
       ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-7",
-      "type": "live-ui",
-      "title": "Card 8: Win/Loss Insights & Analytical Cockpit",
-      "subtitle": "Product Cost Simulator & Multi-Tier BOM Explosion",
-      "description": {
-        "plain": "Win/Loss Insights & Analytical Cockpit.\n\nCaption: Post-bid analytics cockpit tracking win-probability distributions, discount sensitivities, and realized contract margins.",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "Win/Loss Insights & Analytical Cockpit.",
-              "Caption: Post-bid analytics cockpit tracking win-probability distributions, discount sensitivities, and realized contract margins."
-            ]
-          }
-        ],
-        "source": "btp\\Product_Cost_Simulator_AIS_Experience_Centre1-1.docx",
-        "words": 18
-      },
-      "badge": "Slide 7 of 8",
-      "caption": "Caption: Post-bid analytics cockpit tracking win-probability distributions, discount sensitivities, and realized contract margins.",
-      "botDialogue": "Win/Loss Insights & Analytical Cockpit.",
-      "botPose": "present",
+      "botDialogue": "Ground costing in live S/4HANA master data with multi-tier BOM explosion and machine routing.",
+      "botPose": "point",
+      "badge": "3 of 6",
+      "caption": "S/4HANA Master Data Grounding & Multi-Tier BOM Explosion.",
       "imageUrl": "/assets/apps/product-cost-simulator/c7_1.webp",
       "screenshot": "/assets/apps/product-cost-simulator/c7_1.webp",
-      "imageWidth": 1920,
-      "imageHeight": 1080,
-      "botChat": [
-        "Win/Loss Insights & Analytical Cockpit."
-      ],
-      "botChatMode": "condensed"
+      "hotspots": [
+        {
+          "x": 30,
+          "y": 34,
+          "label": "S/4HANA Master Data",
+          "tooltip": "Connects directly to plant master, material catalog, and work center routings."
+        },
+        {
+          "x": 70,
+          "y": 60,
+          "label": "Multi-Tier BOM Engine",
+          "tooltip": "Explodes sub-assemblies, part quantities, and scrap allowances."
+        }
+      ]
     },
     {
-      "id": "card-8",
-      "type": "workflow",
-      "title": "Slide 8",
+      "index": 3,
+      "id": "card-4",
+      "type": "live-ui",
+      "title": "Deterministic 6-Bucket 3M Cost Engine (COGM)",
       "subtitle": "Product Cost Simulator & Multi-Tier BOM Explosion",
       "description": {
-        "plain": "Headline metric \u2014 76.4% Faster Quote Cycle Time & \u20b912.80 Crore Annual Margin Leakage Averted.\n\nBefore \u2192 after \u2014 Before: 14-day average bid turnaround, manual Excel cost rollups, 4.2% unexpected margin drop post-delivery.\n\nAfter: 2.5-day rapid bid turnaround, 100% automated S/4HANA-grounded should-costing, 0.4% margin deviation.",
+        "plain": "Executes pure Python formulas to calculate unit and batch Cost of Goods Manufactured (COGM) with zero drift. Itemizes costs across 6 distinct buckets: Material (M1), Labor (M2), Machine (M3), Energy, Quality Testing, and Eco-Packaging.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Headline metric \u2014 76.4% Faster Quote Cycle Time & \u20b912.80 Crore Annual Margin Leakage Averted.",
-              "Before \u2192 after \u2014 Before: 14-day average bid turnaround, manual Excel cost rollups, 4.2% unexpected margin drop post-delivery.",
-              "After: 2.5-day rapid bid turnaround, 100% automated S/4HANA-grounded should-costing, 0.4% margin deviation."
-            ]
+            "type": "p",
+            "text": "Executes pure Python formulas to calculate unit and batch Cost of Goods Manufactured (COGM) with zero drift. Itemizes costs across 6 distinct buckets: Material (M1), Labor (M2), Machine (M3), Energy, Quality Testing, and Eco-Packaging."
           }
         ],
-        "source": "btp\\Product_Cost_Simulator_AIS_Experience_Centre1-1.docx",
-        "words": 45
+        "source": "content/curated/product-cost-simulator.json",
+        "words": 34
       },
-      "badge": "Slide 8 of 8",
-      "caption": "Enterprise production workflow stage 8 for Product Cost Simulator & Multi-Tier BOM Explosion.",
-      "botDialogue": "Headline metric: 76.4% Faster Quote Cycle Time & \u20b912.80 Crore Annual Margin Leakage Averted.",
-      "botPose": "point",
-      "botChat": [
-        "Headline metric: 76.4% Faster Quote Cycle Time & \u20b912.80 Crore Annual Margin Leakage Averted."
+      "bullets": [
+        "100% deterministic calculation in Python: no artificial intelligence hallucinations in numbers.",
+        "Itemizes 6 unit cost buckets: Material (M1), Labor (M2), Machine (M3), Energy, Quality, and Packaging.",
+        "Full Cost of Goods Manufactured (COGM) rollup computed per individual unit and scaled per batch.",
+        "Real-time recalculation: any BOM or routing adjustment instantly refreshes cost schedules."
       ],
-      "botChatMode": "condensed"
+      "botDialogue": "100% deterministic Python formulas calculate the 6-bucket COGM rollup with zero drift.",
+      "botPose": "laptop",
+      "badge": "4 of 6",
+      "caption": "Deterministic 6-Bucket 3M Cost Engine (COGM).",
+      "imageUrl": "/assets/apps/product-cost-simulator/c10_1.webp",
+      "screenshot": "/assets/apps/product-cost-simulator/c10_1.webp",
+      "hotspots": [
+        {
+          "x": 32,
+          "y": 36,
+          "label": "6-Bucket COGM Schedule",
+          "tooltip": "Itemizes Material, Labor, Machine, Energy, Quality, and Packaging."
+        },
+        {
+          "x": 68,
+          "y": 64,
+          "label": "Deterministic Engine",
+          "tooltip": "FastAPI Python service executing zero-drift cost formulas."
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "id": "card-5",
+      "type": "live-ui",
+      "title": "Net ATP Stock Check, Margin Pricing & 5-Stage Approval",
+      "subtitle": "Product Cost Simulator & Multi-Tier BOM Explosion",
+      "description": {
+        "plain": "Validates batch material feasibility against S/4HANA inventory, reservations, and lead times. Applies factory overhead percentages and target gross margins to calculate unit bid pricing, routing proposals through a 5-stage audited approval pipeline.",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Validates batch material feasibility against S/4HANA inventory, reservations, and lead times. Applies factory overhead percentages and target gross margins to calculate unit bid pricing, routing proposals through a 5-stage audited approval pipeline."
+          }
+        ],
+        "source": "content/curated/product-cost-simulator.json",
+        "words": 32
+      },
+      "bullets": [
+        "Checks batch material feasibility against S/4HANA stock on hand, reservations, and open POs.",
+        "Identifies component shortages and calculates production start windows from supplier lead times.",
+        "Applies factory overhead percentages and target gross margins to derive unit and batch bid pricing.",
+        "Enforces a 5-stage approval pipeline with Delivery and Finance sign-off audit trails."
+      ],
+      "botDialogue": "Verify S/4HANA material availability and shape target margins with multi-stage approval governance.",
+      "botPose": "point",
+      "badge": "5 of 6",
+      "caption": "Net ATP Stock Check, Margin Pricing & 5-Stage Approval.",
+      "imageUrl": "/assets/apps/product-cost-simulator/c11_1.webp",
+      "screenshot": "/assets/apps/product-cost-simulator/c11_1.webp",
+      "hotspots": [
+        {
+          "x": 28,
+          "y": 35,
+          "label": "Net ATP Availability Check",
+          "tooltip": "Validates on-hand inventory, reservations, and supplier lead times."
+        },
+        {
+          "x": 72,
+          "y": 62,
+          "label": "5-Stage Approval Pipeline",
+          "tooltip": "Audited sign-off stages across Delivery, Finance, and Commercial leadership."
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "id": "card-6",
+      "type": "impact",
+      "title": "Client Proposal Export, Costing Velocity & Margin ROI",
+      "subtitle": "Product Cost Simulator & Multi-Tier BOM Explosion",
+      "description": {
+        "plain": "Generates professional client Word proposals and internal commercial rate cards in one click. Slashes techno-commercial turnaround from weeks to under 30 minutes while safeguarding a 4.2% margin improvement across bids.",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Generates professional client Word proposals and internal commercial rate cards in one click. Slashes techno-commercial turnaround from weeks to under 30 minutes while safeguarding a 4.2% margin improvement across bids."
+          }
+        ],
+        "source": "content/curated/product-cost-simulator.json",
+        "words": 30
+      },
+      "bullets": [
+        "Dual Word Proposal Generation: 1-click export of branded client proposals and internal audit rate cards.",
+        "85% Faster Costing Cycles: Cuts pre-bid techno-commercial turnaround from weeks to under 30 minutes.",
+        "100% Deterministic Precision: Eliminates spreadsheet calculation errors across multi-tier bids.",
+        "4.2% Protected Gross Margin: Prevents unpriced machine downtime and unexpected energy overheads."
+      ],
+      "botDialogue": "Export client-ready proposals in minutes and protect gross margins with deterministic costing.",
+      "botPose": "present",
+      "badge": "6 of 6",
+      "caption": "Client Proposal Export, Costing Velocity & Margin ROI.",
+      "imageUrl": "/assets/apps/product-cost-simulator/c15_1.webp",
+      "screenshot": "/assets/apps/product-cost-simulator/c15_1.webp",
+      "hotspots": [],
+      "metrics": [
+        {
+          "value": "85%",
+          "label": "Costing Cycle Cut",
+          "delta": "from Weeks to Mins"
+        },
+        {
+          "value": "100%",
+          "label": "Formula Precision",
+          "delta": "Zero Drift"
+        },
+        {
+          "value": "4.2%",
+          "label": "Protected Margin",
+          "delta": "+4.2%"
+        },
+        {
+          "value": "1-Click",
+          "label": "Proposal Export",
+          "delta": "Word & CSV"
+        }
+      ]
     }
   ],
+  "contact": {
+    "name": "Abhiyanta Sales Team",
+    "role": "Sales Team, Abhiyanta India Solutions",
+    "email": "sales@abhiyantatech.com",
+    "teamsUrl": "https://teams.microsoft.com/l/chat/0/0?users=sales@abhiyantatech.com"
+  },
   "closing": {
     "liveDemoInfo": "Live SAP BTP Cloud Foundry tenant accessible for authenticated enterprise reviewers. Single Sign-On enabled with automated role segregation.",
     "feedbackUrl": "https://abhiyantaindia.com"
   },
-  "contact": {
-    "name": "Manisha Sawarkar",
-    "role": "Sales Head, Abhiyanta India Solutions",
-    "email": "Manisha.s@abhiyantatech.com",
-    "teamsUrl": "https://teams.microsoft.com/l/chat/0/0?users=Manisha.s@abhiyantatech.com"
-  },
   "architecture": {
     "badge": "Clean Core Architecture Certified",
-    "title": "Product Cost Simulator & Multi-Tier BOM Explosion \u2014 Enterprise Blueprint",
+    "title": "Product Cost Simulator & Multi-Tier BOM Explosion: Enterprise Blueprint",
     "subtitle": "Modular 3-Tier decoupled cloud topology compliant with SAP Clean Core mandate.",
     "tiers": [
       {
@@ -300,6 +344,36 @@
         "text": "Released CDS Views, standard OData v4 APIs, and touchless transaction settlement without modifying ERP standard tables."
       }
     ],
+    "topology": {
+      "boundaryNote": "Clean Core Boundary: Pure Python FastAPI 3M costing runs on BTP with PostgreSQL, reading S/4HANA BOM/ATP data cleanly.",
+      "nodes": [
+        { "id": "ui-tender", "tier": 1, "label": "Tender & RFP UI", "sublabel": "React 19 + TanStack", "detail": "Presales intake wizard for uploading PDF/DOCX manufacturing RFPs and reviewing source-quoted clauses.", "sapArtifact": "8 Manufacturing Screens" },
+        { "id": "ui-bom", "tier": 1, "label": "BOM & Routing Studio", "sublabel": "Live Scrap & Margin", "detail": "Interactive multi-tier BOM editor, machine rate card, batch overhead tuner, and gross margin simulator.", "sapArtifact": "Live Cost Simulator" },
+        { "id": "ui-export", "tier": 1, "label": "Proposal & BOQ Export", "sublabel": "DOCX & CSV Builder", "detail": "Generates client-facing branded Word proposals and internal audited cost rate-card packs.", "sapArtifact": "python-docx Export" },
+        { "id": "btp-rfp", "tier": 2, "label": "RFP Scope Extractor", "sublabel": "AI Clause Mapping", "detail": "Scans manufacturing tenders for PP/MM/QM scope, dates, and penalties with exact-match source badges.", "sapArtifact": "FastAPI AI Brief" },
+        { "id": "btp-cogm", "tier": 2, "label": "Python 3M Cost Engine", "sublabel": "6-Bucket COGM", "detail": "Deterministic code-only calculation across Material, Labor, Machine, Energy, Quality, and Packaging.", "sapArtifact": "SQLAlchemy + Alembic" },
+        { "id": "btp-gate", "tier": 2, "label": "Approval & XSUAA", "sublabel": "BTP PostgreSQL", "detail": "Manages 5-stage Delivery/Finance approval audit trails and role-based scopes via SAP App Router.", "sapArtifact": "MTA + XSUAA Auth" },
+        { "id": "s4-bom", "tier": 3, "label": "Product Master & BOM", "sublabel": "5 Production Models", "detail": "Grounded S/4HANA S21 BOM definitions for 5G Phone, EV Battery, Turbine, Crankshaft, and Switchgear.", "sapArtifact": "CSAP / BOM CDS Views" },
+        { "id": "s4-route", "tier": 3, "label": "Work Center Routings", "sublabel": "Machine & kWh Rates", "detail": "Standard setup minutes, run times, labor hours, and energy kWh rates per plant work center.", "sapArtifact": "CRHD / PLPO Tables" },
+        { "id": "s4-atp", "tier": 3, "label": "Net ATP & Open POs", "sublabel": "Inventory Feasibility", "detail": "Compares batch BOM requirements plus scrap against on-hand stock, reservations, and supplier lead times.", "sapArtifact": "ATP Stock Check API" }
+      ],
+      "edges": [
+        { "from": "ui-tender", "to": "btp-rfp", "protocol": "PDF / DOCX Intake" },
+        { "from": "btp-rfp", "to": "btp-cogm", "protocol": "Scoped Modules & Qty" },
+        { "from": "s4-bom", "to": "btp-cogm", "protocol": "BOM CDS / OData" },
+        { "from": "s4-route", "to": "btp-cogm", "protocol": "Routing Rates" },
+        { "from": "s4-atp", "to": "ui-bom", "protocol": "Net ATP Check" },
+        { "from": "btp-cogm", "to": "ui-bom", "protocol": "6-Bucket Rollup" },
+        { "from": "ui-bom", "to": "btp-gate", "protocol": "Approval Audit" },
+        { "from": "btp-gate", "to": "ui-export", "protocol": "BOQ CSV & DOCX" }
+      ],
+      "flowSteps": [
+        { "step": 1, "title": "RFP Upload & Clause Extraction", "summary": "Presales uploads a PDF/DOCX tender; AI maps SAP PP/MM/QM scope with exact-match source citations.", "activeNodes": ["ui-tender", "btp-rfp"], "protocol": "Clause Extraction" },
+        { "step": 2, "title": "S/4HANA Grounding & 6-Bucket COGM", "summary": "Deterministic Python engine pulls S/4HANA BOMs and work center rates to calculate Material, Labor, Machine, Energy, Quality, and Packaging.", "activeNodes": ["s4-bom", "s4-route", "btp-cogm", "ui-bom"], "protocol": "Zero-Drift Python" },
+        { "step": 3, "title": "Net ATP Feasibility Verification", "summary": "Compares batch requirements including scrap allowance against stock on hand and open POs to flag shortages.", "activeNodes": ["s4-atp", "ui-bom"], "protocol": "Net ATP Check" },
+        { "step": 4, "title": "5-Stage Sign-Off & Proposal Export", "summary": "Delivery and Finance approve target margin in the XSUAA-secured pipeline and export client-ready Word documents.", "activeNodes": ["btp-gate", "ui-export"], "protocol": "XSUAA Audit" }
+      ]
+    },
     "chipsTitle": "Provisioned SAP Cloud Services:",
     "chips": [
       "SAP BTP Cloud Foundry",
@@ -307,5 +381,9 @@
       "SAP Event Mesh",
       "SAP HANA Cloud"
     ]
+  },
+  "videoDemo": {
+    "url": "/assets/video/demos/product-cost-simulator.mp4",
+    "title": "Product Cost Simulator & Multi-Tier BOM Explosion Live Demo"
   }
 }

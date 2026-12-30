@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
 :root {
   --bg: #43A0FB;
   --surface: #FFFFFF;
@@ -30,9 +32,36 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 html,
-body {
+body,
+input,
+textarea,
+select,
+button,
+pre,
+code,
+kbd,
+samp {
   margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+* {
+  font-family: inherit;
+}
+
+body {
   width: 100%;
   min-height: 100vh;
   overflow-x: hidden;
@@ -43,14 +72,48 @@ body {
   background-attachment: fixed;
   background-repeat: no-repeat;
   color: var(--text);
-  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 
+/* Base Accessible Interaction Affordances (R-39) */
+a[href],
+button:not(:disabled),
+select,
+summary,
+input[type="checkbox"]:not(:disabled),
+input[type="radio"]:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+[role="checkbox"]:not([aria-disabled="true"]),
+[role="tab"]:not([aria-disabled="true"]) {
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+/* Universal Keyboard Focus Indicators (R-32) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="button"]:focus-visible,
+[role="checkbox"]:focus-visible,
+[tabindex="0"]:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
 /* 4K UHD Large Screen / Boardroom Display Scaling */
 @media (min-width: 2560px) {
-  :root {
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
     font-size: 125%;
   }
 }
@@ -234,6 +297,15 @@ p {
   }
 }
 
+@keyframes progressLinear {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
 .desc-fade-in {
   animation: descFadeIn 250ms ease-out forwards;
 }
@@ -245,3 +317,5 @@ p {
     transform: none;
   }
 }
+
+

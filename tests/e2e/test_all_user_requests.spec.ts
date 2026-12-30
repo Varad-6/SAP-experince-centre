@@ -67,7 +67,7 @@ test.describe('Comprehensive Verification: User Requests Audit v3', () => {
     await page.waitForTimeout(400);
     const contactDialog = page.locator('role=dialog');
     await expect(contactDialog).toBeVisible();
-    await expect(page.locator('text=Manisha Sawarkar')).toBeVisible();
+    await expect(page.locator('text=Abhiyanta Sales Team')).toBeVisible();
 
     // Close contact dialog
     const closeDialogBtn = page.getByRole('button', { name: /Close/i }).or(page.locator('button:has(svg.lucide-x)'));
@@ -112,7 +112,7 @@ test.describe('Comprehensive Verification: User Requests Audit v3', () => {
     await solutionContactBtn.click();
     await page.waitForTimeout(400);
     await expect(contactDialog).toBeVisible();
-    await expect(page.locator('text=Manisha Sawarkar')).toBeVisible();
+    await expect(page.locator('text=Abhiyanta Sales Team')).toBeVisible();
     await closeDialogBtn.first().click();
     await page.waitForTimeout(300);
 

@@ -18,8 +18,8 @@ const ContactDialog = dynamic(
 import {
   ChevronLeft,
   ChevronRight,
+  ArrowRight,
   Mail,
-  ExternalLink,
   RotateCcw,
   ShieldCheck,
   CheckCircle2,
@@ -28,6 +28,7 @@ import {
 } from 'lucide-react';
 
 // Card Type Subcomponents
+import { DemoBriefing } from './DemoBriefing';
 import { HookCard } from './CardTypes/HookCard';
 import { ChallengeCard } from './CardTypes/ChallengeCard';
 import { SolutionCard } from './CardTypes/SolutionCard';
@@ -46,8 +47,8 @@ export interface SlideDeckProps {
 
 export const SlideDeck: React.FC<SlideDeckProps> = ({ appData, slug }) => {
   const router = useRouter();
-  // Slide index 0..totalCards-1; slide index totalCards = Closing
-  const [slideIndex, setSlideIndex] = useState<number>(0);
+  // Slide index -1 = Business Problem & Abhiyanta Solution Brief; 0..totalCards-1 = Slides; totalCards = Closing
+  const [slideIndex, setSlideIndex] = useState<number>(-1);
   const [isContactOpen, setIsContactOpen] = useState<boolean>(false);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
   const [isMobile, setIsMobile] = useState<boolean>(false);
@@ -90,10 +91,41 @@ export const SlideDeck: React.FC<SlideDeckProps> = ({ appData, slug }) => {
     return () => document.removeEventListener('fullscreenchange', handleFsChange);
   }, []);
 
-  const totalCards = appData.cards?.length || 8;
+  const totalCards = appData.cards?.length || 6;
+  const isBriefing = slideIndex < 0;
   const isClosing = slideIndex >= totalCards;
-  const currentCard = isClosing ? null : appData.cards[slideIndex] || appData.cards[0];
-  const hasText = !isClosing && Boolean(currentCard?.description);
+  const currentCard = isBriefing || isClosing ? null : appData.cards[slideIndex] || appData.cards[0];
+  const hasText = !isBriefing && !isClosing && Boolean(currentCard?.description);
+
+  const impactMetrics = useMemo(() => {
+    const impactCard = appData.cards?.find(
+      (c) => c.type === 'impact' && Array.isArray(c.metrics) && c.metrics.length > 0
+    );
+    return (impactCard?.metrics || []) as Array<{ value: string; label: string; delta?: string }>;
+  }, [appData.cards]);
+
+  const briefingData = useMemo(() => {
+    if (appData.briefing) return appData.briefing;
+    const firstCard = appData.cards?.[0];
+    const plainText =
+      typeof firstCard?.description === 'string'
+        ? firstCard.description
+        : firstCard?.description?.plain || appData.intro || appData.heroHeadline;
+    return {
+      problemHeadline: firstCard?.title || 'Enterprise Operational Bottleneck',
+      problemSummary: plainText,
+      problemPoints: (firstCard?.bullets || []).slice(0, 3),
+      solutionHeadline: appData.heroHeadline,
+      solutionSummary: appData.intro || appData.basicIntro || appData.heroHeadline,
+      solutionPoints: appData.sapComponents
+        .slice(0, 3)
+        .map((comp) => `Clean Core implementation integrated via ${comp}.`),
+      botDialogue:
+        firstCard?.botDialogue ||
+        appData.basicIntro ||
+        `Welcome! First review the business problem and what Abhiyanta is solving in ${appData.title}.`,
+    };
+  }, [appData]);
 
   const quickPrompts = useMemo(() => getQuickPrompts(slug), [slug]);
   const [selectedPrompt, setSelectedPrompt] = useState<QuickPrompt | null>(null);
@@ -115,15 +147,19 @@ export const SlideDeck: React.FC<SlideDeckProps> = ({ appData, slug }) => {
     setBubbleKey((k) => k + 1);
   }, []);
 
-  const currentDialogue = isClosing
-    ? 'Thank you for reviewing our enterprise solution architecture! Reach out to schedule an executive demonstration or test-drive live in our SAP BTP tenant.'
-    : selectedPrompt
+  const currentDialogue = isBriefing
+    ? selectedPrompt
       ? selectedPrompt.answer
-      : !hasText
-        ? ''
-        : Array.isArray(currentCard?.botChat) && currentCard.botChat.length > 0
-          ? currentCard.botChat.join(' ')
-          : (currentCard?.botChat as unknown as string) || currentCard?.botDialogue || '';
+      : briefingData.botDialogue
+    : isClosing
+      ? 'Thank you for reviewing our enterprise solution architecture! Reach out to schedule an executive demonstration or test-drive live in our SAP BTP tenant.'
+      : selectedPrompt
+        ? selectedPrompt.answer
+        : !hasText
+          ? ''
+          : Array.isArray(currentCard?.botChat) && currentCard.botChat.length > 0
+            ? currentCard.botChat.join(' ')
+            : (currentCard?.botChat as unknown as string) || currentCard?.botDialogue || '';
 
   const DEFAULT_CARD_POSES: ActivePoseName[] = [
     'present', // Card 1: Hook
@@ -137,13 +173,17 @@ export const SlideDeck: React.FC<SlideDeckProps> = ({ appData, slug }) => {
   ];
 
   const currentPose: ActivePoseName = resolvePose(
-    isClosing
-      ? 'thanks'
-      : selectedPrompt
+    isBriefing
+      ? selectedPrompt
         ? (selectedPrompt.pose || 'explain')
-        : !hasText
-          ? 'idle'
-          : currentCard?.botPose || DEFAULT_CARD_POSES[slideIndex % DEFAULT_CARD_POSES.length] || 'present'
+        : 'present'
+      : isClosing
+        ? 'thanks'
+        : selectedPrompt
+          ? (selectedPrompt.pose || 'explain')
+          : !hasText
+            ? 'idle'
+            : currentCard?.botPose || DEFAULT_CARD_POSES[slideIndex % DEFAULT_CARD_POSES.length] || 'present'
   );
 
   const [botHead, setBotHead] = useState<{ headX: number; hairTopY: number; headW: number } | undefined>(undefined);
@@ -166,13 +206,11 @@ export const SlideDeck: React.FC<SlideDeckProps> = ({ appData, slug }) => {
     return () => window.removeEventListener('resize', updateStage);
   }, [slideIndex, hasText]);
 
-  // Dynamically compute available bot height:
-  // available = stageHeight - bubbleHeight - 52 - 8; botHeight = clamp(available, 150, 380)
-  const bubbleEstimatedH = currentDialogue ? (currentDialogue.length > 80 ? 150 : 110) : 0;
-  const hairClearance = 52;
-  const safePad = 8;
-  const available = stageHeight - bubbleEstimatedH - hairClearance - safePad;
-  const botHeight = isMobile ? 125 : Math.max(150, Math.min(380, Math.round(available)));
+  // Dynamically compute available bot height for inline bubble + mascot stack
+  const hasPrompts = quickPrompts && quickPrompts.length > 0;
+  const bubbleEstimatedH = currentDialogue && isBubbleOpen ? (hasPrompts ? 240 : 135) : 0;
+  const available = stageHeight - bubbleEstimatedH - 12;
+  const botHeight = isMobile ? 125 : Math.max(105, Math.min(300, Math.round(available)));
 
   const handleHeadPosition = useCallback((pos: HeadPosition) => {
     setBotHead((prev) => {
@@ -197,7 +235,7 @@ export const SlideDeck: React.FC<SlideDeckProps> = ({ appData, slug }) => {
   }, [slideIndex, totalCards, router, slug]);
 
   const goPrev = useCallback(() => {
-    if (slideIndex > 0) {
+    if (slideIndex > -1) {
       setSlideIndex((prev) => prev - 1);
     }
   }, [slideIndex]);
@@ -207,14 +245,16 @@ export const SlideDeck: React.FC<SlideDeckProps> = ({ appData, slug }) => {
   };
 
   const restart = useCallback(() => {
-    setSlideIndex(0);
+    setSlideIndex(-1);
   }, []);
 
   // Keyboard navigation: ArrowRight / Space advances, ArrowLeft goes back, F toggles Fullscreen
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (isContactOpen) return;
-      if (['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement)?.tagName)) return;
+      const tag = (e.target as HTMLElement)?.tagName;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) return;
+      if (e.key === ' ' && ['BUTTON', 'A'].includes(tag)) return;
 
       if (e.key === 'ArrowRight' || e.key === ' ') {
         e.preventDefault();
@@ -234,6 +274,18 @@ export const SlideDeck: React.FC<SlideDeckProps> = ({ appData, slug }) => {
 
   // Render active card content
   const renderCardContent = () => {
+    if (isBriefing) {
+      return (
+        <DemoBriefing
+          solutionTitle={appData.title}
+          briefing={briefingData}
+          sapComponents={appData.sapComponents}
+          impactMetrics={impactMetrics}
+          totalSlides={totalCards}
+        />
+      );
+    }
+
     if (isClosing) {
       return (
         <div className="py-4 sm:py-6 text-center space-y-4">
@@ -263,7 +315,7 @@ export const SlideDeck: React.FC<SlideDeckProps> = ({ appData, slug }) => {
               className="btn btn-primary inline-flex items-center gap-2"
             >
               <Mail className="w-4 h-4" />
-              <span>Contact Sales Head</span>
+              <span>Contact Sales Team</span>
             </button>
 
             <button
@@ -303,17 +355,19 @@ export const SlideDeck: React.FC<SlideDeckProps> = ({ appData, slug }) => {
     }
   };
 
-  const progressPercent = isClosing ? 100 : Math.round(((slideIndex + 1) / totalCards) * 100);
+  const progressPercent = isClosing
+    ? 100
+    : Math.round(((slideIndex + 2) / (totalCards + 2)) * 100);
 
   return (
-    <div className="h-auto min-h-screen lg:h-[100dvh] lg:max-h-[100dvh] text-[var(--text)] flex flex-col justify-between transition-colors duration-300 bg-transparent p-2 sm:p-3 lg:p-4 max-w-[1440px] mx-auto overflow-y-auto lg:overflow-hidden">
+    <div className="h-auto min-h-screen lg:h-[100dvh] lg:max-h-[100dvh] text-[var(--text)] flex flex-col justify-between transition-colors duration-300 bg-transparent p-2 sm:p-2.5 lg:p-3 max-w-[1440px] mx-auto overflow-y-auto lg:overflow-hidden">
       {/* 1. Top Header Bar */}
-      <div className="shrink-0 mb-1.5 sm:mb-2">
-        <div className="flex items-center justify-between gap-2 sm:gap-4 mb-2">
+      <div className="shrink-0 mb-1.5">
+        <div className="flex items-center justify-between gap-2 sm:gap-4 mb-1.5">
           <Link
             href={`/solution/${slug}`}
             prefetch={true}
-            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-2)] text-xs font-semibold text-[var(--navy)] transition-colors shadow-xs truncate max-w-[180px] sm:max-w-md"
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[44px] rounded-lg border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-2)] text-xs font-semibold text-[var(--navy)] transition-colors shadow-xs truncate max-w-[180px] sm:max-w-md"
           >
             <ChevronLeft className="w-4 h-4 shrink-0" />
             <span>Back to Overview</span>
@@ -327,7 +381,7 @@ export const SlideDeck: React.FC<SlideDeckProps> = ({ appData, slug }) => {
               onClick={toggleFullscreen}
               title={isFullscreen ? 'Exit Fullscreen [F]' : 'Enter Executive Fullscreen [F]'}
               aria-label={isFullscreen ? 'Exit Fullscreen' : 'Enter Executive Fullscreen'}
-              className={`inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-md border text-xs font-semibold transition-all cursor-pointer shadow-xs ${
+              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 min-h-[44px] rounded-md border text-xs font-semibold transition-all cursor-pointer shadow-xs ${
                 isFullscreen
                   ? 'bg-[var(--surface-2)] border-[var(--brand)] text-[var(--brand)] hover:bg-[var(--surface)]'
                   : 'bg-[var(--surface)] border-[var(--border)] text-[var(--navy)] hover:bg-[var(--surface-2)] hover:border-[var(--brand)]'
@@ -345,8 +399,12 @@ export const SlideDeck: React.FC<SlideDeckProps> = ({ appData, slug }) => {
             </button>
 
             {/* Slide Indicator Badge */}
-            <div className="shrink-0 px-2 sm:px-2.5 py-1 rounded-md bg-[var(--surface)] border border-[var(--border)] text-xs font-semibold text-[var(--navy)] shadow-xs">
-              {isClosing ? 'Summary' : `Slide ${slideIndex + 1} of ${totalCards}`}
+            <div className="shrink-0 px-2.5 sm:px-3 py-2 rounded-md bg-[var(--surface)] border border-[var(--border)] text-xs font-semibold text-[var(--navy)] shadow-xs">
+              {isBriefing
+                ? 'Problem & Solution Brief'
+                : isClosing
+                  ? 'Summary'
+                  : `Slide ${slideIndex + 1} of ${totalCards}`}
             </div>
           </div>
         </div>
@@ -363,23 +421,41 @@ export const SlideDeck: React.FC<SlideDeckProps> = ({ appData, slug }) => {
       {/* 2. Main Presentation Cockpit (2 Columns: Left Slide, Right Bot Presenter & Descriptions) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-4 flex-1 min-h-0 h-full max-h-full items-stretch overflow-hidden">
         {/* Left Column (8 cols): Slide Card with Integrated Navigation */}
-        <div className="lg:col-span-8 flex flex-col justify-between card p-3 sm:p-4 lg:p-5 bg-[var(--surface)] border border-[var(--border)] shadow-[var(--shadow)] overflow-hidden h-full min-h-0 max-h-full">
+        <div className="lg:col-span-8 flex flex-col justify-between card p-3 sm:p-3.5 lg:p-4 bg-[var(--surface)] border border-[var(--border)] shadow-[var(--shadow)] overflow-hidden h-full min-h-0 max-h-full">
           {/* Card Title Header */}
-          {!isClosing && currentCard && (
-            <div className="shrink-0 flex items-start sm:items-center justify-between gap-3 mb-2 pb-2 border-b border-[var(--border)]">
+          {isBriefing ? (
+            <div className="shrink-0 flex items-start sm:items-center justify-between gap-3 mb-2 pb-1.5 border-b border-[var(--border)]">
               <div className="min-w-0 flex-1">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--brand)] block">
-                  {currentCard.type.toUpperCase()}
+                <span className="text-[11px] font-semibold text-[var(--brand)] block">
+                  Pre-Demo Executive Briefing
                 </span>
-                <h3 className="text-sm sm:text-base lg:text-lg font-bold text-[var(--navy)] leading-tight truncate">
-                  {currentCard.title}
-                </h3>
+                <h1 className="text-base sm:text-lg font-bold text-[var(--navy)] leading-tight truncate">
+                  {appData.title.split(/[:\u2014]/)[0]}
+                </h1>
               </div>
-              <div className="shrink-0 inline-flex items-center gap-1.5 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-xs font-semibold text-[var(--navy)] whitespace-nowrap shadow-2xs">
+              <div className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-xs font-semibold text-[var(--navy)] whitespace-nowrap shadow-2xs">
                 <ShieldCheck className="w-3.5 h-3.5 text-[var(--ok)] shrink-0" />
                 <span>Clean Core</span>
               </div>
             </div>
+          ) : (
+            !isClosing &&
+            currentCard && (
+              <div className="shrink-0 flex items-start sm:items-center justify-between gap-3 mb-2 pb-2 border-b border-[var(--border)]">
+                <div className="min-w-0 flex-1">
+                  <span className="text-[11px] font-semibold text-[var(--brand)] block">
+                    {currentCard.type === 'impact' ? 'Business Impact & ROI' : 'Workflow Screen'}
+                  </span>
+                  <h3 className="text-sm sm:text-base lg:text-lg font-bold text-[var(--navy)] leading-tight truncate">
+                    {currentCard.title}
+                  </h3>
+                </div>
+                <div className="shrink-0 inline-flex items-center gap-1.5 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-xs font-semibold text-[var(--navy)] whitespace-nowrap shadow-2xs">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[var(--ok)] shrink-0" />
+                  <span>Clean Core</span>
+                </div>
+              </div>
+            )
           )}
 
           {/* Dynamic Card Content - Strictly constrained to fit slide box */}
@@ -388,13 +464,13 @@ export const SlideDeck: React.FC<SlideDeckProps> = ({ appData, slug }) => {
           </div>
 
           {/* Bottom Integrated Navigation Row with Horizontal Scroll */}
-          <div className="shrink-0 flex items-center justify-between gap-1.5 sm:gap-2 pt-2.5 border-t border-[var(--border)] mt-1.5">
+          <div className="shrink-0 flex items-center justify-between gap-1.5 sm:gap-2 pt-2 border-t border-[var(--border)] mt-1">
             <button
               type="button"
               onClick={goPrev}
-              disabled={slideIndex === 0}
-              className={`btn btn-secondary shrink-0 min-h-[40px] px-3 sm:px-4 text-xs font-semibold inline-flex items-center gap-1.5 ${
-                slideIndex === 0 ? 'opacity-40 cursor-not-allowed' : ''
+              disabled={isBriefing}
+              className={`btn btn-secondary shrink-0 min-h-[44px] px-3 sm:px-4 text-xs font-semibold inline-flex items-center gap-1.5 ${
+                isBriefing ? 'opacity-40 cursor-not-allowed' : ''
               }`}
             >
               <ChevronLeft className="w-3.5 h-3.5" />
@@ -409,13 +485,25 @@ export const SlideDeck: React.FC<SlideDeckProps> = ({ appData, slug }) => {
                   WebkitOverflowScrolling: 'touch',
                 }}
               >
+                <button
+                  type="button"
+                  onClick={() => goToSlide(-1)}
+                  aria-label="Jump to problem and solution brief"
+                  className={`shrink-0 min-h-[44px] px-3 rounded-lg text-xs font-semibold transition-all flex items-center justify-center cursor-pointer ${
+                    isBriefing
+                      ? 'bg-[var(--brand)] text-white shadow-xs'
+                      : 'bg-[var(--surface-2)] text-[var(--text-dim)] hover:bg-[var(--brand-50)] hover:text-[var(--brand)]'
+                  }`}
+                >
+                  Brief
+                </button>
                 {Array.from({ length: totalCards }).map((_, i) => (
                   <button
                     key={i}
                     type="button"
                     onClick={() => goToSlide(i)}
                     aria-label={`Jump to slide ${i + 1}`}
-                    className={`shrink-0 min-w-[34px] sm:min-w-[38px] h-[38px] px-2 rounded-lg text-xs font-bold font-mono transition-all flex items-center justify-center cursor-pointer ${
+                    className={`shrink-0 min-w-[44px] min-h-[44px] px-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center cursor-pointer ${
                       slideIndex === i
                         ? 'bg-[var(--brand)] text-white shadow-xs'
                         : 'bg-[var(--surface-2)] text-[var(--text-dim)] hover:bg-[var(--brand-50)] hover:text-[var(--brand)]'
@@ -428,7 +516,7 @@ export const SlideDeck: React.FC<SlideDeckProps> = ({ appData, slug }) => {
                   type="button"
                   onClick={() => goToSlide(totalCards)}
                   aria-label="Jump to closing slide"
-                  className={`shrink-0 min-w-[44px] h-[38px] px-3 rounded-lg text-xs font-bold transition-all flex items-center justify-center cursor-pointer ${
+                  className={`shrink-0 min-w-[44px] min-h-[44px] px-3 rounded-lg text-xs font-bold transition-all flex items-center justify-center cursor-pointer ${
                     isClosing
                       ? 'bg-[var(--brand)] text-white shadow-xs'
                       : 'bg-[var(--surface-2)] text-[var(--text-dim)] hover:bg-[var(--brand-50)] hover:text-[var(--brand)]'
@@ -442,10 +530,22 @@ export const SlideDeck: React.FC<SlideDeckProps> = ({ appData, slug }) => {
             <button
               type="button"
               onClick={goNext}
-              className="btn btn-primary shrink-0 min-h-[40px] px-3 sm:px-4.5 text-xs font-semibold inline-flex items-center gap-1.5"
+              className="btn btn-primary shrink-0 min-h-[44px] px-3.5 sm:px-5 text-xs font-semibold inline-flex items-center gap-1.5"
             >
-              <span>{slideIndex === totalCards - 1 ? 'Summary' : isClosing ? 'Done' : 'Next'}</span>
-              <ChevronRight className="w-3.5 h-3.5" />
+              <span>
+                {isBriefing
+                  ? 'Start Walkthrough'
+                  : slideIndex === totalCards - 1
+                    ? 'Summary'
+                    : isClosing
+                      ? 'Done'
+                      : 'Next'}
+              </span>
+              {isBriefing ? (
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              ) : (
+                <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+              )}
             </button>
           </div>
         </div>
@@ -455,23 +555,39 @@ export const SlideDeck: React.FC<SlideDeckProps> = ({ appData, slug }) => {
           {/* Header Row: Slide Label + Hide Guide Button */}
           <div className="flex items-center justify-between gap-2 mb-2 pb-2 border-b border-[var(--border)] shrink-0">
             <div className="text-xs font-semibold text-[var(--navy)] truncate">
-              {isClosing
-                ? 'Summary · Architecture Verification'
-                : currentCard?.title?.toLowerCase().startsWith('slide')
-                ? `Slide ${slideIndex + 1} · ${currentCard?.type}`
-                : `Slide ${slideIndex + 1} · ${currentCard?.title || ''}`}
+              {isBriefing
+                ? 'Briefing · Business Context'
+                : isClosing
+                  ? 'Summary · Architecture Verification'
+                  : currentCard?.title?.toLowerCase().startsWith('slide')
+                    ? `Slide ${slideIndex + 1} · ${currentCard?.type}`
+                    : `Slide ${slideIndex + 1} · ${currentCard?.title || ''}`}
             </div>
 
             {/* Guide Toggle: Hide / Show */}
             <button
               type="button"
               onClick={() => setIsGuideHidden((prev) => !prev)}
-              className="inline-flex items-center px-2.5 py-1 rounded-md bg-[var(--surface)] hover:bg-[var(--surface-2)] text-xs font-medium text-slate-700 hover:text-[var(--brand)] border border-[var(--border)] transition-colors cursor-pointer shrink-0"
+              className="inline-flex items-center px-3 min-h-[44px] rounded-md bg-[var(--surface)] hover:bg-[var(--surface-2)] text-xs font-medium text-slate-700 hover:text-[var(--brand)] border border-[var(--border)] transition-colors cursor-pointer shrink-0"
               aria-label={isGuideHidden ? 'Show Guide Mascot' : 'Hide Guide Mascot'}
             >
               <span>{isGuideHidden ? 'Show Guide' : 'Hide Guide'}</span>
             </button>
           </div>
+
+          {/* Pre-Demo Briefing Context on Right Column */}
+          {isBriefing && (
+            <div
+              key="desc-briefing"
+              className={`w-full flex flex-col mb-1.5 desc-fade-in ${
+                isGuideHidden ? 'flex-1 max-h-none overflow-y-auto' : 'shrink-0'
+              }`}
+            >
+              <p className="m-0 text-xs sm:text-[13px] leading-[1.45] text-[var(--text-dim)] select-text">
+                Review the operational challenge and Abhiyanta&apos;s Clean Core approach before stepping into Slide 1 of {totalCards}.
+              </p>
+            </div>
+          )}
 
           {/* Slide Description Content */}
           {hasText && currentCard?.description && (
@@ -535,7 +651,7 @@ export const SlideDeck: React.FC<SlideDeckProps> = ({ appData, slug }) => {
 
           {/* Bottom: Bot Stage or Minimized Guide Bar */}
           {!isGuideHidden ? (
-            <div ref={stageRef} className="w-full flex-1 min-h-0 lg:min-h-[38%] flex flex-col justify-end items-center relative mt-3 lg:mt-0 pt-2 border-t border-[var(--border)]">
+            <div ref={stageRef} className="w-full flex-1 min-h-0 flex flex-col justify-end items-center relative mt-1.5 lg:mt-0 pt-2 border-t border-[var(--border)]">
               {/* Mobile In-Card Speech Bubble */}
               {isMobile && currentDialogue && (
                 <div className="w-full mb-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 shadow-xs">
@@ -553,7 +669,7 @@ export const SlideDeck: React.FC<SlideDeckProps> = ({ appData, slug }) => {
                       <button
                         type="button"
                         onClick={handleResetPrompt}
-                        className="shrink-0 text-[10.5px] font-medium text-[var(--brand)] hover:underline cursor-pointer"
+                        className="shrink-0 min-h-[44px] px-2 inline-flex items-center text-[11px] font-medium text-[var(--brand)] hover:underline cursor-pointer"
                         title="Return to slide narration"
                       >
                         Return
@@ -581,7 +697,7 @@ export const SlideDeck: React.FC<SlideDeckProps> = ({ appData, slug }) => {
                                 handleSelectPrompt(p);
                               }
                             }}
-                            className={`text-[11px] font-medium px-2.5 py-1 rounded-md border transition-colors cursor-pointer ${
+                            className={`min-h-[44px] inline-flex items-center text-xs font-medium px-3 py-2 rounded-md border transition-colors cursor-pointer ${
                               isActive
                                 ? 'bg-[var(--brand)] text-white border-[var(--brand)] shadow-xs'
                                 : 'bg-slate-50/90 text-slate-700 border-slate-200 hover:border-slate-300 hover:bg-slate-100 hover:text-[var(--brand)]'
@@ -596,19 +712,17 @@ export const SlideDeck: React.FC<SlideDeckProps> = ({ appData, slug }) => {
                 </div>
               )}
 
-              {/* Desktop Floating Speech Bubble (Above Hair) */}
+              {/* Desktop Inline Speech Bubble (Above Aayam, never overlaps face or clips card) */}
               {!isMobile && currentDialogue && isBubbleOpen && (
                 <BotBubble
                   key={bubbleKey}
                   text={currentDialogue}
                   speakerName="Aayam"
-                  head={botHead}
-                  topSafe={stageTop}
-                  placement="top"
+                  inline={true}
                   showTail={true}
                   durationMs={selectedPrompt ? 45000 : 30000}
                   onDismiss={() => setIsBubbleOpen(false)}
-                  className="w-full max-w-sm mb-2"
+                  className="mb-2 max-h-[calc(100%-115px)]"
                   quickPrompts={quickPrompts}
                   onSelectPrompt={handleSelectPrompt}
                   activePromptId={selectedPrompt?.id || null}
@@ -624,7 +738,7 @@ export const SlideDeck: React.FC<SlideDeckProps> = ({ appData, slug }) => {
                   setIsBubbleOpen(true);
                   setBubbleKey((k) => k + 1);
                 }}
-                className="shrink-0 flex flex-col items-center justify-end relative cursor-pointer group bg-transparent border-0 p-0 focus:outline-none"
+                className="shrink-0 flex flex-col items-center justify-end relative cursor-pointer group bg-transparent border-0 p-0 focus-visible:outline-2 focus-visible:outline-[var(--brand)] rounded-xl"
                 title="Click Aayam to replay guidance"
               >
                 <BotSprite
@@ -644,7 +758,7 @@ export const SlideDeck: React.FC<SlideDeckProps> = ({ appData, slug }) => {
               <button
                 type="button"
                 onClick={() => setIsGuideHidden(false)}
-                className="text-xs font-semibold text-[var(--brand)] hover:underline cursor-pointer"
+                className="min-h-[44px] px-2 inline-flex items-center text-xs font-semibold text-[var(--brand)] hover:underline cursor-pointer"
               >
                 Show Guide Mascot
               </button>

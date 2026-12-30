@@ -341,7 +341,7 @@ export const ActorVideo: React.FC<ActorVideoProps> = ({
           poster={meta.poster}
           muted={muted}
           playsInline
-          preload="auto"
+          preload="metadata"
           className="w-full h-full object-contain pointer-events-none"
         />
       ) : (
@@ -352,7 +352,7 @@ export const ActorVideo: React.FC<ActorVideoProps> = ({
             poster={meta.poster}
             muted={muted}
             playsInline
-            preload="auto"
+            preload="metadata"
             className="hidden"
           />
           <ChromaKeyCanvas

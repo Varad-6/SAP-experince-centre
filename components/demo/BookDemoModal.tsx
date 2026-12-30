@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { GlassPanel } from '@/components/ui/GlassPanel';
 import { Button } from '@/components/ui/Button';
-import { Mail, CheckCircle2, Copy, X, Calendar, Building, User, Sparkles } from 'lucide-react';
+import { Mail, CheckCircle2, Copy, X, Calendar, Building, User } from 'lucide-react';
 
 export interface BookDemoModalProps {
   isOpen: boolean;
@@ -31,8 +31,8 @@ export const BookDemoModal: React.FC<BookDemoModalProps> = ({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    const recipient = 'sales@abhiyanta.com';
-    const subject = encodeURIComponent(`[Enterprise Demo Request] ${solutionTitle} — ${company || 'Client'}`);
+    const recipient = 'sales@abhiyantatech.com';
+    const subject = encodeURIComponent(`[Enterprise Demo Request] ${solutionTitle}: ${company || 'Client'}`);
     const bodyContent = `Hello Abhiyanta India Solutions (AIS) Sales Team,\n\nI would like to schedule an executive demonstration and architecture deep dive for ${solutionTitle}.\n\n--- Client Details ---\nName: ${name}\nCorporate Email: ${email}\nCompany / Organization: ${company}\nPreferred Date/Time: ${preferredDate || 'Earliest available'}\n\nProject Scope & Business Requirements:\n${notes || 'Interested in exploring Clean Core architecture and production deployment.'}\n\nGenerated via AIS Experience Centre (https://sap.abhiyanta.com)`;
 
     // Copy to clipboard for easy fallback
@@ -179,7 +179,7 @@ export const BookDemoModal: React.FC<BookDemoModalProps> = ({
 
             <p className="text-xs text-[#9FB3D1] max-w-sm mx-auto leading-relaxed">
               Your email client was opened with the pre-formatted briefing request to{' '}
-              <span className="text-[#00B8F5] font-mono">sales@abhiyanta.com</span>.
+              <span className="text-[#00B8F5] font-mono">sales@abhiyantatech.com</span>.
               Our Lead Architect team will respond within 2 business hours.
             </p>
 

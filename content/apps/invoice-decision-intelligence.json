@@ -1,10 +1,10 @@
 {
   "slug": "invoice-decision-intelligence",
-  "title": "Invoice Decision Intelligence & Autonomous Approval",
   "pillarId": "p1",
-  "heroHeadline": "Invoice Decision Intelligence & Autonomous Approval \u2014 Enterprise Architecture",
-  "intro": "Enterprise solution overview for Invoice Decision Intelligence & Autonomous Approval.",
+  "title": "Invoice Decision Intelligence & Autonomous Approval",
+  "heroHeadline": "Multimodal Intake & 4-Tier Explainable AI Risk Scoring for AP",
   "basicIntro": "I am Aayam! I will guide you through Invoice Decision Intelligence & Autonomous Approval, demonstrating live production cockpits, Clean Core architecture, and verified business ROI.",
+  "intro": "Enterprise solution overview for Invoice Decision Intelligence & Autonomous Approval.",
   "sapComponents": [
     "SAP BTP Cloud Foundry",
     "SAP S/4HANA Cloud",
@@ -12,262 +12,311 @@
     "SAP HANA Cloud"
   ],
   "hasContent": true,
+  "briefing": {
+    "problemHeadline": "Multi-Channel Invoice Intake Latency & GST Credit Risk",
+    "problemSummary": "Invoices arrive across physical plant gates, AP mailboxes, and government e-invoice portals without unified validation, causing 3-way matching bottlenecks, stalled non-PO approvals, and blocked Input Tax Credit under GST Section 16(2)(aa).",
+    "problemPoints": [
+      "Physical scans, AP emails, and government e-invoices sit in disconnected intake queues.",
+      "Manual checking of SAP LIV tolerances and non-PO utility expenses creates month-end backlogs.",
+      "Unreconciled supplier filings against GSTR-2B expose finance teams to blocked tax credits."
+    ],
+    "solutionHeadline": "Multi-Channel Canonical Intake, LIV Matching & Explainable Decisions",
+    "solutionSummary": "Abhiyanta unifies 300 DPI plant scans, AP emails, and 64-character IRN e-invoices into one canonical ledger, runs deterministic SAP LIV tolerance checks (DQ, PP, BD), explains decisions in 4 parts, and reconciles GSTR-2B before posting.",
+    "solutionPoints": [
+      "Normalizes all 3 invoice intake channels with OCR extraction and duplicate hash checks.",
+      "Evaluates PO, MIGO Goods Receipts, and QM inspection lots (QALS) with 4-part auditable explanations.",
+      "Routes variances to business owners, verifies GSTR-2B tax filings, and simulates MIR7, MIRO, and F110 runs."
+    ],
+    "botDialogue": "Welcome! Review the AP intake bottlenecks and how Abhiyanta delivers auditable 3-way LIV and GSTR-2B compliance."
+  },
   "cards": [
     {
+      "index": 0,
       "id": "card-1",
       "type": "live-ui",
-      "title": "Product Landing & Clean Core Overview",
+      "title": "AP Ingestion Fragmentation & Exception Latency",
       "subtitle": "Invoice Decision Intelligence & Autonomous Approval",
       "description": {
-        "plain": "Caption: Enterprise landing page uniting multi-channel intake, SAP context, and explainable invoice decisioning.\n\nStandard Clean Core compliant interface ensuring zero ERP ledger drift.",
+        "plain": "Fragmented invoice intake across plant security gates, AP inboxes, and tax portals creates verification backlogs. Manual 3-way matching and unapproved commercial variances delay supplier payments and risk forfeiting statutory Input Tax Credit (ITC).",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Caption: Enterprise landing page uniting multi-channel intake, SAP context, and explainable invoice decisioning.",
-              "Standard Clean Core compliant interface ensuring zero ERP ledger drift."
-            ]
+            "type": "p",
+            "text": "Fragmented invoice intake across plant security gates, AP inboxes, and tax portals creates verification backlogs. Manual 3-way matching and unapproved commercial variances delay supplier payments and risk forfeiting statutory Input Tax Credit (ITC)."
           }
         ],
-        "source": "btp\\Invoice_Decision_Intelligence_AIS_Experience_Centre.docx",
-        "words": 23
+        "source": "content/curated/invoice-decision-intelligence.json",
+        "words": 33
       },
-      "badge": "Slide 1 of 8",
-      "caption": "Caption: Enterprise landing page uniting multi-channel intake, SAP context, and explainable invoice decisioning.",
-      "botDialogue": "Caption: Enterprise landing page uniting multi-channel intake, SAP context, and explainable invoice decisioning.",
+      "bullets": [
+        "Disconnected invoice intake across plant gates, accounts payable inboxes, and government portals.",
+        "Manual 3-way reconciliation creates invoice verification latency and month-end settlement backlogs.",
+        "Commercial variances and unapproved non-PO expenses stall in accounts payable without clear ownership.",
+        "Regulatory tax mismatches risk forfeiture of statutory Input Tax Credit (ITC) under Section 16(2)(aa)."
+      ],
+      "botDialogue": "Unify multi-channel invoice intake and eliminate 3-way verification bottlenecks.",
       "botPose": "present",
+      "badge": "1 of 6",
+      "caption": "AP Ingestion Fragmentation & Exception Latency.",
       "imageUrl": "/assets/apps/invoice-decision-intelligence/c1_1.webp",
       "screenshot": "/assets/apps/invoice-decision-intelligence/c1_1.webp",
-      "imageWidth": 835,
-      "imageHeight": 386,
-      "botChat": [
-        "Caption: Enterprise landing page uniting multi-channel intake, SAP context, and explainable invoice decisioning."
-      ],
-      "botChatMode": "condensed"
+      "hotspots": [
+        {
+          "x": 26,
+          "y": 32,
+          "label": "Multi-Channel Fragmentation",
+          "tooltip": "Invoices scattered across physical mail, email PDF attachments, and portals."
+        },
+        {
+          "x": 74,
+          "y": 58,
+          "label": "3-Way Exception Latency",
+          "tooltip": "Manual cross-referencing delaying supplier payments and cash discounts."
+        }
+      ]
     },
     {
+      "index": 1,
       "id": "card-2",
-      "type": "challenge",
-      "title": "Use case & problem",
-      "subtitle": "Invoice Decision Intelligence & Autonomous Approval",
-      "description": {
-        "plain": "Manufacturing, Utilities & Enterprise Shared Services | AP Clerks, Procurement Heads, Controllers, Plant Requisitioners.\n\nMulti-channel intake fragmentation across paper scans, vendor emails, and statutory IRN e-invoices.",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "Manufacturing, Utilities & Enterprise Shared Services | AP Clerks, Procurement Heads, Controllers, Plant Requisitioners.",
-              "Multi-channel intake fragmentation across paper scans, vendor emails, and statutory IRN e-invoices."
-            ]
-          }
-        ],
-        "source": "btp\\Invoice_Decision_Intelligence_AIS_Experience_Centre.docx",
-        "words": 26
-      },
-      "badge": "Slide 2 of 8",
-      "caption": "Use case & problem",
-      "botDialogue": "Manufacturing, Utilities & Enterprise Shared Services | AP Clerks, Procurement Heads, Controllers, Plant Requisitioners.",
-      "botPose": "point",
-      "botChat": [
-        "Manufacturing, Utilities & Enterprise Shared Services | AP Clerks, Procurement Heads, Controllers, Plant Requisitioners."
-      ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-3",
-      "type": "workflow",
-      "title": "Slide 3",
-      "subtitle": "Invoice Decision Intelligence & Autonomous Approval",
-      "description": {
-        "plain": "Callouts (up to 3: what to point at on screen) \u2014 1. Real-time KPI summary cards tracking total volume, 100% first-pass match rate, and exceptions.\n\nActive statutory SLA monitors flagging approaching 48-hour GST DRC compliance deadlines.\n\nMulti-channel intake breakdown and interactive enterprise scenario switcher.",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "Callouts (up to 3: what to point at on screen) \u2014 1. Real-time KPI summary cards tracking total volume, 100% first-pass match rate, and exceptions.",
-              "Active statutory SLA monitors flagging approaching 48-hour GST DRC compliance deadlines.",
-              "Multi-channel intake breakdown and interactive enterprise scenario switcher."
-            ]
-          }
-        ],
-        "source": "btp\\Invoice_Decision_Intelligence_AIS_Experience_Centre.docx",
-        "words": 44
-      },
-      "badge": "Slide 3 of 8",
-      "caption": "Enterprise production workflow stage 3 for Invoice Decision Intelligence & Autonomous Approval.",
-      "botDialogue": "Callouts (up to 3: what to point at on screen): 1.",
-      "botPose": "tablet",
-      "botChat": [
-        "Callouts (up to 3: what to point at on screen): 1."
-      ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-4",
       "type": "live-ui",
-      "title": "Executive Command Center Dashboard",
+      "title": "3 Ingestion Channels & Unified Canonical Ledger",
       "subtitle": "Invoice Decision Intelligence & Autonomous Approval",
       "description": {
-        "plain": "Caption: Executive command center displaying real-time AP intake metrics, auto-match rates, and risk alerts.\n\nStandard Clean Core compliant interface ensuring zero ERP ledger drift.",
+        "plain": "Normalizes invoices from 3 intake streams: physical 300 DPI plant scans, AP email PDFs, and statutory 64-character IRN government e-invoices. Extracts line items, supplier GSTINs, and tax values into a unified canonical ledger with cryptographic duplicate detection.",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Caption: Executive command center displaying real-time AP intake metrics, auto-match rates, and risk alerts.",
-              "Standard Clean Core compliant interface ensuring zero ERP ledger drift."
-            ]
+            "type": "p",
+            "text": "Normalizes invoices from 3 intake streams: physical 300 DPI plant scans, AP email PDFs, and statutory 64-character IRN government e-invoices. Extracts line items, supplier GSTINs, and tax values into a unified canonical ledger with cryptographic duplicate detection."
           }
         ],
-        "source": "btp\\Invoice_Decision_Intelligence_AIS_Experience_Centre.docx",
-        "words": 24
+        "source": "content/curated/invoice-decision-intelligence.json",
+        "words": 37
       },
-      "badge": "Slide 4 of 8",
-      "caption": "Caption: Executive command center displaying real-time AP intake metrics, auto-match rates, and risk alerts.",
-      "botDialogue": "Caption: Executive command center displaying real-time AP intake metrics, auto-match rates, and risk alerts.",
-      "botPose": "laptop",
+      "bullets": [
+        "Normalizes 3 intake channels: physical 300 DPI plant scans, inbound emails, and government IRN e-invoices.",
+        "Vision OCR extracts supplier GSTIN, invoice dates, line items, and statutory tax breakdowns.",
+        "Consolidates incoming invoices into a single canonical ledger with live matching statuses.",
+        "Enforces cryptographic hash checking to immediately reject duplicate invoice submissions."
+      ],
+      "botDialogue": "Normalize physical scans, email invoices, and e-invoices into a single canonical ledger.",
+      "botPose": "tablet",
+      "badge": "2 of 6",
+      "caption": "3 Ingestion Channels & Unified Canonical Ledger.",
       "imageUrl": "/assets/apps/invoice-decision-intelligence/c4_1.webp",
       "screenshot": "/assets/apps/invoice-decision-intelligence/c4_1.webp",
-      "imageWidth": 1920,
-      "imageHeight": 1080,
-      "botChat": [
-        "Caption: Executive command center displaying real-time AP intake metrics, auto-match rates, and risk alerts."
-      ],
-      "botChatMode": "condensed"
+      "hotspots": [
+        {
+          "x": 28,
+          "y": 30,
+          "label": "3 Normalized Intake Channels",
+          "tooltip": "Captures physical scans, email attachments, and government IRN e-invoices."
+        },
+        {
+          "x": 72,
+          "y": 56,
+          "label": "Unified Canonical Ledger",
+          "tooltip": "Centralizes supplier records, line items, and validation statuses in real time."
+        }
+      ]
     },
     {
-      "id": "card-5",
+      "index": 2,
+      "id": "card-3",
       "type": "live-ui",
-      "title": "Inbound Ingestion Pipeline & Channel Normalization",
+      "title": "Deterministic 3-Way LIV Matching & SAP Tolerance Keys",
       "subtitle": "Invoice Decision Intelligence & Autonomous Approval",
       "description": {
-        "plain": "Caption: Multi-channel intake inbox standardizing gate scans, vendor emails, and government IRN payloads.\n\nStandard Clean Core compliant interface ensuring zero ERP ledger drift.",
+        "plain": "Cross-checks invoice lines against SAP Purchase Orders (EKKO/EKPO) and Goods Receipts (MSEG). Evaluates SAP Logistics Invoice Verification (LIV) tolerance keys: DQ (Quantity), PP (Price), and BD (Small differences), cross-referencing SAP QM inspection lots (QALS).",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Caption: Multi-channel intake inbox standardizing gate scans, vendor emails, and government IRN payloads.",
-              "Standard Clean Core compliant interface ensuring zero ERP ledger drift."
-            ]
+            "type": "p",
+            "text": "Cross-checks invoice lines against SAP Purchase Orders (EKKO/EKPO) and Goods Receipts (MSEG). Evaluates SAP Logistics Invoice Verification (LIV) tolerance keys: DQ (Quantity), PP (Price), and BD (Small differences), cross-referencing SAP QM inspection lots (QALS)."
           }
         ],
-        "source": "btp\\Invoice_Decision_Intelligence_AIS_Experience_Centre.docx",
-        "words": 23
+        "source": "content/curated/invoice-decision-intelligence.json",
+        "words": 34
       },
-      "badge": "Slide 5 of 8",
-      "caption": "Caption: Multi-channel intake inbox standardizing gate scans, vendor emails, and government IRN payloads.",
-      "botDialogue": "Caption: Multi-channel intake inbox standardizing gate scans, vendor emails, and government IRN payloads.",
-      "botPose": "explain",
+      "bullets": [
+        "Cross-checks invoice lines against SAP Purchase Orders (EKKO/EKPO) and Goods Receipts (MSEG).",
+        "Evaluates SAP Logistics Invoice Verification (LIV) tolerance keys: DQ (Qty), PP (Price), BD (Small diffs).",
+        "Integrates SAP QM quality inspection lots (QALS) to ensure only accepted stock is cleared for payment.",
+        "Replaces subjective guesswork with deterministic rules following SAP standard accounting logic."
+      ],
+      "botDialogue": "Cross-check invoices against SAP POs, MIGO receipts, and QM lots using LIV tolerance keys.",
+      "botPose": "point",
+      "badge": "3 of 6",
+      "caption": "Deterministic 3-Way LIV Matching & SAP Tolerance Keys.",
+      "imageUrl": "/assets/apps/invoice-decision-intelligence/c7_1.webp",
+      "screenshot": "/assets/apps/invoice-decision-intelligence/c7_1.webp",
+      "hotspots": [
+        {
+          "x": 30,
+          "y": 34,
+          "label": "Deterministic LIV Matching",
+          "tooltip": "Evaluates EKKO, EKPO, and MSEG records with SAP tolerance keys DQ, PP, and BD."
+        },
+        {
+          "x": 70,
+          "y": 60,
+          "label": "QM Quality Gate",
+          "tooltip": "Verifies inspection lot status in QALS before releasing lines for payment."
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "id": "card-4",
+      "type": "live-ui",
+      "title": "Explainable AI (XAI) Decision Center & 4-Part Rationale",
+      "subtitle": "Invoice Decision Intelligence & Autonomous Approval",
+      "description": {
+        "plain": "Produces transparent, auditable 4-part explanations: What Checked, What Found, Rationale, and Recommended Action. Calibrated confidence scores (0-100%) and risk tiers (Low to Critical) ensure full SOX 404 audit compliance.",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Produces transparent, auditable 4-part explanations: What Checked, What Found, Rationale, and Recommended Action. Calibrated confidence scores (0-100%) and risk tiers (Low to Critical) ensure full SOX 404 audit compliance."
+          }
+        ],
+        "source": "content/curated/invoice-decision-intelligence.json",
+        "words": 29
+      },
+      "bullets": [
+        "Generates transparent 4-part explanations: What Checked, What Found, Rationale, and Recommended Action.",
+        "Assigns calibrated risk scores (Low, Medium, High, Critical) based on line variance severity.",
+        "Fully auditable decision trails conforming to SOX 404 financial compliance standards.",
+        "Prioritizes invoices for touchless straight-through processing or guided specialist review."
+      ],
+      "botDialogue": "Audit AI recommendations with transparent 4-part explainers detailing checks, findings, and actions.",
+      "botPose": "laptop",
+      "badge": "4 of 6",
+      "caption": "Explainable AI (XAI) Decision Center & 4-Part Rationale.",
       "imageUrl": "/assets/apps/invoice-decision-intelligence/c5_1.webp",
       "screenshot": "/assets/apps/invoice-decision-intelligence/c5_1.webp",
-      "imageWidth": 1363,
-      "imageHeight": 766,
-      "botChat": [
-        "Caption: Multi-channel intake inbox standardizing gate scans, vendor emails, and government IRN payloads."
-      ],
-      "botChatMode": "condensed"
+      "hotspots": [
+        {
+          "x": 32,
+          "y": 36,
+          "label": "4-Part XAI Explainer",
+          "tooltip": "Detailing What Checked, What Found, Rationale, and Recommended Next Steps."
+        },
+        {
+          "x": 68,
+          "y": 64,
+          "label": "Calibrated Risk Scoring",
+          "tooltip": "Scores transactions from 0 to 100% confidence to direct touchless routing."
+        }
+      ]
     },
     {
-      "id": "card-6",
+      "index": 4,
+      "id": "card-5",
       "type": "live-ui",
-      "title": "Explainable AI Decision Center",
+      "title": "Human-in-the-Loop Sign-Off & Statutory GSTR-2B Tax Reconciler",
       "subtitle": "Invoice Decision Intelligence & Autonomous Approval",
       "description": {
-        "plain": "Caption: Hero Decision Center displaying 4-part explainable AI rationale, confidence score, and document lineage.\n\nStandard Clean Core compliant interface ensuring zero ERP ledger drift.",
+        "plain": "Provides a dedicated sign-off workbench for cost center owners to review non-PO utility expenses and commercial variances before posting. Reconciles inward tax supplies against auto-drafted GSTR-2B statements to protect Section 16(2)(aa) Input Tax Credit (ITC).",
         "blocks": [
           {
-            "type": "ul",
-            "items": [
-              "Caption: Hero Decision Center displaying 4-part explainable AI rationale, confidence score, and document lineage.",
-              "Standard Clean Core compliant interface ensuring zero ERP ledger drift."
-            ]
+            "type": "p",
+            "text": "Provides a dedicated sign-off workbench for cost center owners to review non-PO utility expenses and commercial variances before posting. Reconciles inward tax supplies against auto-drafted GSTR-2B statements to protect Section 16(2)(aa) Input Tax Credit (ITC)."
           }
         ],
-        "source": "btp\\Invoice_Decision_Intelligence_AIS_Experience_Centre.docx",
-        "words": 24
+        "source": "content/curated/invoice-decision-intelligence.json",
+        "words": 35
       },
-      "badge": "Slide 6 of 8",
-      "caption": "Caption: Hero Decision Center displaying 4-part explainable AI rationale, confidence score, and document lineage.",
-      "botDialogue": "Caption: Hero Decision Center displaying 4-part explainable AI rationale, confidence score, and document lineage.",
-      "botPose": "beckon",
-      "imageUrl": "/assets/apps/invoice-decision-intelligence/c6_1.webp",
-      "screenshot": "/assets/apps/invoice-decision-intelligence/c6_1.webp",
-      "imageWidth": 1920,
-      "imageHeight": 1080,
-      "botChat": [
-        "Caption: Hero Decision Center displaying 4-part explainable AI rationale, confidence score, and document lineage."
+      "bullets": [
+        "Requisitioner and cost center owner workbench for signing off non-PO expenses and commercial variances.",
+        "Allows department owners to accept, reject, or request supplier clarification before payment commitments.",
+        "Statutory GST GSTR-2B Reconciler: verifies inward supplies against auto-drafted tax portal statements.",
+        "Safeguards Input Tax Credit (ITC) under Section 16(2)(aa) by blocking unverified tax claims."
       ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-7",
-      "type": "workflow",
-      "title": "Prerequisites & next step",
-      "subtitle": "Invoice Decision Intelligence & Autonomous Approval",
-      "description": {
-        "plain": "BTP services + entitlements \u2014 SAP BTP Cloud Foundry Runtime (1 GB compute), SAP BTP Destination Service (standard), Authorization & Trust Management (XSUAA), SAP Integration Suite (optional for iFlows), SAP AI Core (Phase 2 DOX).\n\nS/4HANA config / authorizations \u2014 S/4HANA 2020+ (Cloud or On-Premise); Communication Arrangement SAP_COM_0008 (Business Partner), SAP_COM_0053 (Purchase Order), SAP_COM_0108 (Material Doc), SAP_COM_0057 (Supplier Invoice); Technical user with LIV authorization.",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "BTP services + entitlements \u2014 SAP BTP Cloud Foundry Runtime (1 GB compute), SAP BTP Destination Service (standard), Authorization & Trust Management (XSUAA), SAP Integration Suite (optional for iFlows), SAP AI Core (Phase 2 DOX).",
-              "S/4HANA config / authorizations \u2014 S/4HANA 2020+ (Cloud or On-Premise); Communication Arrangement SAP_COM_0008 (Business Partner), SAP_COM_0053 (Purchase Order), SAP_COM_0108 (Material Doc), SAP_COM_0057 (Supplier Invoice); Technical user with LIV authorization."
-            ]
-          }
-        ],
-        "source": "btp\\Invoice_Decision_Intelligence_AIS_Experience_Centre.docx",
-        "words": 64
-      },
-      "badge": "Slide 7 of 8",
-      "caption": "Prerequisites & next step",
-      "botDialogue": "BTP services + entitlements: SAP BTP Cloud Foundry Runtime (1 GB compute), SAP BTP Destination Service (standard), Authorization & Trust Management (XSUAA).",
-      "botPose": "present",
-      "botChat": [
-        "BTP services + entitlements: SAP BTP Cloud Foundry Runtime (1 GB compute), SAP BTP Destination Service (standard), Authorization & Trust Management (XSUAA)."
-      ],
-      "botChatMode": "condensed"
-    },
-    {
-      "id": "card-8",
-      "type": "workflow",
-      "title": "ROI",
-      "subtitle": "Invoice Decision Intelligence & Autonomous Approval",
-      "description": {
-        "plain": "Headline metric \u2014 89.7% Processing Cycle Time Reduction & \u20b910.46 Crore Projected Annual Enterprise Savings.\n\nBefore \u2192 after \u2014 Before: 14.5-day cycle time, 18 min clerk touch, 22% touchless match. After: 1.5-day cycle time, 2.5 min clerk touch, 68% touchless match.",
-        "blocks": [
-          {
-            "type": "ul",
-            "items": [
-              "Headline metric \u2014 89.7% Processing Cycle Time Reduction & \u20b910.46 Crore Projected Annual Enterprise Savings.",
-              "Before \u2192 after \u2014 Before: 14.5-day cycle time, 18 min clerk touch, 22% touchless match. After: 1.5-day cycle time, 2.5 min clerk touch, 68% touchless match."
-            ]
-          }
-        ],
-        "source": "btp\\Invoice_Decision_Intelligence_AIS_Experience_Centre.docx",
-        "words": 41
-      },
-      "badge": "Slide 8 of 8",
-      "caption": "Enterprise production workflow stage 8 for Invoice Decision Intelligence & Autonomous Approval.",
-      "botDialogue": "Headline metric: 89.7% Processing Cycle Time Reduction & \u20b910.46 Crore Projected Annual Enterprise Savings.",
+      "botDialogue": "Route commercial variances to business owners and reconcile inward tax against GSTR-2B.",
       "botPose": "point",
-      "botChat": [
-        "Headline metric: 89.7% Processing Cycle Time Reduction & \u20b910.46 Crore Projected Annual Enterprise Savings."
+      "badge": "5 of 6",
+      "caption": "Human-in-the-Loop Sign-Off & Statutory GSTR-2B Tax Reconciler.",
+      "imageUrl": "/assets/apps/invoice-decision-intelligence/c8_1.webp",
+      "screenshot": "/assets/apps/invoice-decision-intelligence/c8_1.webp",
+      "hotspots": [
+        {
+          "x": 28,
+          "y": 35,
+          "label": "Business Owner Workbench",
+          "tooltip": "Requisitioner sign-off for non-PO utility expenses and pricing variances."
+        },
+        {
+          "x": 72,
+          "y": 62,
+          "label": "Statutory GSTR-2B Reconciler",
+          "tooltip": "Protects Input Tax Credit (ITC) by matching invoices against tax portal data."
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "id": "card-6",
+      "type": "impact",
+      "title": "Autonomous S/4HANA Posting Simulation & AP Efficiency ROI",
+      "subtitle": "Invoice Decision Intelligence & Autonomous Approval",
+      "description": {
+        "plain": "Simulates the complete S/4HANA LIV lifecycle: preliminary parking (MIR7), automated posting (MIRO), and payment proposal runs (F110). Delivers 92% touchless AP processing, compresses turnaround by 85%, and eliminates payment leakage.",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Simulates the complete S/4HANA LIV lifecycle: preliminary parking (MIR7), automated posting (MIRO), and payment proposal runs (F110). Delivers 92% touchless AP processing, compresses turnaround by 85%, and eliminates payment leakage."
+          }
+        ],
+        "source": "content/curated/invoice-decision-intelligence.json",
+        "words": 30
+      },
+      "bullets": [
+        "Simulated S/4HANA LIV Lifecycle: preliminary parking (MIR7), automated posting (MIRO), and payment (F110).",
+        "92% Touchless Processing: Compliant invoices flow directly to financial ledgers without manual keying.",
+        "85% Faster Turnaround: Accelerates end-to-end invoice settlement from 12 days to under 24 hours.",
+        "Zero Payment Leakage: Reconciles PO, GR, QM, and tax records to prevent duplicate or inflated disbursements."
       ],
-      "botChatMode": "condensed"
+      "botDialogue": "Achieve 92% touchless invoice processing with simulated S/4HANA MIRO posting and GSTR-2B compliance.",
+      "botPose": "present",
+      "badge": "6 of 6",
+      "caption": "Autonomous S/4HANA Posting Simulation & AP Efficiency ROI.",
+      "imageUrl": "/assets/apps/invoice-decision-intelligence/c9_1.webp",
+      "screenshot": "/assets/apps/invoice-decision-intelligence/c9_1.webp",
+      "hotspots": [],
+      "metrics": [
+        {
+          "value": "92%",
+          "label": "Touchless AP Rate",
+          "delta": "+92%"
+        },
+        {
+          "value": "85%",
+          "label": "Faster Turnaround",
+          "delta": "from 12 Days to 24h"
+        },
+        {
+          "value": "Zero",
+          "label": "Payment Leakage",
+          "delta": "Audited"
+        },
+        {
+          "value": "100%",
+          "label": "GST Compliance",
+          "delta": "Sec 16(2)(aa)"
+        }
+      ]
     }
   ],
+  "contact": {
+    "name": "Abhiyanta Sales Team",
+    "role": "Sales Team, Abhiyanta India Solutions",
+    "email": "sales@abhiyantatech.com",
+    "teamsUrl": "https://teams.microsoft.com/l/chat/0/0?users=sales@abhiyantatech.com"
+  },
   "closing": {
     "liveDemoInfo": "Live SAP BTP Cloud Foundry tenant accessible for authenticated enterprise reviewers. Single Sign-On enabled with automated role segregation.",
     "feedbackUrl": "https://abhiyantaindia.com"
   },
-  "contact": {
-    "name": "Manisha Sawarkar",
-    "role": "Sales Head, Abhiyanta India Solutions",
-    "email": "Manisha.s@abhiyantatech.com",
-    "teamsUrl": "https://teams.microsoft.com/l/chat/0/0?users=Manisha.s@abhiyantatech.com"
-  },
   "architecture": {
     "badge": "Clean Core Architecture Certified",
-    "title": "Invoice Decision Intelligence & Autonomous Approval \u2014 Enterprise Blueprint",
+    "title": "Invoice Decision Intelligence & Autonomous Approval: Enterprise Blueprint",
     "subtitle": "Modular 3-Tier decoupled cloud topology compliant with SAP Clean Core mandate.",
     "tiers": [
       {
@@ -295,6 +344,36 @@
         "text": "Released CDS Views, standard OData v4 APIs, and touchless transaction settlement without modifying ERP standard tables."
       }
     ],
+    "topology": {
+      "boundaryNote": "Clean Core Boundary: Deterministic LIV checks (DQ, PP, BD) and GSTR-2B validation execute on BTP prior to MIR7/MIRO/F110.",
+      "nodes": [
+        { "id": "ui-intake", "tier": 1, "label": "3-Channel Intake", "sublabel": "Scan / Email / 64-IRN", "detail": "Normalizes physical 300 DPI plant scans, vendor AP email PDFs, and government IRN e-invoices.", "sapArtifact": "Canonical Ledger Intake" },
+        { "id": "ui-center", "tier": 1, "label": "Decision Center", "sublabel": "10 Role Fiori UI", "detail": "Prioritizes invoices by AI recommendation, calibrated confidence score (0-100%), and SLA countdown.", "sapArtifact": "Morning Horizon SPA" },
+        { "id": "ui-owner", "tier": 1, "label": "Owner Sign-Off Desk", "sublabel": "Non-PO & Disputes", "detail": "Human-in-the-loop workbench for cost center owners to approve utility bills or raise vendor disputes.", "sapArtifact": "Business Owner Approval" },
+        { "id": "btp-cpi", "tier": 2, "label": "Integration Suite CPI", "sublabel": "Payload Replay Ledger", "detail": "Monitors inbound integration payloads, HTTP status codes, retries, and cryptographic duplicate detection.", "sapArtifact": "SAP Cloud Integration" },
+        { "id": "btp-xai", "tier": 2, "label": "LIV & 4-Part XAI Engine", "sublabel": "DQ / PP / BD Keys", "detail": "Evaluates SAP LIV tolerances and QM lots, producing 4-part SOX 404 explainers (Checked, Found, Rationale, Action).", "sapArtifact": "Node.js 20+ Decision Core" },
+        { "id": "btp-gst", "tier": 2, "label": "GSTR-2B Reconciler", "sublabel": "Sec 16(2)(aa) Guard", "detail": "Cross-checks supplier GSTIN tax filings against auto-drafted GSTR-2B to block unverified ITC claims.", "sapArtifact": "Statutory Tax Guard" },
+        { "id": "s4-po", "tier": 3, "label": "PO, GR & QM Context", "sublabel": "EKKO / MSEG / QALS", "detail": "Live S/4HANA OData lookup of Purchase Orders, net MIGO receipts, and quality inspection lot decisions.", "sapArtifact": "OData v2/v4 APIs" },
+        { "id": "s4-liv", "tier": 3, "label": "MIR7 / MIRO Simulation", "sublabel": "Parked & Posted Docs", "detail": "Executes preliminary invoice parking (MIR7) and compliant LIV invoice posting (MIRO) via standard APIs.", "sapArtifact": "API_SUPPLIERINVOICE" },
+        { "id": "s4-pay", "tier": 3, "label": "Payment Proposal", "sublabel": "F110 / BSAK Clearing", "detail": "Schedules cleared invoices into automated F110 payment runs after statutory tax verification.", "sapArtifact": "FI-AP Settlement" }
+      ],
+      "edges": [
+        { "from": "ui-intake", "to": "btp-cpi", "protocol": "Canonical Record" },
+        { "from": "btp-cpi", "to": "btp-xai", "protocol": "Validated Payload" },
+        { "from": "s4-po", "to": "btp-xai", "protocol": "OData PO + GR + QALS" },
+        { "from": "btp-xai", "to": "btp-gst", "protocol": "GSTIN / 48h SLA" },
+        { "from": "btp-xai", "to": "ui-center", "protocol": "4-Part XAI Score" },
+        { "from": "ui-center", "to": "ui-owner", "protocol": "Variance Route" },
+        { "from": "ui-owner", "to": "s4-liv", "protocol": "Owner Sign-Off" },
+        { "from": "btp-gst", "to": "s4-pay", "protocol": "ITC Cleared Release" }
+      ],
+      "flowSteps": [
+        { "step": 1, "title": "3-Channel Canonical Intake", "summary": "Physical scans, AP emails, and 64-char IRN e-invoices enter via Integration Suite into one canonical schema.", "activeNodes": ["ui-intake", "btp-cpi"], "protocol": "CPI Payload Ledger" },
+        { "step": 2, "title": "Deterministic 3-Way LIV & XAI", "summary": "Decision engine checks EKKO, MSEG, and QALS against SAP tolerance keys (DQ, PP, BD) with 4-part XAI rationale.", "activeNodes": ["s4-po", "btp-xai", "ui-center"], "protocol": "OData + LIV Rules" },
+        { "step": 3, "title": "Business Owner & GSTR-2B Gate", "summary": "Commercial variances route to owners while the GST Reconciler verifies inward tax under Section 16(2)(aa).", "activeNodes": ["ui-owner", "btp-gst"], "protocol": "GSTR-2B Verification" },
+        { "step": 4, "title": "MIR7 / MIRO & F110 Settlement", "summary": "Cleared invoices execute simulated MIR7 parking, MIRO posting, and F110 payment clearing.", "activeNodes": ["btp-gst", "s4-liv", "s4-pay"], "protocol": "Supplier Invoice API" }
+      ]
+    },
     "chipsTitle": "Provisioned SAP Cloud Services:",
     "chips": [
       "SAP BTP Cloud Foundry",
@@ -302,5 +381,9 @@
       "SAP Event Mesh",
       "SAP HANA Cloud"
     ]
+  },
+  "videoDemo": {
+    "url": "/assets/video/demos/invoice-decision-intelligence.mp4",
+    "title": "Invoice Decision Intelligence & Autonomous Approval Live Demo"
   }
 }

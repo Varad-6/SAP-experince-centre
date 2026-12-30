@@ -26,6 +26,7 @@ export interface BotBubbleProps {
   activePromptId?: string | null;
   onResetPrompt?: () => void;
   activeQuestion?: string | null;
+  inline?: boolean;
 }
 
 export const BotBubble: React.FC<BotBubbleProps> = ({
@@ -44,6 +45,7 @@ export const BotBubble: React.FC<BotBubbleProps> = ({
   activePromptId,
   onResetPrompt,
   activeQuestion,
+  inline = false,
 }) => {
   const [captionsEnabled, setCaptionsEnabled] = useState<boolean>(true);
   const [visible, setVisible] = useState<boolean>(true);
@@ -174,6 +176,126 @@ export const BotBubble: React.FC<BotBubbleProps> = ({
 
   const { mode, left, top, tailX } = placement;
 
+  const bubbleCard = (
+    <div
+      className={`relative px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-white border border-slate-200 shadow-md text-left ${
+        inline ? 'max-h-full flex flex-col' : ''
+      }`}
+      style={{
+        boxShadow: '0 8px 24px -4px rgba(10, 31, 68, 0.10)',
+      }}
+    >
+      {/* Header */}
+      <div className="shrink-0 flex items-center justify-between gap-2 mb-1 pb-1 border-b border-slate-100">
+        <span className="text-xs font-semibold text-slate-800">
+          {speakerName} · Solution Guide
+        </span>
+        <button
+          type="button"
+          onClick={handleCloseClick}
+          aria-label="Dismiss guidance"
+          className="text-slate-400 hover:text-slate-700 p-1 rounded transition-colors cursor-pointer"
+        >
+          <X size={14} />
+        </button>
+      </div>
+
+      {/* Scrollable Inner Body when inline height is constrained */}
+      <div className={inline ? 'min-h-0 overflow-y-auto pr-0.5' : ''}>
+        {/* Active Question Bar */}
+        {activeQuestion && (
+          <div className="mb-2 px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200/90 flex items-center justify-between gap-2 text-[11px] text-slate-700">
+            <span className="truncate font-medium">
+              <span className="text-[var(--brand)] font-semibold mr-1">Inquiry:</span>
+              {activeQuestion}
+            </span>
+            {onResetPrompt && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onResetPrompt();
+                }}
+                className="shrink-0 text-[11px] font-medium text-[var(--brand)] hover:underline cursor-pointer"
+                title="Return to slide narration"
+              >
+                Return
+              </button>
+            )}
+          </div>
+        )}
+
+        {/* Dialogue Text Block */}
+        <p className={`text-[12.5px] sm:text-[13px] ${inline ? 'leading-snug' : 'leading-relaxed'} text-slate-800 m-0 font-normal select-text`}>
+          {text}
+        </p>
+
+        {/* Architecture Inquiry Chips */}
+        {quickPrompts && quickPrompts.length > 0 && (
+          <div className="mt-1.5 pt-1.5 border-t border-slate-200/80 flex flex-wrap gap-1.5">
+            <span className="w-full text-[10.5px] font-medium text-slate-500">
+              Inquire with Architect:
+            </span>
+            {quickPrompts.map((p) => {
+              const isActive = activePromptId === p.id;
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    if (isActive) {
+                      onResetPrompt?.();
+                    } else {
+                      onSelectPrompt?.(p);
+                    }
+                  }}
+                  className={`text-[11px] font-medium px-2 py-0.5 rounded-md border transition-colors cursor-pointer ${
+                    isActive
+                      ? 'bg-[var(--brand)] text-white border-[var(--brand)] shadow-xs'
+                      : 'bg-slate-50/90 text-slate-700 border-slate-200 hover:border-slate-300 hover:bg-slate-100 hover:text-[var(--brand)]'
+                  }`}
+                >
+                  {p.label}
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      {/* Clean Tail Triangle if above mode */}
+      {showTail && (inline || (mode === 'above' && tailX !== undefined)) && (
+        <div
+          className="absolute pointer-events-none -bottom-2"
+          style={{
+            left: inline ? '50%' : `${tailX}px`,
+            transform: 'translateX(-50%)',
+            width: 0,
+            height: 0,
+            borderLeft: '6px solid transparent',
+            borderRight: '6px solid transparent',
+            borderTop: '8px solid #FFFFFF',
+            filter: 'drop-shadow(0 1px 1px rgba(10, 31, 68, 0.08))',
+          }}
+          aria-hidden="true"
+        />
+      )}
+    </div>
+  );
+
+  if (inline) {
+    return (
+      <div
+        role="status"
+        aria-live="polite"
+        className={`select-none pointer-events-auto w-full min-h-0 flex flex-col ${className}`}
+      >
+        {bubbleCard}
+      </div>
+    );
+  }
+
   const bubbleNode = (
     <>
       {/* Hidden pre-measure clone to compute true bw and bh */}
@@ -229,106 +351,7 @@ export const BotBubble: React.FC<BotBubbleProps> = ({
         role="status"
         aria-live="polite"
       >
-        <div
-          className="relative px-4 py-3 rounded-xl bg-white border border-slate-200 shadow-lg text-left"
-          style={{
-            boxShadow: '0 8px 24px -4px rgba(10, 31, 68, 0.12)',
-          }}
-        >
-          {/* Header */}
-          <div className="flex items-center justify-between gap-2 mb-1.5 pb-1 border-b border-slate-100">
-            <span className="text-xs font-semibold text-slate-800">
-              {speakerName} · Solution Guide
-            </span>
-            <button
-              type="button"
-              onClick={handleCloseClick}
-              aria-label="Dismiss guidance"
-              className="text-slate-400 hover:text-slate-700 p-0.5 rounded transition-colors cursor-pointer"
-            >
-              <X size={14} />
-            </button>
-          </div>
-
-          {/* Active Question Bar */}
-          {activeQuestion && (
-            <div className="mb-2.5 px-2.5 py-1.5 rounded-md bg-slate-50 border border-slate-200/90 flex items-center justify-between gap-2 text-[11px] text-slate-700">
-              <span className="truncate font-medium">
-                <span className="text-[var(--brand)] font-semibold mr-1">Inquiry:</span>
-                {activeQuestion}
-              </span>
-              {onResetPrompt && (
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onResetPrompt();
-                  }}
-                  className="shrink-0 text-[10.5px] font-medium text-[var(--brand)] hover:underline cursor-pointer"
-                  title="Return to slide narration"
-                >
-                  Return
-                </button>
-              )}
-            </div>
-          )}
-
-          {/* Dialogue Text Block */}
-          <p className="text-[13.5px] leading-relaxed text-slate-800 m-0 font-normal select-text">
-            {text}
-          </p>
-
-          {/* Architecture Inquiry Chips */}
-          {quickPrompts && quickPrompts.length > 0 && (
-            <div className="mt-2.5 pt-2 border-t border-slate-200/80 flex flex-wrap gap-1.5">
-              <span className="w-full text-[10.5px] font-medium text-slate-500">
-                Inquire with Architect:
-              </span>
-              {quickPrompts.map((p) => {
-                const isActive = activePromptId === p.id;
-                return (
-                  <button
-                    key={p.id}
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      if (isActive) {
-                        onResetPrompt?.();
-                      } else {
-                        onSelectPrompt?.(p);
-                      }
-                    }}
-                    className={`text-[11px] font-medium px-2.5 py-1 rounded-md border transition-colors cursor-pointer ${
-                      isActive
-                        ? 'bg-[var(--brand)] text-white border-[var(--brand)] shadow-xs'
-                        : 'bg-slate-50/90 text-slate-700 border-slate-200 hover:border-slate-300 hover:bg-slate-100 hover:text-[var(--brand)]'
-                    }`}
-                  >
-                    {p.label}
-                  </button>
-                );
-              })}
-            </div>
-          )}
-
-          {/* Clean Tail Triangle if above mode */}
-          {showTail && mode === 'above' && tailX !== undefined && (
-            <div
-              className="absolute pointer-events-none -bottom-2"
-              style={{
-                left: `${tailX}px`,
-                transform: 'translateX(-50%)',
-                width: 0,
-                height: 0,
-                borderLeft: '6px solid transparent',
-                borderRight: '6px solid transparent',
-                borderTop: '8px solid #FFFFFF',
-                filter: 'drop-shadow(0 1px 1px rgba(10, 31, 68, 0.08))',
-              }}
-              aria-hidden="true"
-            />
-          )}
-        </div>
+        {bubbleCard}
       </div>
     </>
   );
